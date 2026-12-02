@@ -71,9 +71,8 @@ body {
   display: flex;
   gap: 8px;
   justify-content: center;
-  background-color: var(--white);
+  background-color: none;
   padding: 10px 0;
-  border-bottom: 1px solid #e2e8f0;
 }
 
 .MyNavLinks {
@@ -84,11 +83,23 @@ body {
   border-radius: var(--radius);
   color: var(--text-muted);
   transition: var(--transition);
+  color: white;
+}
+.topDivOneHold
+{
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 180px;
+}
+.logoandnamediv
+{
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .MyNavLinks:hover {
-  color: var(--primary);
-  background-color: #ecfdf5;
+  border-bottom: 2px solid green;
 }
 
 /* Top Right Links */
@@ -318,4 +329,47 @@ body {
     height: auto;
     margin-top: 20px;
   }
+}
+.ServicesDropdown {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.ServicesTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  user-select: none;
+}
+
+.DropdownMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 200px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  border: 1px solid #e5e7eb;
+  padding: 6px 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.DropdownLink {
+  display: block;
+  padding: 10px 16px;
+  color: #1f2937;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.DropdownLink:hover {
+  background-color: #f0f9ff;
+  color: #0284c7;
 }

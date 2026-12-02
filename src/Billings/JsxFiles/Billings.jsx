@@ -169,87 +169,7 @@ function Billings() {
       setProcessing(false);
     }
   };
-  const handleExtractData = async () => {
-    if (!uploadToken) {
-      toast.error("Upload a sheet first");
-      return;
-    }
-    setProcessing(true);
-    try {
-      const response = await post("extract-billings-excel/", { token: uploadToken });
-      const data = await response.json();
-      if (!response.ok) {
-        toast.error(data.error || "Failed to extract data");
-        setProcessing(false);
-        return;
-      }
-      setPreExtractSnapshot(billings.map((b) => ({ ...b })));
-      setBillings((prev) =>
-        prev.map((b) => {
-          const match = (data.preview || []).find((p) => p.id === b.id);
-          return match ? { ...b, paidValue: match.paid, bal: match.bal, status: match.status } : b;
-        })
-      );
-      setUploadStage("extracted");
-      toast.success(data.message || "Data extracted for review. Nothing has been saved yet.");
-      if (data.errors && data.errors.length > 0) {
-        toast.warn(`${data.errors.length} row(s) had issues — check the console for details.`);
-        console.warn("Excel extraction issues:", data.errors);
-      }
-    } catch (err) {
-      toast.error("Network error: " + err.message);
-    } finally {
-      setProcessing(false);
-    }
-  };
-  const handleCommit = async () => {
-    if (!uploadToken) {
-      toast.error("Nothing to commit");
-      return;
-    }
-    setProcessing(true);
-    try {
-      const response = await post("commit-billings-excel/", { token: uploadToken });
-      const data = await response.json();
-      if (!response.ok) {
-        toast.error(data.error || "Failed to commit changes");
-        setProcessing(false);
-        return;
-      }
-      toast.success(data.message || "Changes committed successfully!");
-      window.location.reload();
-    } catch (err) {
-      toast.error("Network error: " + err.message);
-      setProcessing(false);
-    }
-  };
-  const handleRollback = async () => {
-    if (!uploadToken) {
-      toast.error("Nothing to roll back");
-      return;
-    }
-    setProcessing(true);
-    try {
-      const response = await post("rollback-billings-excel/", { token: uploadToken });
-      const data = await response.json();
-      if (!response.ok) {
-        toast.error(data.error || "Failed to roll back");
-        setProcessing(false);
-        return;
-      }
-      if (preExtractSnapshot) setBillings(preExtractSnapshot);
-      setUploadToken(null);
-      setUploadStage("idle");
-      setExcelFile(null);
-      setPreExtractSnapshot(null);
-      if (fileInputRef.current) fileInputRef.current.value = "";
-      toast.info(data.message || "Rolled back — no changes were saved.");
-    } catch (err) {
-      toast.error("Network error: " + err.message);
-    } finally {
-      setProcessing(false);
-    }
-  };
+
   return (
     <>
       <div className={styles.mainDiv}>
@@ -262,25 +182,6 @@ function Billings() {
           <button onClick={handleUploadSheet} className={styles.btnSave} disabled={!excelFile || isReviewing || processing} style={{ marginLeft: "10px" }}>
             Upload Sheet
           </button>
-          {isReviewing && (
-            <span style={{ marginLeft: "15px", fontStyle: "italic" }}>
-              {uploadStage === "uploaded" && "Sheet uploaded — click \"Extract Data\" to preview the changes."}
-              {uploadStage === "extracted" && "Data extracted for review — click \"Commit\" to save, or \"Rollback\" to cancel."}
-            </span>
-          )}
-          {isReviewing && (
-            <div style={{ marginTop: "10px" }}>
-              <button onClick={handleExtractData} className={styles.btnSave} disabled={uploadStage !== "uploaded" || processing}>
-                Extract Data
-              </button>
-              <button onClick={handleCommit} className={styles.btnSave} disabled={uploadStage !== "extracted" || processing} style={{ marginLeft: "10px" }}>
-                Commit
-              </button>
-              <button onClick={handleRollback} className={styles.btnCancel} disabled={processing} style={{ marginLeft: "10px" }}>
-                Rollback
-              </button>
-            </div>
-          )}
         </div>
         <table className={styles.billingTable}>
           <thead>
@@ -292,7 +193,6 @@ function Billings() {
               <th>Pen/Disc</th>
               <th>Paid</th>
               <th>To pay</th>
-              <th>Status</th>
               <th>Action</th>
               <th>Add Pen/Disc</th>
             </tr>
@@ -325,7 +225,6 @@ function Billings() {
                   />
                 </td>
                 <td>{b.bal != null ? b.bal : b.bill - b.paidValue}</td>
-                <td>{b.status || "Unpaid"}</td>
                 <td>
                   <button onClick={() => handleSave(b)} className={styles.btnSave} disabled={isReviewing}>
                     Save

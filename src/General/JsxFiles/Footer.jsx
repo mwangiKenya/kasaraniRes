@@ -9,11 +9,12 @@ function Footer() {
 
         {/* Company Summary */}
         <div className="footer-section">
-          <h3>KasaraniRes Ltd</h3>
+          <h3>AquaLedger Ltd</h3>
           <p>
-            Kasarani Res Ltd is a trusted provider of borehole water supply and rental 
-            housing solutions in Kasarani, Nairobi. We are committed to delivering 
-            reliable services with professionalism and integrity.
+            AquaLedger provides scalable technology solutions
+            for growing businesses, specializing in automated
+            billing, custom software, and business analytics to 
+            streamline operations and drive growth.
           </p>
         </div>
 
@@ -22,9 +23,7 @@ function Footer() {
           <h4>Quick Links</h4>
           <ul>
             <li><a href="#">About Us</a></li>
-            <li><a href="#">Our Services</a></li>
-            <li><a href="#">Rental Houses</a></li>
-            <li><a href="#">Water Supply</a></li>
+            <li><a href="#">Our Solutions</a></li>
             <li><a href="#">Contact Us</a></li>
           </ul>
         </div>
@@ -33,10 +32,10 @@ function Footer() {
         <div className="footer-section">
           <h4>Our Services</h4>
           <ul>
-            <li>Borehole Water Delivery</li>
+            <li>Automated Billing</li>
             
-            <li>Metered Water Connections</li>
-            <li>Residential House Rentals</li>
+            <li>Custom Softwares</li>
+            <li>Data Analytics</li>
             
           </ul>
         </div>
@@ -45,9 +44,9 @@ function Footer() {
         <div className="footer-section">
           <h4>Contact Information</h4>
           <ul className="contact-info">
-            <li><FaPhone /> +254 7XX 345 678</li>
-            <li><FaEnvelope /> info@karaniresltd.co.ke</li>
-            <li><FaMapMarkerAlt /> Kasarani, Nairobi, Kenya</li>
+            <li><FaPhone /> +254 705 973 203</li>
+            <li><FaEnvelope /> info@aqualedgerltd.co.ke</li>
+            <li><FaMapMarkerAlt /> Kenya</li>
           </ul>
 
           <div className="social-icons">
@@ -59,7 +58,7 @@ function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} Kasarani Res Ltd. All Rights Reserved.</p>
+        <p>© {new Date().getFullYear()} AquaLedger Ltd. All Rights Reserved.</p>
       </div>
     </footer>
         </>

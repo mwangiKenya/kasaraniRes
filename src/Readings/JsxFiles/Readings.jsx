@@ -21,7 +21,7 @@ function Readings() {
   const edit = (id, f, v) => setRows(rs => rs.map(r => (r.id === id ? { ...r, [f]: v === "" ? null : Number(v) } : r)));
   const save = r => {
     if (r.cur_user != null && r.cur_sup != null && (r.cur_user < r.prev_user || r.cur_sup < r.prev_sup)) return toast.info("Current readings must be greater than previous");
-    send("submit_new_reading/", { body: JSON.stringify({ user_id: r.user_id || r.id, cur_user: r.cur_user, cur_sup: r.cur_sup }) }, "Reading saved");
+    send("submit_new_reading/", { body: JSON.stringify({ user_id: r.user_id || r.id, prev_user:r.prev_user,prev_sup:r.prev_sup,cur_user: r.cur_user, cur_sup: r.cur_sup }) }, "Reading saved");
   };
   const upload = () => {
     if (!file) return toast.error("Please select a file first");
@@ -61,10 +61,13 @@ function Readings() {
         <tbody>
           {rows.map(r => (
             <tr key={r.id}>
-              <td>{r.name}</td>
-              <td>{r.prev_user ?? 0}</td><td>{r.prev_sup ?? 0}</td>
-              <td>{num(r, "cur_user")}</td><td>{num(r, "cur_sup")}</td>
-              <td>{r.rate}</td><td>{status(r)}</td>
+              <td>{r.fname}</td>
+              <td>{num(r, "prev_user")}</td>
+              <td>{num(r, "prev_sup")}</td>
+              <td>{num(r, "cur_user")}</td>
+              <td>{num(r, "cur_sup")}</td>
+              <td><button className={styles.saveButton}>Edit</button></td>
+              <td>{status(r)}</td>
               <td><button className={styles.saveButton} onClick={() => save(r)}>Save</button></td>
             </tr>
           ))}

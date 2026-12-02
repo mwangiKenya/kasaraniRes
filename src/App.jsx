@@ -27,37 +27,53 @@ import Subscriptions from "./Admin/JsxFiles/Subscription";
 import Agencies from "./Admin/JsxFiles/Agencies";
 import CustLogin from "./Users/JsxFiles/CustLogin";
 import Portal from "./Users/JsxFiles/Portal";
-
+import Demo from "./Users/JsxFiles/Demo";
+import WaterHome from "./General/JsxFiles/WaterHome";
+import RentHome from "./Rentals/General/JsxFiles/RentHome";
+import Rdemo from "./Rentals/General/JsxFiles/Rdemo";
+import Plot from "./Admin/JsxFiles/Plot";
+import LandLogin from "./Rentals/LandLord/Jsxfiles/LandLogin";
+import LandDashboard from "./Rentals/LandLord/Jsxfiles/LandDashboard";
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-
+  const [servicesOpen, setServicesOpen] = useState(false);
   const plot = {
-    name: "Kamengo Agencies",
+    name: "AquaLedger",
     location: "Kasarani",
-    //slogan: "Your Number One residence",
-    service: "Water supply services"
+    service: "Billing services"
   };
-
   return (
     <>
       <HashRouter>
         <div className="MainDivHolder">
           <div className="AppTopDiv">
-
-            <div>
-              <img src="my-water.png" className="MyLogo" />
+            <div className="topDivOneHold">
+              <div className="logoandnamediv">
+                  <div>
+                    <img src="logo.png" className="MyLogo" />
+                  </div>
+                  <div>
+                    <h1>{plot.name} </h1>
+                  </div>
+                </div>
+                <nav className={`Navigation ${menuOpen ? "ShowMenu" : ""}`}>
+                  <Link to="/" className="MyNavLinks" onClick={() => setMenuOpen(false)}>Home</Link>
+                  <div className="ServicesDropdown" onMouseEnter={() => setServicesOpen(true)} onMouseLeave={() => setServicesOpen(false)}>
+                    <span className="MyNavLinks ServicesTrigger">Our solutions ▾</span>
+                    {servicesOpen && (
+                      <div className="DropdownMenu">
+                        <Link to="/WaterHome" className="DropdownLink" onClick={() => { setServicesOpen(false); setMenuOpen(false); }}>Water billing services</Link>
+                        <Link to="/RentHome" className="DropdownLink" onClick={() => { setServicesOpen(false); setMenuOpen(false); }}>Rental management services</Link>
+                      </div>
+                    )}
+                  </div>
+                  <Link to = "/SysAdminLogin" className="MyNavLinks" onClick={() => setMenuOpen(false)}> Admin </Link>
+                  {/*<Link to="/Demo" className="MyNavLinks">Request Demo</Link>*/}
+                  {/*<Link to = "/Workers" className="MyNavLinks" onClick={() => setMenuOpen(false)}> Login to Continue </Link>*/}
+                  <Link to = "/CustLogin" className="MyNavLinks" onClick={() => setMenuOpen(false)}>User</Link>
+                </nav>
             </div>
-
             <div>
-              <h1>{plot.name} </h1>
-            </div>
-
-            <div>
-              <p>{plot.slogan}</p>
-              <p> {plot.service} </p>
-              
-
-              {/* MOBILE HAMBURGER BUTTON */}
               <div 
                 className="Hamburger" 
                 onClick={() => setMenuOpen(!menuOpen)}
@@ -68,18 +84,7 @@ function App() {
               </div>
             </div>
           </div>
-
-          <nav className={`Navigation ${menuOpen ? "ShowMenu" : ""}`}>
-            <Link to="/" className="MyNavLinks" onClick={() => setMenuOpen(false)}>Home</Link>
-            {/*<Link to = "/SysAdminLogin" className="MyNavLinks" onClick={() => setMenuOpen(false)}> Admin </Link>*/}
-            <Link to = "/Workers" className="MyNavLinks" onClick={() => setMenuOpen(false)}> Login to Continue </Link>
-            {/*<Link to = "/Sms" className="MyNavLinks" onClick={() => setMenuOpen(false)}> Sms </Link>*/}
-            <Link to = "/CustLogin" className="MyNavLinks" onClick={() => setMenuOpen(false)}>User</Link>
-          </nav>
-
-          {/*<hr />*/}
         </div>
-
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/RegWaterUser" element={<RegWaterUser />} />
@@ -106,12 +111,17 @@ function App() {
           <Route path="/Agencies" element = {<Agencies/>}/>
           <Route path="/CustLogin" element = {<CustLogin/>}/>
           <Route path="/Portal" element = {<Portal/>}/>
+          <Route path="/Demo" element = {<Demo/>}/>
+          <Route path="/WaterHome" element = {<WaterHome/>}/>
+          <Route path="/RentHome" element = {<RentHome/>}/>
+          <Route path="/Rdemo" element = {<Rdemo/>}/>
+          <Route path="/Plot" element = {<Plot/>}/>
+          <Route path="/LandLogin" element = {<LandLogin/>}/>
+          <Route path="/LandDashboard" element = {<LandDashboard/>}/>
         </Routes>
       </HashRouter>
-
       <ToastContainer position="top-right" autoClose={5000} />
     </>
   );
 }
-
 export default App;
