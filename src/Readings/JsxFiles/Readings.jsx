@@ -46,7 +46,7 @@ function Readings() {
         <button onClick={download}>Download Excel Sheet</button>
         <input type="file" accept=".xlsx,.xls" onChange={e => setFile(e.target.files[0])} />
         <button onClick={upload}>Submit Data File</button>
-        <button onClick={shift}>Shift Readings</button>
+        {/*<button onClick={shift}>Shift Readings</button>*/}
       </div>
       <table className={styles.readingsTable}>
         <thead>
