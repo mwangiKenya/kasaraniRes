@@ -54,7 +54,7 @@ function Readings() {
             <th colSpan={1}>User Data</th>
             <th colSpan={2}>Prev Read</th>
             <th colSpan={2}>Cur Read</th>
-            <th colSpan={3}>Action</th>
+            <th colSpan={2}>Action</th>
           </tr>
           <tr>{["Name", "User", "Sup", "User", "Sup", "Rate", "Status", "Save"].map((h, i) => <th key={i}>{h}</th>)}</tr>
         </thead>
@@ -66,7 +66,6 @@ function Readings() {
               <td>{num(r, "prev_sup")}</td>
               <td>{num(r, "cur_user")}</td>
               <td>{num(r, "cur_sup")}</td>
-              <td><button className={styles.saveButton}>Edit</button></td>
               <td>{status(r)}</td>
               <td><button className={styles.saveButton} onClick={() => save(r)}>Save</button></td>
             </tr>
