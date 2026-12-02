@@ -56,7 +56,7 @@ function Readings() {
             <th colSpan={2}>Cur Read</th>
             <th colSpan={2}>Action</th>
           </tr>
-          <tr>{["Name", "User", "Sup", "User", "Sup", "Rate", "Status", "Save"].map((h, i) => <th key={i}>{h}</th>)}</tr>
+          <tr>{["Name", "User", "Sup", "User", "Sup", "Status", "Save"].map((h, i) => <th key={i}>{h}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map(r => (
