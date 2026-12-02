@@ -40,7 +40,7 @@ function Readings() {
   const num = (r, f) => <input type="number" className={styles.wateruserInput} value={r[f] ?? ""} onChange={e => edit(r.id, f, e.target.value)} />;
   return (
     <div className={styles.tableContainer}>
-      <h2 className={styles.title}>Water Readings</h2>
+      <h2 className={styles.title}>Water Readings.</h2>
       <p>Total Customers Registered for billing : <strong>{customers}</strong></p>
       <div className={styles.dataUpload}>
         <button onClick={download}>Download Excel Sheet</button>
