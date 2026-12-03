@@ -3,7 +3,6 @@ import { useState } from 'react';
 import styles from '../CssFiles/MgtDashboard.module.css';
 import Agencies from './Agencies';
 import Subscriptions from './Subscription';
-import Plot from './Plot';
 function MgtDashboard(){
     const [activePage, setActivePage] = useState('agencies');
     const renderContent = () => {
@@ -12,8 +11,6 @@ function MgtDashboard(){
                 return <Agencies />;
             case 'subscriptions':
                 return <Subscriptions />;
-            case 'plot':
-                return <Plot/>;
             default:
                 return <Agencies />;
         }

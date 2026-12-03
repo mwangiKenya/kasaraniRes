@@ -2,7 +2,6 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { HashRouter, Routes, Route, Link } from "react-router-dom";
 import { useState } from "react";
-import Home from "./General/JsxFiles/Home";
 import RegWaterUser from "./Users/JsxFiles/RegWaterUser";
 import Billings from "./Billings/JsxFiles/Billings";
 import Readings from "./Readings/JsxFiles/Readings";
@@ -29,14 +28,9 @@ import CustLogin from "./Users/JsxFiles/CustLogin";
 import Portal from "./Users/JsxFiles/Portal";
 import Demo from "./Users/JsxFiles/Demo";
 import WaterHome from "./General/JsxFiles/WaterHome";
-import RentHome from "./Rentals/General/JsxFiles/RentHome";
-import Rdemo from "./Rentals/General/JsxFiles/Rdemo";
-import Plot from "./Admin/JsxFiles/Plot";
-import LandLogin from "./Rentals/LandLord/Jsxfiles/LandLogin";
-import LandDashboard from "./Rentals/LandLord/Jsxfiles/LandDashboard";
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
   const plot = {
     name: "AquaLedger",
     location: "Kasarani",
@@ -58,18 +52,9 @@ function App() {
                 </div>
                 <nav className={`Navigation ${menuOpen ? "ShowMenu" : ""}`}>
                   <Link to="/" className="MyNavLinks" onClick={() => setMenuOpen(false)}>Home</Link>
-                  <div className="ServicesDropdown" onMouseEnter={() => setServicesOpen(true)} onMouseLeave={() => setServicesOpen(false)}>
-                    <span className="MyNavLinks ServicesTrigger">Our solutions ▾</span>
-                    {servicesOpen && (
-                      <div className="DropdownMenu">
-                        <Link to="/WaterHome" className="DropdownLink" onClick={() => { setServicesOpen(false); setMenuOpen(false); }}>Water billing services</Link>
-                        <Link to="/RentHome" className="DropdownLink" onClick={() => { setServicesOpen(false); setMenuOpen(false); }}>Rental management services</Link>
-                      </div>
-                    )}
-                  </div>
                   <Link to = "/SysAdminLogin" className="MyNavLinks" onClick={() => setMenuOpen(false)}> Admin </Link>
-                  {/*<Link to="/Demo" className="MyNavLinks">Request Demo</Link>*/}
-                  {/*<Link to = "/Workers" className="MyNavLinks" onClick={() => setMenuOpen(false)}> Login to Continue </Link>*/}
+                  <Link to="/Demo" className="MyNavLinks">Request Demo</Link>
+                  <Link to = "/Workers" className="MyNavLinks" onClick={() => setMenuOpen(false)}> Login to Continue </Link>
                   <Link to = "/CustLogin" className="MyNavLinks" onClick={() => setMenuOpen(false)}>User</Link>
                 </nav>
             </div>
@@ -86,7 +71,7 @@ function App() {
           </div>
         </div>
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<WaterHome />} />
           <Route path="/RegWaterUser" element={<RegWaterUser />} />
           <Route path="/Billings" element={<Billings/>} />
           <Route path="/Readings" element = {<Readings/>}/>
@@ -113,11 +98,6 @@ function App() {
           <Route path="/Portal" element = {<Portal/>}/>
           <Route path="/Demo" element = {<Demo/>}/>
           <Route path="/WaterHome" element = {<WaterHome/>}/>
-          <Route path="/RentHome" element = {<RentHome/>}/>
-          <Route path="/Rdemo" element = {<Rdemo/>}/>
-          <Route path="/Plot" element = {<Plot/>}/>
-          <Route path="/LandLogin" element = {<LandLogin/>}/>
-          <Route path="/LandDashboard" element = {<LandDashboard/>}/>
         </Routes>
       </HashRouter>
       <ToastContainer position="top-right" autoClose={5000} />
