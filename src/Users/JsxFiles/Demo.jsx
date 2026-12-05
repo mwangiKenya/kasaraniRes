@@ -12,6 +12,7 @@ const KENYAN_COUNTIES = [
   'Turkana', 'Uasin Gishu', 'Vihiga', 'Wajir', 'West Pokot'
 ];
 function Demo() {
+  const [login,setLogin] = useState('');
   const [formData, setFormData] = useState({
     businessName: '',
     phone: '',
@@ -71,6 +72,7 @@ function Demo() {
             const data = await res.json()
             if(res.ok){
                 setSubmitted(true);
+                setLogin(data.message);
             }
             else{
                 toast.error(`Can't reqister your account now. Contact our support team`);
@@ -88,27 +90,11 @@ function Demo() {
         <div className={styles.card}>
           <div className={styles.successBox}>
             <div className={styles.checkIcon}>✓</div>
-            <h2 className={styles.title}>Demo Request Received</h2>
-            <p className={styles.subtitle}>
-              Thank you, <strong>{formData.businessName}</strong>. Our team will reach out via{' '}
-              <strong>{formData.email}</strong> or <strong>{formData.phone}</strong> shortly to set up your account.
-            </p>
-            <button
-              type="button"
-              className={styles.submitBtn}
-              onClick={() => {
-                setSubmitted(false);
-                setFormData({
-                  businessName: '',
-                  phone: '',
-                  email: '',
-                  county: '',
-                  address: ''
-                });
-              }}
-            >
-              Submit Another Request
-            </button>
+            <h2 className={styles.title}>Account created successifully</h2>
+            <h3>Proceed to login now</h3>
+            <h3>Username: {formData.email} Password: {login}</h3>
+            <h3>Change your password immidiately you login</h3>
+            <p>Welcome</p>
           </div>
         </div>
       </section>
@@ -119,12 +105,12 @@ function Demo() {
       <div className={styles.card}>
         <header className={styles.header}>
           <span className={styles.badge}>Tell us about your business</span>
-          <h1 className={styles.title}>Request a Demo Account</h1>
+          <h1 className={styles.title}>Create Account</h1>
           <p className={styles.subtitle}>
-            Enter your business details below and we will provision your tailored demo environment.
+            Enter your business details below to create an active account.
           </p>
         </header>
-        <form className={styles.form} onSubmit={handleSubmit} noValidate>
+        <form className={styles.form} onSubmit={handleSubmit} noValidate autoComplete='off'>
           <div className={styles.fieldGroup}>
             <label htmlFor="businessName" className={styles.label}>
               Business Name <span className={styles.req}>*</span>
@@ -214,7 +200,7 @@ function Demo() {
             </div>
           </div>
           <button type="submit" className={styles.submitBtn}>
-            Request Demo Account →
+            Create Account →
           </button>
         </form>
       </div>

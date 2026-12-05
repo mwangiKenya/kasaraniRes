@@ -28,6 +28,7 @@ import CustLogin from "./Users/JsxFiles/CustLogin";
 import Portal from "./Users/JsxFiles/Portal";
 import Demo from "./Users/JsxFiles/Demo";
 import WaterHome from "./General/JsxFiles/WaterHome";
+import LiveRead from "./Readings/JsxFiles/LiveRead";
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -52,10 +53,12 @@ function App() {
                 </div>
                 <nav className={`Navigation ${menuOpen ? "ShowMenu" : ""}`}>
                   <Link to="/" className="MyNavLinks" onClick={() => setMenuOpen(false)}>Home</Link>
-                  <Link to = "/SysAdminLogin" className="MyNavLinks" onClick={() => setMenuOpen(false)}> Admin </Link>
-                  <Link to="/Demo" className="MyNavLinks">Request Demo</Link>
+                  {/*<Link to = "/SysAdminLogin" className="MyNavLinks" onClick={() => setMenuOpen(false)}> Admin </Link>*/}
+                  <Link to="/Demo" className="MyNavLinks">Get started</Link>
                   <Link to = "/Workers" className="MyNavLinks" onClick={() => setMenuOpen(false)}> Login to Continue </Link>
-                  <Link to = "/CustLogin" className="MyNavLinks" onClick={() => setMenuOpen(false)}>User</Link>
+                  {/*<Link to = "/CustLogin" className="MyNavLinks" onClick={() => setMenuOpen(false)}>User</Link>*/}
+                  <Link to="/Guide" className="MyNavLinks">Get our guide</Link>
+                  <Link to="/Partner" className="MyNavLinks">Partner with us</Link>
                 </nav>
             </div>
             <div>
@@ -98,6 +101,7 @@ function App() {
           <Route path="/Portal" element = {<Portal/>}/>
           <Route path="/Demo" element = {<Demo/>}/>
           <Route path="/WaterHome" element = {<WaterHome/>}/>
+          <Route path="/LiveRead" element = {<LiveRead/>}/>
         </Routes>
       </HashRouter>
       <ToastContainer position="top-right" autoClose={5000} />

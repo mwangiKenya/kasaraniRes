@@ -12,9 +12,11 @@ import Sms from "../../Billings/JsxFiles/Sms";
 import Reminder from "../../Billings/JsxFiles/Reminder";
 import Payments from "../../Billings/JsxFiles/Payments";
 import ReadingsHistory from "../../Readings/JsxFiles/ReadingsHistory";
+import LiveRead from "../../Readings/JsxFiles/LiveRead";
 import { toast } from "react-toastify";
 import PayOpitions from "../../Billings/JsxFiles/PayOptions";
 import mainUrl from "../../api";
+import PayHist from "../../Billings/JsxFiles/PayHist";
 const BACKEND_URL = mainUrl;
 function Dashboard() {
     const [activeView, setActiveView] = useState("analytics");
@@ -28,11 +30,20 @@ function Dashboard() {
     const renderContent = () => {
         switch (activeView) {
             case "analytics":
-                return <Analytics />;
+                return <Analytics activeView={activeView}
+                setActiveView={setActiveView}/>;
             case "readings":
-                return <Readings />;
+                return <Readings activeView={activeView}
+                setActiveView={setActiveView}/>;
+            case "liveread":
+                return <LiveRead activeView={activeView}
+                setActiveView={setActiveView}/>
             case "billings":
-                return <Billings />;
+                return <Billings activeView={activeView}
+                setActiveView={setActiveView}/>;
+            case 'payhist':
+                return <PayHist activeView={activeView}
+                setActiveView={setActiveView}/>;
             case "register":
                 return <RegWaterUser activeView={activeView}
                 setActiveView={setActiveView}/>;
@@ -49,7 +60,8 @@ function Dashboard() {
                 return <EmployeesList activeView={activeView}
                 setActiveView={setActiveView}/>;
             case "hist":
-                return <ReadingsHistory />;
+                return <ReadingsHistory activeView={activeView}
+                setActiveView={setActiveView}/>;
             case "sms":
                 return <Sms activeView={activeView}
                 setActiveView={setActiveView}/>;
@@ -145,7 +157,7 @@ function Dashboard() {
                     sidebarOpen ? "" : styles.sidebarCollapsed
                 }`}
             >
-                <h2 className={styles.logo}>Admin Dashboard</h2>
+                <h3 className={styles.logo}>Powered by AquaLedger</h3>
                 <nav className={styles.nav}>
                     <button
                         className={`${styles.navItem} ${
@@ -179,30 +191,7 @@ function Dashboard() {
                     >
                         Send Bills
                     </button>
-                    {/*<button
-                        className={`${styles.navItem} ${
-                            activeView === "reminder" ? styles.active : ""
-                        }`}
-                        onClick={() => setActiveView("reminder")}
-                    >
-                        Reminder SMS
-                    </button>
-                    <button
-                        className={`${styles.navItem} ${
-                            activeView === "payoptions" ? styles.active : ""
-                        }`}
-                        onClick={() => setActiveView("payoptions")}
-                    >
-                        Payment details
-                    </button>
-                    <button
-                        className={`${styles.navItem} ${
-                            activeView === "register" ? styles.active : ""
-                        }`}
-                        onClick={() => setActiveView("register")}
-                    >
-                        Register New Customer
-                    </button>*/}
+                    
                     <button
                         className={`${styles.navItem} ${
                             activeView === "users" ? styles.active : ""
@@ -211,14 +200,7 @@ function Dashboard() {
                     >
                         Registered Customers
                     </button>
-                    {/*<button
-                        className={`${styles.navItem} ${
-                            activeView === "regw" ? styles.active : ""
-                        }`}
-                        onClick={() => setActiveView("regw")}
-                    >
-                        Register System Users
-                    </button>*/}
+                    
                     <button
                         className={`${styles.navItem} ${
                             activeView === "emp" ? styles.active : ""

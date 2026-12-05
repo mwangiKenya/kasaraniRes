@@ -1,4 +1,4 @@
-import styles from "../CssFiles/Reminder.module.css";
+import styles from "../CssFiles/Sms.module.css";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { authFetch } from "../../api";
@@ -273,32 +273,14 @@ function Reminder(props) {
   return (
     <div className={styles.container}>
       <div className={styles.headerSection}>
-        <div>
-          <h1 className={styles.header1}>Reminder Dashboard</h1>
-          <p className={styles.subtitle}>Compose and send payment reminder SMS to customers</p>
+        <div className={styles.sendActions}>
+            <button className={styles.sendBtn} onClick={sendSelected} disabled={sending || !dates}>
+              {sending ? "Sending..." : `Send Selected Reminders (${selected.length})`}
+            </button>
+            <button className={styles.sendBtn}
+            onClick={() => props.setActiveView("sms")}>Send Bills</button>
         </div>
-        <button className={styles.sendBtn} onClick={sendSelected} disabled={sending || !dates}>
-          {sending ? "Sending..." : `Send Selected Reminders (${selected.length})`}
-        </button>
-        <button className={styles.sendBtn}
-        onClick={() => props.setActiveView("sms")}>Send Bills</button>
         <div className={styles.controls}>
-          <div className={styles.dateSection}>
-            <div>
-              <label>Reading Date (set on SMS page)</label>
-              <div>
-                <strong>{dates ? fmt(dates.billing) : "Loading..."}</strong>
-              </div>
-            </div>
-          </div>
-          <div className={styles.dateSection}>
-            <div>
-              <label>Pay By Date (set on SMS page)</label>
-              <div>
-                <strong>{dates ? fmt(dates.due) : "Loading..."}</strong>
-              </div>
-            </div>
-          </div>
           <div className={styles.dateSection}>
             <div>
               <label>SMS Type For All Customers</label>

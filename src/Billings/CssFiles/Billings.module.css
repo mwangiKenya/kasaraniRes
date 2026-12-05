@@ -1,6 +1,4 @@
-/* Import modern font */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
 :root {
   --primary-color: #4CAF50;
   --secondary-color: #2E7D32;
@@ -10,7 +8,6 @@
   --input-border: #ccc;
   --shadow-color: rgba(0,0,0,0.15);
 }
-
 body {
   font-family: 'Inter', Arial, sans-serif;
   color: var(--text-color);
@@ -18,155 +15,179 @@ body {
   margin: 0;
   padding: 0;
 }
+.dataUploada {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: #f8f9fa;
+  padding: 1% 2%;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  margin-bottom: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
 
-/* Main container */
+.dataUploada button {
+  background-color: #007bff;
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dataUploada button:hover {
+  background-color: #0056b3;
+}
+
+.dataUploada button:active {
+  transform: scale(0.98);
+}
+
+.dataUploada input[type="file"] {
+  font-size: 14px;
+  color: #555;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px dashed #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
 .mainDiv {
   padding: 30px;
   width: 100%;
   overflow-x: auto;
-  margin: 5% auto;
+  margin: 0% auto;
   background-color: var(--bg-color);
   border-radius: 15px;
   box-shadow: 0 8px 20px var(--shadow-color);
   text-align: center;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-
 .mainDiv:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 25px var(--shadow-color);
 }
-
-/* Table styling */
 .billingTable {
   width: 100%;
-  border-collapse: collapse;
-  margin-top: 25px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: 'Inter', sans-serif;
   font-size: 0.95rem;
-  overflow-x: auto;
+  margin-top: 0px;
 }
 
 .billingTable th,
 .billingTable td {
-  border: 1px solid #e0e0e0;
-  padding: 12px 15px;
+  padding: 8px 10px;
   text-align: center;
-  transition: background-color 0.3s ease;
-  color: black;
+  vertical-align: middle;
+  color: #000000;
 }
 
 .billingTable th {
-  background-color: var(--primary-color);
-  color: white;
+  background-color: #2563eb;
+  color: #ffffff;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 0.3px solid #aeabab38;
 }
 
 .billingTable tr:nth-child(even) {
-  background-color: #f7f7f7;
+  background-color: #f3f4f6;
 }
 
 .billingTable tr:hover {
-  background-color: #e6f4ea;
-}
-
-.billingTable td input {
-  width: 100%;       /* Fill the cell available width */
-  padding: 8px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--input-border);
-  box-sizing: border-box; /* IMPORTANT: Ensures padding doesn't increase width */
-  margin: 0;         /* Remove your previous 1% 3% 1% 1% margin which pushes it out */
-  min-width: 80px;   /* Ensures it never gets too small to read */
-}
-
-/* Remove or update the specific BillingsInput class if it's adding extra padding */
-.BillingsInput {
-  padding: 8px 10px; /* Consolidate with the rule above */
-}
-
-.billingTable td input:focus {
-  outline: none;
-  border-color: var(--primary-color);
-  box-shadow: 0 0 5px var(--primary-color);
-}
-
-/* Button styling */
-.btnSave {
-  background-color: var(--primary-color);
-  color: white;
-  border: none;
-  padding: 8px 18px;
-  border-radius: 8px;
+  background-color: #e0f2fe;
   cursor: pointer;
+}
+
+.billingTable td:last-child {
+  width: 120px;
+  white-space: nowrap;
+}
+.btnSave {
+  background-color: #22c55e;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
   font-weight: 500;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  color: #ffffff;
+  cursor: pointer;
+  width: 100%;
+  max-width: 100px;
+  box-sizing: border-box;
 }
-
 .btnSave:hover {
-  background-color: var(--hover-color);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+  background-color: #16a34a;
+  transform: scale(1.05);
 }
-.search {
-  padding: 10px 14px;
-  width: 280px;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
+.BillingsInput {
+  width: 90px;
+  max-width: 100%;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: #0f172a;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  text-align: center;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.BillingsInput:hover {
+  border-color: #94a3b8;
+}
+
+.BillingsInput:focus {
   outline: none;
-  font-size: 14px;
-  transition: 0.2s;
-  background: #fff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
-.search:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+.BillingsInput::-webkit-inner-spin-button,
+.BillingsInput::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
-
-/* Responsive design */
 @media (max-width: 1024px) {
   .mainDiv {
     margin: 5% 2%;
     padding: 20px;
   }
-  
   .billingTable td input {
     width: 80%;
   }
 }
-
 @media (max-width: 768px) {
   .billingTable th,
   .billingTable td {
     padding: 8px 10px;
     font-size: 0.85rem;
   }
-
   .btnSave {
     padding: 6px 14px;
     font-size: 0.85rem;
   }
 }
-
 @media (max-width: 480px) {
   .billingTable {
     font-size: 0.8rem;
   }
-
   .billingTable td input {
     width: 100%;
   }
 }
-
-/* ======================================================================
-   PENALTY / DISCOUNT UI ADDITIONS
-   Append the contents below to the bottom of your existing
-   Billings.module.css file. Nothing here overrides your existing rules.
-   ====================================================================== */
-
-/* Badge shown in the "Penalty / Discount" column */
 .penaltyBadge {
   display: inline-block;
   padding: 4px 10px;
@@ -176,25 +197,20 @@ body {
   margin-right: 6px;
   white-space: nowrap;
 }
-
 .penaltyPositive {
   background-color: #fee2e2;
   color: #b91c1c;
 }
-
 .penaltyNegative {
   background-color: #dcfce7;
   color: #15803d;
 }
-
 .penaltyNone {
   color: #94a3b8;
   font-size: 12px;
   font-style: italic;
   margin-right: 6px;
 }
-
-/* Small "Remove" button next to the penalty/discount badge */
 .btnResetPenalty {
   background-color: transparent;
   color: #64748b;
@@ -205,14 +221,11 @@ body {
   cursor: pointer;
   transition: all 0.15s ease;
 }
-
 .btnResetPenalty:hover {
   background-color: #f1f5f9;
   border-color: #94a3b8;
   color: #334155;
 }
-
-/* Select dropdown in the "Adjust" column */
 .adjustSelect {
   padding: 6px 10px;
   border-radius: 6px;
@@ -222,15 +235,11 @@ body {
   cursor: pointer;
   min-width: 110px;
 }
-
 .adjustSelect:focus {
   outline: none;
   border-color: #0ea5e9;
   box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.15);
 }
-
-/* ================= Modal ================= */
-
 .modalOverlay {
   position: fixed;
   inset: 0;
@@ -241,7 +250,6 @@ body {
   z-index: 1000;
   animation: fadeIn 0.15s ease;
 }
-
 .modalBox {
   background-color: #ffffff;
   border-radius: 12px;
@@ -251,19 +259,16 @@ body {
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
   animation: slideUp 0.18s ease;
 }
-
 .modalTitle {
   margin: 0 0 4px 0;
   font-size: 20px;
   color: #0f172a;
 }
-
 .modalSubtitle {
   margin: 0 0 16px 0;
   font-size: 14px;
   color: #475569;
 }
-
 .modalLabel {
   display: block;
   font-size: 13px;
@@ -271,7 +276,6 @@ body {
   color: #334155;
   margin-bottom: 6px;
 }
-
 .modalInput {
   width: 100%;
   box-sizing: border-box;
@@ -281,25 +285,21 @@ body {
   font-size: 15px;
   margin-bottom: 8px;
 }
-
 .modalInput:focus {
   outline: none;
   border-color: #0ea5e9;
   box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
 }
-
 .modalHint {
   font-size: 12px;
   color: #94a3b8;
   margin: 0 0 20px 0;
 }
-
 .modalActions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
 }
-
 .btnCancel {
   background-color: #f1f5f9;
   color: #334155;
@@ -309,51 +309,22 @@ body {
   font-size: 14px;
   cursor: pointer;
 }
-
 .btnCancel:hover {
   background-color: #e2e8f0;
 }
-
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-
 @keyframes slideUp {
   from { transform: translateY(12px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
-
-
-/* ======================================================================
-   ======================================================================
-   MOBILE-ONLY STYLES  (phones and small tablets: max-width 768px)
-
-   Everything below lives inside media queries, so the desktop / laptop
-   layout above is completely untouched.
-
-   What changes on mobile:
-   1. The 13-column table becomes one clean CARD per customer
-      (name + status on top, key numbers in tiles, "To pay" highlighted,
-      then the Paid input and the Save / Adjust actions).
-   2. The upload toolbar becomes a stacked card with full-width,
-      thumb-sized buttons.
-   3. The Penalty / Discount modal becomes a bottom sheet.
-
-   NOTE: field labels on the cards come from the column ORDER
-   (td:nth-child(n)). If you ever add / remove / reorder columns in
-   Billings.jsx, update the labels + `order` values in the
-   "CARD LABELS" and "CARD LAYOUT" sections below.
-   ====================================================================== */
-
 @keyframes sheetUp {
   from { transform: translateY(100%); }
   to { transform: translateY(0); }
 }
-
 @media (max-width: 768px) {
-
-  /* ---------------- Page shell ---------------- */
   .mainDiv {
     width: auto;
     box-sizing: border-box;
@@ -366,13 +337,10 @@ body {
     text-align: left;
     transition: none;
   }
-
-  /* no "lift on hover" - it sticks after a tap on touch screens */
   .mainDiv:hover {
     transform: none;
     box-shadow: none;
   }
-
   .mainDiv > h1 {
     margin: 8px 4px 16px;
     font-size: 1.6rem;
@@ -380,8 +348,6 @@ body {
     font-weight: 700;
     color: #0f172a;
   }
-
-  /* ---------------- Shared button feel (thumb friendly) ---------------- */
   .btnSave,
   .btnCancel {
     min-height: 46px;
@@ -391,16 +357,13 @@ body {
     border-radius: 12px;
     -webkit-tap-highlight-color: transparent;
   }
-
   .btnSave:hover {
     transform: none;
   }
-
   .btnSave:active,
   .btnCancel:active {
     transform: scale(0.98);
   }
-
   .btnSave:disabled,
   .btnCancel:disabled {
     opacity: 0.45;
@@ -408,9 +371,6 @@ body {
     transform: none;
     box-shadow: none;
   }
-
-  /* ---------------- Upload toolbar (stacked card) ---------------- */
-  /* The toolbar is the only direct <div> inside .mainDiv */
   .mainDiv > div {
     display: grid;
     gap: 10px;
@@ -420,26 +380,19 @@ body {
     border-radius: 16px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
   }
-
-  /* Download Excel + Upload Sheet: full width (overrides inline margins) */
   .mainDiv > div > button {
     width: 100%;
     margin-left: 0 !important;
   }
-
-  /* "Download Excel" = secondary / outlined */
   .mainDiv > div > button:first-of-type {
     background: #ffffff;
     color: var(--secondary-color);
     border: 1.5px solid var(--primary-color);
     box-shadow: none;
   }
-
   .mainDiv > div > button:first-of-type:active {
     background: #e8f5e9;
   }
-
-  /* File picker */
   .mainDiv > div > input[type="file"] {
     width: 100%;
     box-sizing: border-box;
@@ -451,7 +404,6 @@ body {
     border: 1.5px dashed #cbd5e1;
     border-radius: 12px;
   }
-
   .mainDiv > div > input[type="file"]::file-selector-button {
     margin-right: 12px;
     padding: 9px 14px;
@@ -463,12 +415,9 @@ body {
     font-weight: 600;
     cursor: pointer;
   }
-
   .mainDiv > div > input[type="file"]:disabled {
     opacity: 0.55;
   }
-
-  /* Status message shown while reviewing an uploaded sheet */
   .mainDiv > div > span {
     display: block;
     margin-left: 0 !important;
@@ -480,8 +429,6 @@ body {
     line-height: 1.45;
     font-style: normal !important;
   }
-
-  /* Extract / Commit / Rollback area */
   .mainDiv > div > div {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -490,18 +437,13 @@ body {
     padding-top: 12px;
     border-top: 1px dashed #e2e8f0;
   }
-
   .mainDiv > div > div > button {
     width: 100%;
     margin-left: 0 !important;
   }
-
-  /* "Extract Data" takes the whole first row; Commit + Rollback share the next */
   .mainDiv > div > div > button:first-child {
     grid-column: 1 / -1;
   }
-
-  /* ---------------- Table -> customer cards ---------------- */
   .billingTable {
     display: block;
     margin-top: 16px;
@@ -509,9 +451,6 @@ body {
     border-collapse: separate;
     overflow: visible;
   }
-
-  /* header row is replaced by the per-field labels on each card
-     (kept in the DOM, just visually hidden, for screen readers) */
   .billingTable thead {
     position: absolute;
     width: 1px;
@@ -523,12 +462,9 @@ body {
     white-space: nowrap;
     border: 0;
   }
-
   .billingTable tbody {
     display: block;
   }
-
-  /* CARD */
   .billingTable tbody tr,
   .billingTable tbody tr:nth-child(even),
   .billingTable tbody tr:hover {
@@ -543,8 +479,6 @@ body {
     border-radius: 18px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
   }
-
-  /* every cell: no table borders, label above value */
   .billingTable tbody td {
     display: flex;
     flex-direction: column;
@@ -559,8 +493,6 @@ body {
     transition: none;
     word-break: break-word;
   }
-
-  /* small muted field label (text comes from CARD LABELS below) */
   .billingTable tbody td::before {
     content: "";
     font-size: 12px;
@@ -568,8 +500,6 @@ body {
     line-height: 1.2;
     color: #64748b;
   }
-
-  /* ---- CARD LABELS (column order in Billings.jsx) ---- */
   .billingTable tbody td:nth-child(1)::before  { content: "ID"; }
   .billingTable tbody td:nth-child(3)::before  { content: "Phone"; }
   .billingTable tbody td:nth-child(4)::before  { content: "Units used"; }
@@ -581,16 +511,10 @@ body {
   .billingTable tbody td:nth-child(10)::before { content: "To pay (KES)"; }
   .billingTable tbody td:nth-child(12)::before { content: "Action"; }
   .billingTable tbody td:nth-child(13)::before { content: "Adjust"; }
-
-  /* Name and Status don't need a label */
   .billingTable tbody td:nth-child(2)::before,
   .billingTable tbody td:nth-child(11)::before {
     display: none;
   }
-
-  /* ---- CARD LAYOUT (order + width of each field) ----
-     Visual order: ID | Status  /  Name  /  Phone  /  Units | Rate  /
-     Bill | Prev bal  /  Penalty  /  To pay  /  Paid  /  Save | Adjust */
   .billingTable tbody td:nth-child(1)  { order: 1; }
   .billingTable tbody td:nth-child(11) { order: 2; }
   .billingTable tbody td:nth-child(2)  { order: 3;  grid-column: 1 / -1; }
@@ -604,8 +528,6 @@ body {
   .billingTable tbody td:nth-child(9)  { order: 11; grid-column: 1 / -1; }
   .billingTable tbody td:nth-child(12) { order: 12; }
   .billingTable tbody td:nth-child(13) { order: 13; }
-
-  /* ID chip (top-left) */
   .billingTable tbody td:nth-child(1) {
     flex-direction: row;
     align-items: center;
@@ -618,12 +540,9 @@ body {
     font-weight: 700;
     color: #334155;
   }
-
   .billingTable tbody td:nth-child(1)::before {
     font-weight: 500;
   }
-
-  /* Status chip (top-right) */
   .billingTable tbody td:nth-child(11) {
     flex-direction: row;
     align-items: center;
@@ -636,16 +555,12 @@ body {
     font-weight: 700;
     color: #334155;
   }
-
-  /* Name = card title */
   .billingTable tbody td:nth-child(2) {
     font-size: 1.2rem;
     font-weight: 700;
     line-height: 1.25;
     color: #0f172a;
   }
-
-  /* Phone on one line: "Phone  0712 345 678" */
   .billingTable tbody td:nth-child(3) {
     flex-direction: row;
     align-items: center;
@@ -654,8 +569,6 @@ body {
     font-size: 0.95rem;
     color: #334155;
   }
-
-  /* number tiles: Units, Rate, Bill, Prev balance, Penalty/Discount */
   .billingTable tbody td:nth-child(4),
   .billingTable tbody td:nth-child(5),
   .billingTable tbody td:nth-child(6),
@@ -668,30 +581,24 @@ body {
     font-size: 1.05rem;
     font-weight: 600;
   }
-
-  /* Penalty / Discount tile: badge(s) + Remove button on one wrapping row */
   .billingTable tbody td:nth-child(8) {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
   }
-
   .billingTable tbody td:nth-child(8)::before {
     flex: 0 0 100%;
   }
-
   .penaltyBadge {
     margin-right: 0;
     padding: 5px 12px;
     font-size: 13px;
   }
-
   .penaltyNone {
     margin-right: 0;
     font-size: 13px;
   }
-
   .btnResetPenalty {
     min-height: 32px;
     padding: 4px 12px;
@@ -700,13 +607,10 @@ body {
     border-radius: 8px;
     -webkit-tap-highlight-color: transparent;
   }
-
   .btnResetPenalty:disabled {
     opacity: 0.45;
     cursor: not-allowed;
   }
-
-  /* "To pay" = the number that matters, so it stands out */
   .billingTable tbody td:nth-child(10) {
     padding: 12px 14px;
     background: #ecfdf3;
@@ -717,16 +621,12 @@ body {
     line-height: 1.15;
     color: #14532d;
   }
-
   .billingTable tbody td:nth-child(10)::before {
     color: #2e7d32;
   }
-
-  /* Paid input: big, readable, no iOS zoom-on-focus (16px) */
   .billingTable tbody td:nth-child(9) {
     align-items: stretch;
   }
-
   .billingTable tbody td:nth-child(9) input {
     width: 100%;
     min-width: 0;
@@ -740,27 +640,21 @@ body {
     border-radius: 12px;
     box-sizing: border-box;
   }
-
   .billingTable tbody td:nth-child(9) input:focus {
     border-color: var(--primary-color);
     box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
   }
-
   .billingTable tbody td:nth-child(9) input:disabled {
     background: #f1f5f9;
     color: #94a3b8;
   }
-
-  /* Save + Adjust: equal height, full width of their half */
   .billingTable tbody td:nth-child(12),
   .billingTable tbody td:nth-child(13) {
     align-items: stretch;
   }
-
   .billingTable tbody td:nth-child(12) button {
     width: 100%;
   }
-
   .billingTable tbody td:nth-child(13) select {
     width: 100%;
     min-width: 0;
@@ -772,17 +666,13 @@ body {
     background-color: #ffffff;
     box-sizing: border-box;
   }
-
   .billingTable tbody td:nth-child(13) select:disabled {
     background-color: #f1f5f9;
     color: #94a3b8;
   }
-
-  /* ---------------- Penalty / Discount modal -> bottom sheet ---------------- */
   .modalOverlay {
     align-items: flex-end;
   }
-
   .modalBox {
     position: relative;
     box-sizing: border-box;
@@ -794,8 +684,6 @@ body {
     border-radius: 22px 22px 0 0;
     animation: sheetUp 0.25s ease;
   }
-
-  /* little grab handle */
   .modalBox::before {
     content: "";
     position: absolute;
@@ -807,71 +695,57 @@ body {
     border-radius: 999px;
     background: #cbd5e1;
   }
-
   .modalTitle {
     font-size: 1.3rem;
   }
-
   .modalSubtitle {
     font-size: 15px;
     margin-bottom: 18px;
   }
-
   .modalLabel {
     font-size: 14px;
     margin-bottom: 8px;
   }
-
   .modalInput {
     min-height: 52px;
     padding: 12px 14px;
-    font-size: 16px; /* prevents iOS zoom on focus */
+    font-size: 16px;
     border-radius: 12px;
     margin-bottom: 10px;
   }
-
   .modalHint {
     font-size: 13px;
     line-height: 1.45;
     margin-bottom: 20px;
   }
-
   .modalActions {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
-
   .modalActions .btnSave,
   .modalActions .btnCancel {
     width: 100%;
     min-height: 50px;
   }
 }
-
-/* Small phones */
 @media (max-width: 480px) {
   .mainDiv {
     margin: 8px 8px 24px;
   }
-
   .mainDiv > h1 {
     font-size: 1.45rem;
   }
-
   .billingTable tbody tr,
   .billingTable tbody tr:nth-child(even),
   .billingTable tbody tr:hover {
     padding: 14px;
     gap: 10px;
   }
-
   .billingTable tbody td:nth-child(10) {
     font-size: 1.45rem;
   }
 }
-
-/* Respect users who prefer less motion */
 @media (max-width: 768px) and (prefers-reduced-motion: reduce) {
   .modalBox {
     animation: none;

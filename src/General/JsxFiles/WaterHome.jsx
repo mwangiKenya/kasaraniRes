@@ -61,41 +61,6 @@ function WaterHome() {
 
     return (
         <main className={styles.home}>
-            <header className={styles.header}>
-                <div className={styles.navContainer}>
-                    <a href={baseUrl} className={styles.logo} onClick={closeMenu}>
-                        <span className={styles.logoIcon}>A</span>
-                        <span>Aqua<span>Ledger</span></span>
-                    </a>
-
-                    <button
-                        className={styles.menuToggle}
-                        onClick={() => setMenuOpen(!menuOpen)}
-                        aria-label="Toggle navigation"
-                        aria-expanded={menuOpen}
-                    >
-                        {menuOpen ? "✕" : "☰"}
-                    </button>
-
-                    <nav className={`${styles.navigation} ${menuOpen ? styles.navigationOpen : ""}`}>
-                        <a href="#home" onClick={closeMenu}>Home</a>
-                        <a href="#features" onClick={closeMenu}>Features</a>
-                        <a href="#how-it-works" onClick={closeMenu}>How It Works</a>
-                        <a href="#about" onClick={closeMenu}>About</a>
-
-                        <div className={styles.mobileActions}>
-                            <a href={`${baseUrl}login`} className={styles.loginButton}>Login</a>
-                            <a href={`${baseUrl}register`} className={styles.navButton}>Get Started</a>
-                        </div>
-                    </nav>
-
-                    <div className={styles.navActions}>
-                        <a href={`#/Workers`} className={styles.loginButton}>Login</a>
-                        <a href={`#/Demo`} className={styles.navButton}>Get Started <span>→</span></a>
-                    </div>
-                </div>
-            </header>
-
             <section className={styles.hero} id="home">
                 <div className={styles.heroImages}>
                     <div className={styles.heroImageOne}></div>
@@ -140,10 +105,7 @@ function WaterHome() {
                     </div>
                 </div>
 
-                <a href="#features" className={styles.scrollIndicator}>
-                    <span></span>
-                    Scroll to explore
-                </a>
+                
             </section>
 
             <section className={styles.intro} id="about">

@@ -152,12 +152,12 @@
 }
 
 .heroImageOne {
-    background-image: url("/bill.png");
+    background-image: url("/bill1.jpg");
     animation-name: imageOne;
 }
 
 .heroImageTwo {
-    background-image: url("/drop.jpeg");
+    background-image: url("/boll1.jpg");
     animation-name: imageTwo;
 }
 

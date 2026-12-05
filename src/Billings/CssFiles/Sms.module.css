@@ -1,1131 +1,336 @@
-/* ============================================================
-   SMS DASHBOARD — MANAGEMENT GRADE
-   Theme: Executive Command Center
-   Palette: Deep Navy · Warm Gold · Slate · Ivory
-   Font: DM Serif Display (headings) + DM Sans (body)
-   ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&display=swap');
-
-/* ============================================================
-   CSS VARIABLES
-   ============================================================ */
 .container {
-  --navy-deep:    #0b1120;
-  --navy-mid:     #111827;
-  --navy-surface: #1a2438;
-  --navy-raised:  #212e45;
-  --navy-border:  #2a3a55;
-  --navy-hover:   #253350;
-
-  --gold:         #c9a84c;
-  --gold-light:   #e2c278;
-  --gold-dim:     #a07a30;
-  --gold-glow:    rgba(201, 168, 76, 0.18);
-
-  --ivory:        #f5f0e8;
-  --ivory-dim:    #c8bfa8;
-  --slate:        #8a9bb8;
-  --slate-dim:    #4f6180;
-
-  --sent-bg:      #0d2e1e;
-  --sent-text:    #4ade80;
-  --sent-border:  #16553a;
-  --unsent-bg:    #2d1515;
-  --unsent-text:  #f87171;
-  --unsent-border:#5c2020;
-  --edited-bg:    #2a2010;
-  --edited-text:  #fbbf24;
-  --edited-border:#5c4010;
-  --default-bg:   #1a2438;
-  --default-text: #8a9bb8;
-  --default-border:#2a3a55;
-
-  --radius-sm:    6px;
-  --radius-md:    10px;
-  --radius-lg:    14px;
-  --radius-xl:    20px;
-
-  --shadow-card:  0 4px 24px rgba(0,0,0,0.4), 0 1px 4px rgba(0,0,0,0.3);
-  --shadow-glow:  0 0 0 1px var(--gold-dim), 0 4px 24px var(--gold-glow);
-  --shadow-btn:   0 2px 12px rgba(201,168,76,0.3);
-
-  --transition:   all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-
-  font-family: 'DM Sans', sans-serif;
-  background: var(--navy-deep);
-  color: var(--ivory);
+  width: 100%;
   min-height: 100vh;
-  padding: 0;
-  margin: 0;
+  padding: 24px;
+  background: #f8fafc;
+  color: #1e293b;
+  box-sizing: border-box;
 }
-
-/* ============================================================
-   PAGE LAYOUT
-   ============================================================ */
-.container {
-  padding: 32px 36px 60px;
-  background:
-    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(201,168,76,0.07) 0%, transparent 70%),
-    var(--navy-deep);
-}
-
-/* ============================================================
-   HEADER SECTION
-   ============================================================ */
 .headerSection {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  grid-template-rows: auto auto;
-  align-items: start;
-  gap: 0 24px;
-  background: var(--navy-surface);
-  border: 1px solid var(--navy-border);
-  border-top: 2px solid var(--gold);
-  border-radius: var(--radius-lg);
-  padding: 28px 32px;
-  margin-bottom: 28px;
-  box-shadow: var(--shadow-card);
-  position: relative;
-  overflow: hidden;
-}
-
-.headerSection::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  opacity: 0.6;
-}
-
-/* title block occupies first column, both rows */
-.headerSection > div:first-child {
-  grid-column: 1;
-  grid-row: 1 / 3;
-  align-self: center;
-}
-
-.header1 {
-  font-family: 'DM Serif Display', serif;
-  font-size: 28px;
-  font-weight: 400;
-  color: var(--ivory);
-  margin: 0 0 6px;
-  letter-spacing: 0.2px;
-  line-height: 1.2;
-}
-
-.header1::after {
-  content: '';
-  display: block;
-  width: 40px;
-  height: 2px;
-  background: var(--gold);
-  margin-top: 10px;
-  border-radius: 2px;
-}
-
-.subtitle {
-  font-size: 13px;
-  color: var(--slate);
-  margin: 14px 0 0;
-  font-weight: 400;
-  letter-spacing: 0.2px;
-}
-
-.sendActions {
-  grid-column: 3;
-  grid-row: 1;
-  align-self: start;
   display: flex;
-  flex-wrap: nowrap;
-  gap: 10px;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  margin-bottom: 22px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #2563eb;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
 }
-.sendBtn {
-  flex: 0 0 auto;
-  padding: 11px 18px;
-  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dim) 100%);
-  color: var(--navy-deep);
-  border: none;
-  border-radius: var(--radius-md);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
+.headerSection h4 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 18px;
   font-weight: 700;
-  letter-spacing: 0.4px;
-  cursor: pointer;
-  transition: var(--transition);
-  box-shadow: var(--shadow-btn);
-  white-space: nowrap;
-  text-transform: uppercase;
 }
-
-.sendBtn:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
-  box-shadow: 0 4px 20px rgba(201,168,76,0.5);
-  transform: translateY(-1px);
+.sendActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
 }
-
-.sendBtn:active:not(:disabled) {
-  transform: translateY(0);
-}
-
-.sendBtn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  transform: none;
-}
-
-/* date section: bottom row, spans cols 2-3 */
 .dateSection {
-  grid-column: 2 / 4;
-  grid-row: 2;
   display: flex;
   align-items: flex-end;
   gap: 16px;
   flex-wrap: wrap;
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid var(--navy-border);
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
 }
-
+.dateSection > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
 .dateSection label {
-  display: block;
-  font-size: 10px;
+  color: #475569;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--gold);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 6px;
 }
-
-.dateSection input[type="date"] {
+.dateSection input,
+.TestingPhoneNumber,
+.modalBox input[type="text"] {
+  min-height: 38px;
   padding: 9px 12px;
-  background: var(--navy-mid);
-  border: 1px solid var(--navy-border);
-  border-radius: var(--radius-sm);
-  color: var(--ivory);
-  font-family: 'DM Sans', sans-serif;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1e293b;
   font-size: 13px;
   outline: none;
-  transition: var(--transition);
-  color-scheme: dark;
+  box-sizing: border-box;
 }
-
-.dateSection input[type="date"]:focus {
-  border-color: var(--gold-dim);
-  box-shadow: 0 0 0 3px var(--gold-glow);
+.dateSection input:focus,
+.TestingPhoneNumber:focus,
+.modalBox input[type="text"]:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
-
-.useDateBtn {
-  padding: 9px 18px;
-  background: transparent;
-  color: var(--gold);
-  border: 1px solid var(--gold-dim);
-  border-radius: var(--radius-sm);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
+.TestingPhoneNumber {
+  width: 210px;
+}
+.container button {
+  background-color: #22c55e;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #ffffff;
   cursor: pointer;
-  transition: var(--transition);
+  width: 100%;
+  max-width: 100px;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.container button:hover:not(:disabled) {
+  background-color: #16a34a;
+  transform: scale(1.05);
+}
+.container button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.sendActions button {
+  max-width: none;
+  width: auto;
+  min-height: 40px;
+  padding: 9px 18px;
   white-space: nowrap;
 }
-
-.useDateBtn:hover {
-  background: var(--gold-glow);
-  border-color: var(--gold);
-  box-shadow: 0 0 12px var(--gold-glow);
+.dateSection button {
+  align-self: flex-end;
 }
-
-/* ============================================================
-   TABLE WRAPPER
-   ============================================================ */
+.dateSection > div:last-child {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.dateSection > div:last-child button {
+  max-width: 150px;
+  width: auto;
+  min-height: 38px;
+  white-space: nowrap;
+}
 .tableWrapper {
-  background: var(--navy-surface);
-  border: 1px solid var(--navy-border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-card);
+  width: 100%;
+  overflow-x: auto;
+  background: #ffffff;
+  border-radius: 6px;
 }
-
 .tableContainer {
   width: 100%;
+  min-width: 850px;
   border-collapse: collapse;
-  font-size: 13px;
+  color: #111827;
+  font-size: 15px;
 }
-
-/* ============================================================
-   TABLE HEADER
-   ============================================================ */
-.tableRowHeader tr {
-  background: var(--navy-mid);
-  border-bottom: 1px solid var(--navy-border);
+.tableRowHeader {
+  background: #2563eb;
+  color: #ffffff;
 }
-
 .tableRowHeader th {
-  padding: 14px 16px;
-  text-align: left;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--gold);
-  letter-spacing: 1.2px;
+  padding: 16px 12px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #2563eb;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   text-transform: uppercase;
-  white-space: nowrap;
 }
-
-.tableRowHeader th:first-child {
-  padding-left: 24px;
-}
-
-.tableRowHeader th:last-child {
-  padding-right: 24px;
-}
-
-/* header checkbox */
-.tableRowHeader input[type="checkbox"] {
-  accent-color: var(--gold);
-  width: 14px;
-  height: 14px;
-  cursor: pointer;
-}
-
-/* ============================================================
-   TABLE ROWS
-   ============================================================ */
 .tableRow {
-  border-bottom: 1px solid rgba(42, 58, 85, 0.6);
-  transition: background 0.15s ease;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  transition: background 0.2s ease;
 }
-
-.tableRow:last-child {
-  border-bottom: none;
+.tableRow:nth-child(even) {
+  background: #f1f3f5;
 }
-
 .tableRow:hover {
-  background: var(--navy-hover);
+  background: #e0f2fe;
 }
-
 .tableRow td {
-  padding: 13px 16px;
-  color: var(--ivory-dim);
+  padding: 13px 12px;
+  text-align: center;
+  font-size: 15px;
+  color: #111827;
   vertical-align: middle;
-  font-size: 13px;
-  font-weight: 400;
 }
-
 .tableRow td:first-child {
-  padding-left: 24px;
-  color: var(--slate);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-}
-
-.tableRow td:last-child {
-  padding-right: 24px;
-}
-
-/* name column */
-.tableRow td:nth-child(2) {
-  color: var(--ivory);
   font-weight: 500;
 }
-
-/* phone column */
-.tableRow td:nth-child(3) {
-  color: var(--slate);
-  font-size: 12px;
-  font-family: 'DM Sans', monospace;
-  letter-spacing: 0.3px;
-}
-
-/* row checkbox */
-.tableRow input[type="checkbox"] {
-  accent-color: var(--gold);
-  width: 14px;
-  height: 14px;
+.tableRow input[type="checkbox"],
+.tableRowHeader input[type="checkbox"],
+.modalBox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #2563eb;
   cursor: pointer;
 }
-
-/* ============================================================
-   STATUS BADGES
-   ============================================================ */
+.tableRow button {
+  max-width: 100px;
+  width: 100%;
+}
 .sentBadge,
 .unsentBadge,
 .editedBadge,
 .defaultBadge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
+  padding: 5px 10px;
   border-radius: 20px;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  border: 1px solid;
-  white-space: nowrap;
 }
-
 .sentBadge {
-  background: var(--sent-bg);
-  color: var(--sent-text);
-  border-color: var(--sent-border);
+  background: #dcfce7;
+  color: #15803d;
 }
-
-.sentBadge::before {
-  content: '●';
-  font-size: 7px;
-}
-
 .unsentBadge {
-  background: var(--unsent-bg);
-  color: var(--unsent-text);
-  border-color: var(--unsent-border);
+  background: #fee2e2;
+  color: #b91c1c;
 }
-
-.unsentBadge::before {
-  content: '●';
-  font-size: 7px;
-}
-
 .editedBadge {
-  background: var(--edited-bg);
-  color: var(--edited-text);
-  border-color: var(--edited-border);
+  background: #fef3c7;
+  color: #92400e;
 }
-
 .defaultBadge {
-  background: var(--default-bg);
-  color: var(--default-text);
-  border-color: var(--default-border);
+  background: #e2e8f0;
+  color: #475569;
 }
-
-/* ============================================================
-   ACTION BUTTONS IN TABLE
-   ============================================================ */
-.previewBtn {
-  padding: 6px 14px;
-  background: transparent;
-  color: #60a5fa;
-  border: 1px solid #1e3a5f;
-  border-radius: var(--radius-sm);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: var(--transition);
-  white-space: nowrap;
-}
-
-.previewBtn:hover {
-  background: rgba(96,165,250,0.1);
-  border-color: #3b82f6;
-  color: #93c5fd;
-}
-
-.singleSendBtn {
-  padding: 6px 14px;
-  background: transparent;
-  color: var(--gold);
-  border: 1px solid var(--gold-dim);
-  border-radius: var(--radius-sm);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: var(--transition);
-  white-space: nowrap;
-}
-
-.singleSendBtn:hover {
-  background: var(--gold-glow);
-  border-color: var(--gold);
-  box-shadow: 0 0 10px var(--gold-glow);
-}
-
-/* ============================================================
-   MODAL OVERLAY
-   ============================================================ */
 .modalOverlay {
   position: fixed;
   inset: 0;
-  background: rgba(7, 11, 20, 0.82);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
   padding: 20px;
-  animation: overlayIn 0.2s ease;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
 }
-
-@keyframes overlayIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-/* ============================================================
-   MODAL BOX
-   ============================================================ */
 .modalBox {
-  background: var(--navy-surface);
-  border: 1px solid var(--navy-border);
-  border-top: 2px solid var(--gold);
-  border-radius: var(--radius-xl);
-  padding: 32px;
   width: 100%;
   max-width: 540px;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow:
-    0 0 0 1px rgba(201,168,76,0.1),
-    0 24px 80px rgba(0,0,0,0.7);
-  animation: modalIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-  scrollbar-width: thin;
-  scrollbar-color: var(--navy-border) transparent;
+  padding: 26px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
 }
-
-.modalBox::-webkit-scrollbar { width: 5px; }
-.modalBox::-webkit-scrollbar-track { background: transparent; }
-.modalBox::-webkit-scrollbar-thumb {
-  background: var(--navy-border);
-  border-radius: 10px;
-}
-
-@keyframes modalIn {
-  from { opacity: 0; transform: translateY(16px) scale(0.97); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-/* ============================================================
-   MODAL HEADER
-   ============================================================ */
 .modalHeader {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 24px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--navy-border);
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
 }
-
 .modalHeader h2 {
-  font-family: 'DM Serif Display', serif;
+  margin: 0 0 6px;
+  color: #1e293b;
   font-size: 20px;
-  font-weight: 400;
-  color: var(--ivory);
-  margin: 0 0 5px;
-  letter-spacing: 0.2px;
 }
-
 .modalHeader p {
-  font-size: 12px;
-  color: var(--slate);
   margin: 0;
-  font-weight: 400;
+  color: #64748b;
+  font-size: 13px;
 }
-
 .modalHeader p strong {
-  color: var(--gold-light);
-  font-weight: 600;
+  color: #2563eb;
 }
-
-.modalClose {
-  background: var(--navy-raised);
-  border: 1px solid var(--navy-border);
-  border-radius: var(--radius-sm);
-  padding: 7px 11px;
-  color: var(--slate);
+.modalBox h4 {
+  margin: 0 0 12px;
+  color: #1e293b;
   font-size: 14px;
-  cursor: pointer;
-  transition: var(--transition);
-  line-height: 1;
-  flex-shrink: 0;
 }
-
-.modalClose:hover {
-  background: var(--unsent-bg);
-  border-color: var(--unsent-border);
-  color: var(--unsent-text);
+.modalBox p {
+  color: #475569;
+  font-size: 13px;
 }
-
-/* ============================================================
-   SMS TEXTAREA
-   ============================================================ */
 .smsTextarea {
   width: 100%;
-  min-height: 280px;
-  padding: 16px;
-  background: var(--navy-mid);
-  border: 1px solid var(--navy-border);
-  border-radius: var(--radius-md);
-  color: var(--ivory);
-  font-family: 'DM Sans', monospace;
+  min-height: 260px;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.6;
   resize: vertical;
   outline: none;
-  transition: var(--transition);
   box-sizing: border-box;
-  scrollbar-width: thin;
-  scrollbar-color: var(--navy-border) transparent;
 }
-
 .smsTextarea:focus {
-  border-color: var(--gold-dim);
-  box-shadow: 0 0 0 3px var(--gold-glow);
-  background: var(--navy-raised);
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
-
-.smsTextarea::placeholder {
-  color: var(--slate-dim);
-}
-
-/* ============================================================
-   MODAL ACTIONS
-   ============================================================ */
 .modalActions {
   display: flex;
-  gap: 12px;
-  margin-top: 20px;
   justify-content: flex-end;
+  gap: 12px;
+  margin-top: 18px;
 }
-
-.saveBtn {
-  padding: 10px 22px;
-  background: var(--navy-raised);
-  color: var(--ivory);
-  border: 1px solid var(--navy-border);
-  border-radius: var(--radius-md);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.4px;
-  cursor: pointer;
-  transition: var(--transition);
+.modalActions button {
+  max-width: 130px;
 }
-
-.saveBtn:hover {
-  background: var(--navy-hover);
-  border-color: var(--slate-dim);
+.modalHeader button {
+  max-width: 40px;
 }
-
-.sendModalBtn {
-  padding: 10px 22px;
-  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dim) 100%);
-  color: var(--navy-deep);
-  border: none;
-  border-radius: var(--radius-md);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: var(--transition);
-  box-shadow: var(--shadow-btn);
-}
-
-.sendModalBtn:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
-  box-shadow: 0 4px 20px rgba(201,168,76,0.45);
-  transform: translateY(-1px);
-}
-
-.sendModalBtn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  transform: none;
-}
-
-/* ============================================================
-   PHONE RECIPIENTS SECTION (inline style in JSX — 
-   add class if you refactor)
-   ============================================================ */
-
-/* This targets the inline phone section div */
-.modalBox > div[style] h4 {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin: 0 0 12px;
-}
-
-.modalBox > div[style] label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--ivory-dim);
-  cursor: pointer;
-  padding: 4px 0;
-}
-
-.modalBox > div[style] input[type="checkbox"] {
-  accent-color: var(--gold);
-  width: 14px;
-  height: 14px;
-}
-
-.modalBox > div[style] button {
-  padding: 4px 10px;
-  background: var(--unsent-bg);
-  color: var(--unsent-text);
-  border: 1px solid var(--unsent-border);
-  border-radius: var(--radius-sm);
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: var(--transition);
-  margin-left: 8px;
-}
-
-.modalBox > div[style] button:hover {
-  background: rgba(248, 113, 113, 0.15);
-}
-
-.modalBox > div[style] > div[style] {
-  display: flex;
-  gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid var(--navy-border);
-}
-
-.modalBox > div[style] > div[style] input[type="text"] {
-  flex: 1;
-  padding: 9px 12px;
-  background: var(--navy-mid);
-  border: 1px solid var(--navy-border);
-  border-radius: var(--radius-sm);
-  color: var(--ivory);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
-  outline: none;
-  transition: var(--transition);
-}
-
-.modalBox > div[style] > div[style] input[type="text"]:focus {
-  border-color: var(--gold-dim);
-  box-shadow: 0 0 0 3px var(--gold-glow);
-}
-
-.modalBox > div[style] > div[style] input[type="text"]::placeholder {
-  color: var(--slate-dim);
-}
-
-.modalBox > div[style] > div[style] button {
-  padding: 9px 16px;
-  background: var(--gold-glow);
-  color: var(--gold-light);
-  border: 1px solid var(--gold-dim);
-  border-radius: var(--radius-sm);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: var(--transition);
-  margin-left: 0;
-}
-
-.modalBox > div[style] > div[style] button:hover {
-  background: rgba(201,168,76,0.25);
-  border-color: var(--gold);
-}
-
-/* ============================================================
-   EMPTY / LOADING STATES
-   ============================================================ */
-.tableContainer tbody tr td[colspan] {
-  text-align: center;
-  padding: 48px;
-  color: var(--slate);
-  font-size: 14px;
-  letter-spacing: 0.3px;
-}
-
-/* ============================================================
-   SCROLLBAR (table wrapper)
-   ============================================================ */
-.tableWrapper {
-  scrollbar-width: thin;
-  scrollbar-color: var(--navy-border) transparent;
-  overflow-x: auto;
-}
-
-.tableWrapper::-webkit-scrollbar { height: 5px; }
-.tableWrapper::-webkit-scrollbar-track { background: transparent; }
-.tableWrapper::-webkit-scrollbar-thumb {
-  background: var(--navy-border);
-  border-radius: 10px;
-}
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-@media (max-width: 1024px) {
-  .headerSection {
-    grid-template-columns: 1fr auto;
-    grid-template-rows: auto auto auto;
-  }
-
-  .sendBtn {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .dateSection {
-    grid-column: 1 / 3;
-    grid-row: 3;
-  }
-}
-
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .container {
-    padding: 16px 14px 40px;
+    padding: 16px;
   }
-
+  .dateSection {
+    align-items: stretch;
+  }
+}
+@media (max-width: 600px) {
+  .container {
+    padding: 12px;
+  }
   .headerSection {
-    display: flex;
+    padding: 16px;
+  }
+  .sendActions {
     flex-direction: column;
-    gap: 20px;
-    padding: 22px 20px;
+    align-items: stretch;
   }
-
-  .header1 {
-    font-size: 22px;
-  }
-
-  .sendBtn {
+  .sendActions button {
     width: 100%;
+    max-width: 100%;
   }
-
   .dateSection {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
-    padding-top: 16px;
-    margin-top: 0;
   }
-
-  .useDateBtn {
+  .dateSection > div,
+  .dateSection input,
+  .TestingPhoneNumber {
     width: 100%;
-    text-align: center;
   }
-
+  .dateSection > div:last-child {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .dateSection > div:last-child button {
+    max-width: 100%;
+  }
   .modalBox {
-    padding: 22px 18px;
-    border-radius: var(--radius-lg);
+    padding: 20px 16px;
   }
-
   .modalActions {
     flex-direction: column;
   }
-
-  .saveBtn,
-  .sendModalBtn {
-    width: 100%;
-    text-align: center;
-  }
-}
-
-/* Testing Phone Number Input */
-.TestingPhoneNumber {
-  padding: 10px 14px;
-  font-size: 14px;
-  border: 1.5px solid #d8dce1;
-  border-radius: 8px;
-  background-color: #ffffff;
-  color: #1f2937;
-  min-width: 220px;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.TestingPhoneNumber::placeholder {
-  color: #9ca3af;
-}
-
-.TestingPhoneNumber:hover {
-  border-color: #b6bcc4;
-}
-
-.TestingPhoneNumber:focus {
-  border-color: #4f46e5;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
-}
-
-/* Testing Phone Number Button (Update All Phones) */
-.TestingPhoneButton {
-  padding: 10px 18px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #ffffff;
-  background: linear-gradient(135deg, #4f46e5, #4338ca);
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
-  box-shadow: 0 2px 6px rgba(67, 56, 202, 0.25);
-}
-
-.TestingPhoneButton:hover {
-  background: linear-gradient(135deg, #4338ca, #3730a3);
-  box-shadow: 0 4px 10px rgba(67, 56, 202, 0.35);
-  transform: translateY(-1px);
-}
-
-.TestingPhoneButton:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 4px rgba(67, 56, 202, 0.3);
-}
-
-/* Download SMS Excel Sheet Button */
-.downloadSheetBtn {
-  padding: 10px 18px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #065f46;
-  background-color: #ecfdf5;
-  border: 1.5px solid #a7f3d0;
-  border-radius: 8px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-}
-
-.downloadSheetBtn:hover {
-  background-color: #d1fae5;
-  border-color: #6ee7b7;
-  transform: translateY(-1px);
-}
-
-.downloadSheetBtn:active {
-  transform: translateY(0);
-}
-
-
-
-
-
-
-
-/* Adjustment Select */
-.adjustmentSelect {
-  padding: 4px 8px;
-  border: 1px solid #d1d5db;
-  border-radius: 4px;
-  font-size: 12px;
-  background-color: white;
-  cursor: pointer;
-  width: 100px;
-}
-
-.adjustmentSelect:focus {
-  outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
-}
-
-/* Adjustment Badge */
-.adjustmentBadge {
-  display: inline-block;
-  margin-top: 4px;
-  padding: 2px 8px;
-  font-size: 11px;
-  border-radius: 4px;
-  background-color: #fef3c7;
-  color: #92400e;
-  font-weight: 500;
-}
-
-/* Adjustment Modal Overlay */
-.adjustmentModalOverlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-  animation: fadeIn 0.2s ease-in;
-}
-
-/* Adjustment Modal Box */
-.adjustmentModalBox {
-  background: white;
-  border-radius: 8px;
-  width: 90%;
-  max-width: 450px;
-  max-height: 80vh;
-  overflow-y: auto;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  animation: slideUp 0.3s ease-out;
-}
-
-/* Adjustment Modal Header */
-.adjustmentModalHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 24px;
-  border-bottom: 1px solid #e5e7eb;
-}
-
-.adjustmentModalHeader h3 {
-  margin: 0;
-  font-size: 18px;
-  color: #111827;
-  font-weight: 600;
-}
-
-.adjustmentModalClose {
-  background: none;
-  border: none;
-  font-size: 24px;
-  color: #6b7280;
-  cursor: pointer;
-  padding: 0 4px;
-  transition: color 0.2s;
-}
-
-.adjustmentModalClose:hover {
-  color: #111827;
-}
-
-/* Adjustment Modal Body */
-.adjustmentModalBody {
-  padding: 24px;
-}
-
-.adjustmentModalBody p {
-  margin: 0 0 16px 0;
-  color: #374151;
-  font-size: 14px;
-}
-
-.adjustmentModalBody label {
-  display: block;
-  margin-bottom: 8px;
-  color: #374151;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.adjustmentInput {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font-size: 14px;
-  margin-top: 4px;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.adjustmentInput:focus {
-  outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
-
-/* Adjustment Modal Footer */
-.adjustmentModalFooter {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  padding: 16px 24px;
-  border-top: 1px solid #e5e7eb;
-  background-color: #f9fafb;
-  border-radius: 0 0 8px 8px;
-}
-
-.adjustmentCancelBtn {
-  padding: 8px 20px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  background-color: white;
-  color: #374151;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.adjustmentCancelBtn:hover {
-  background-color: #f3f4f6;
-  border-color: #9ca3af;
-}
-
-.adjustmentSaveBtn {
-  padding: 8px 20px;
-  border: none;
-  border-radius: 6px;
-  background-color: #3b82f6;
-  color: white;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.adjustmentSaveBtn:hover {
-  background-color: #2563eb;
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
-}
-
-.adjustmentSaveBtn:active {
-  transform: translateY(0);
-}
-
-/* Animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slideUp {
-  from {
-    transform: translateY(20px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-/* Responsive adjustments */
-@media (max-width: 640px) {
-  .adjustmentModalBox {
-    width: 95%;
-    margin: 10px;
-  }
-
-  .adjustmentModalFooter {
-    flex-direction: column;
-  }
-
-  .adjustmentCancelBtn,
-  .adjustmentSaveBtn {
-    width: 100%;
+  .modalActions button {
+    max-width: 100%;
   }
 }

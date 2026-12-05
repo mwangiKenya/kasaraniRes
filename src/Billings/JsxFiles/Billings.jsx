@@ -3,7 +3,7 @@ import styles from "../CssFiles/Billings.module.css";
 import { toast } from "react-toastify";
 import { authFetch, downloadFile } from "../../api";
 const post = (path, body) => authFetch(path, { method: "POST", body: body instanceof FormData ? body : JSON.stringify(body) });
-function Billings() {
+function Billings(props) {
   const [billings, setBillings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -173,15 +173,15 @@ function Billings() {
   return (
     <>
       <div className={styles.mainDiv}>
-        <h1>Billings</h1>
-        <div style={{ marginBottom: "15px" }}>
-          <button onClick={handleDownloadExcel} className={styles.btnSave}>
+        <div className={styles.dataUploada}>
+          <button onClick={handleDownloadExcel}>
             Download Excel
           </button>
           <input type="file" accept=".xlsx, .xls" ref={fileInputRef} onChange={handleFileSelect} disabled={isReviewing || processing} style={{ marginLeft: "10px" }} />
-          <button onClick={handleUploadSheet} className={styles.btnSave} disabled={!excelFile || isReviewing || processing} style={{ marginLeft: "10px" }}>
+          <button onClick={handleUploadSheet} disabled={!excelFile || isReviewing || processing} style={{ marginLeft: "10px" }}>
             Upload Sheet
           </button>
+          <button onClick={() => props.setActiveView('sms')}>Send Bills</button>
         </div>
         <table className={styles.billingTable}>
           <thead>

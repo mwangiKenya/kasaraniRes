@@ -240,7 +240,7 @@ function Sms(props) {
     if (await send(customers.filter((c) => selected.includes(c.id)))) setSelected([]);
   };
   const updateAllPhones = async () => {
-    if (!testPhone.trim()) return toast.error("Enter a phone number");
+    if (!testPhone.trim()) return toast.info("Enter a phone number");
     try {
       const res = await api("update_all_bill_phones/", "PUT", { phone: testPhone });
       const data = await res.json();
@@ -270,7 +270,7 @@ function Sms(props) {
   return (
     <div className={styles.container}>
       <div className={styles.headerSection}>
-        <h4>SMS Balance: {smsBalance !== null ? `${smsBalance} Units` : 'Loading...'}</h4>
+        {/*<h4>SMS Balance: {smsBalance !== null ? `${smsBalance} Units` : 'Loading...'}</h4>*/}
 
         <div className={styles.sendActions}>
           <button className={styles.sendBtn} onClick={sendSelected} disabled={sending || !dates}>
