@@ -57,8 +57,15 @@ function App() {
                   <Link to="/Demo" className="MyNavLinks">Get started</Link>
                   <Link to = "/Workers" className="MyNavLinks" onClick={() => setMenuOpen(false)}> Login to Continue </Link>
                   {/*<Link to = "/CustLogin" className="MyNavLinks" onClick={() => setMenuOpen(false)}>User</Link>*/}
-                  <Link to="/Guide" className="MyNavLinks">Get our guide</Link>
-                  <Link to="/Partner" className="MyNavLinks">Partner with us</Link>
+                  <a
+                    href="/AquaLedger_User_Guide.pdf"
+                    className="MyNavLinks"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Get our guide
+                  </a>
+                  {/*<Link to="/Partner" className="MyNavLinks">Partner with us</Link>*/}
                 </nav>
             </div>
             <div>
