@@ -58,7 +58,7 @@ function App() {
                   <Link to = "/Workers" className="MyNavLinks" onClick={() => setMenuOpen(false)}> Login to Continue </Link>
                   {/*<Link to = "/CustLogin" className="MyNavLinks" onClick={() => setMenuOpen(false)}>User</Link>*/}
                   <a
-                    href="/AquaLedger_User_Guide.pdf"
+                    href="/User-guide.pdf"
                     className="MyNavLinks"
                     target="_blank"
                     rel="noopener noreferrer"
