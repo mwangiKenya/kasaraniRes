@@ -47,7 +47,7 @@ function Workers() {
     <div className={styles.page}>
       <main className={styles.formSide} style={{ marginTop: "60px" }}>
         <div className={styles.card}>
-          <h1 className={styles.title}>Login</h1>
+          <h1 className={styles.title}>Welcome Back</h1>
           <p className={styles.subtitle}>Enter your login credentials to continue.</p>
           {error && (
             <div className={`${styles.notice} ${styles.error}`} role="alert">
@@ -56,11 +56,11 @@ function Workers() {
           )}
           <form onSubmit={handleLogin} className={styles.form} aria-busy={loading}>
             <div className={styles.field}>
-              <label className={styles.label}>Username</label>
+              <label className={styles.label}>Email Address</label>
               <div className={styles.inputWrap}>
                 <input
                   type="text"
-                  placeholder="Username"
+                  placeholder="Personal Email"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   required

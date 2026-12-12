@@ -216,6 +216,7 @@ function RegWaterUser(props) {
                     className={styles.RegWaterUserInput}
                 />
                 <input
+                    style={{ display: "none" }}
                     type="password"
                     placeholder="Password"
                     value={reg.password}

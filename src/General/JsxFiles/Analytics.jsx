@@ -78,7 +78,9 @@ function Analytics(props) {
         <p className={styles.metricName}>Email: {info.email}</p>
         <p className={styles.metricName}>Status: {info.status}</p>
         <p className={styles.metricName}>County: {info.county}</p>
+        <p className={styles.metricName}>Town: {info.town}</p>
         <p className={styles.metricName}>Street: {info.street}</p>
+        <p className={styles.metricName}>Type: {info.btype}</p>
         <p className={styles.guidePnta}>You have a one month free trial</p>
       </div>
       <h4 className={styles.guidePnt}>Summary</h4>
