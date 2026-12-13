@@ -6,7 +6,9 @@ function Readings(props) {
   const [rows, setRows] = useState([]);
   const [customers, setCustomers] = useState(0);
   const [file, setFile] = useState(null);
-  const load = () => authFetch("read_data/").then(r => (r.ok ? r.json() : Promise.reject(new Error("Request failed")))).then(setRows).catch(e => toast.error(`Failed to fetch data: ${e.message}`));
+  const [editable, setEditable] = useState({});
+  const [selected, setSelected] = useState([]);
+  const load = () => authFetch("read_data/").then(r => (r.ok ? r.json() : Promise.reject(new Error("Request failed")))).then(d => { setRows(d); setSelected([]); }).catch(e => toast.error(`Failed to fetch data: ${e.message}`));
   useEffect(() => {
     load();
     authFetch("total_cust/").then(r => r.json()).then(d => setCustomers(d.total_cust || 0)).catch(() => {});
@@ -19,19 +21,22 @@ function Readings(props) {
     } catch { toast.error("Network error"); }
   };
   const edit = (id, f, v) => setRows(rs => rs.map(r => (r.id === id ? { ...r, [f]: v === "" ? null : Number(v) } : r)));
-  const [editable, setEditable] = useState({});
   const save = r => {
     if (r.cur_user != null && r.cur_sup != null && (r.cur_user < r.prev_user || r.cur_sup < r.prev_sup)) return toast.info("Current readings must be greater than previous");
     setEditable(p => ({ ...p, [r.id]: false }));
     send("submit_new_reading/", { body: JSON.stringify({ user_id: r.user_id || r.id, prev_user: r.prev_user, prev_sup: r.prev_sup, cur_user: r.cur_user, cur_sup: r.cur_sup }) }, "Reading saved");
   };
+  const toggleOne = id => setSelected(p => (p.includes(id) ? p.filter(x => x !== id) : [...p, id]));
+  const toggleAll = e => setSelected(e.target.checked ? rows.map(r => r.id) : []);
   const genLivebills = () => {
-  const valid = rows.filter(r => r.cur_user != null && r.cur_sup != null);
-  if (!valid.length) return toast.info("No complete readings");
-  if (valid.some(r => r.cur_user < r.prev_user || r.cur_sup < r.prev_sup)) return toast.info("Current reading cannot be smaller than previous");
-  if (!window.confirm(`Generate bills for ${valid.length} users? Live bills cannot be edited after you submit.`)) return;
-  send("gen-live-bills/", { body: JSON.stringify(valid.map(({ id, user_id, prev_user, prev_sup, cur_user, cur_sup }) => ({ user_id: user_id || id, prev_user, prev_sup, cur_user, cur_sup }))) }, "Bills generated");
- };
+    const picked = rows.filter(r => selected.includes(r.id));
+    if (!picked.length) return toast.info("Please select at least one user");
+    const valid = picked.filter(r => r.cur_user != null && r.cur_sup != null);
+    if (!valid.length) return toast.info("No complete readings among selected users");
+    if (valid.some(r => r.cur_user < r.prev_user || r.cur_sup < r.prev_sup)) return toast.info("Current reading cannot be smaller than previous");
+    if (!window.confirm(`Generate bills for ${valid.length} users? Live bills cannot be edited after you submit.`)) return;
+    send("gen-live-bills/", { body: JSON.stringify(valid.map(({ id, user_id, prev_user, prev_sup, cur_user, cur_sup }) => ({ user_id: user_id || id, prev_user, prev_sup, cur_user, cur_sup }))) }, "Bills generated");
+  };
   const upload = () => {
     if (!file) return toast.info("Please select a file first");
     const fd = new FormData();
@@ -46,7 +51,6 @@ function Readings(props) {
     const s = r.cur_sup - r.prev_sup;
     return s && Math.abs(((s - (r.cur_user - r.prev_user)) / s) * 100) <= 5 ? "Good" : "Leakage";
   };
-  //const num = (r, f) => <input type="number" className={styles.wateruserInput} value={r[f] ?? ""} onChange={e => edit(r.id, f, e.target.value)} />;
   const num = (r, f, d = false) => <input type="number" className={styles.wateruserInput} value={r[f] ?? ""} disabled={d} onChange={e => edit(r.id, f, e.target.value)} />;
   return (
     <div className={styles.tableContainer}>
@@ -56,16 +60,18 @@ function Readings(props) {
         <button onClick={upload}>Submit readings</button>
         <button onClick={() => props.setActiveView("liveread")}>Live bill data</button>
         <button onClick={genLivebills}>Generate bills</button>
+        <button onClick={shift}>Shift readings</button>
       </div>
       <table className={styles.readingsTable}>
         <thead>
           <tr>
-            <th colSpan={1}>User Data</th>
+            <th colSpan={2}>User Data</th>
             <th colSpan={2}>Prev Read</th>
             <th colSpan={2}>Cur Read</th>
             <th colSpan={3}>Action</th>
           </tr>
           <tr>
+            <th><input type="checkbox" checked={rows.length > 0 && selected.length === rows.length} onChange={toggleAll} /></th>
             <th>Name</th>
             <th>User</th>
             <th>Sup</th>
@@ -79,6 +85,7 @@ function Readings(props) {
         <tbody>
           {rows.map(r => (
             <tr key={r.id}>
+              <td><input type="checkbox" checked={selected.includes(r.id)} onChange={() => toggleOne(r.id)} /></td>
               <td>{r.fname}</td>
               <td>{r.prev_user}</td>
               <td>{r.prev_sup}</td>

@@ -17,6 +17,7 @@ import { toast } from "react-toastify";
 import PayOpitions from "../../Billings/JsxFiles/PayOptions";
 import mainUrl from "../../api";
 import PayHist from "../../Billings/JsxFiles/PayHist";
+import FieldReadings from "../../Readings/JsxFiles/FieldReadings";
 const BACKEND_URL = mainUrl;
 function Dashboard() {
     const [activeView, setActiveView] = useState("analytics");
@@ -70,6 +71,8 @@ function Dashboard() {
             case "payoptions":
                 return <PayOpitions activeView={activeView}
                 setActiveView={setActiveView}/>
+            case 'field':
+                return <FieldReadings/>
             default:
                 return <Analytics />;
         }
@@ -201,14 +204,14 @@ function Dashboard() {
                         Registered Customers
                     </button>
                     
-                    {/*<button
+                    <button
                         className={`${styles.navItem} ${
-                            activeView === "emp" ? styles.active : ""
+                            activeView === "field" ? styles.active : ""
                         }`}
-                        onClick={() => setActiveView("emp")}
+                        onClick={() => setActiveView("field")}
                     >
-                        System Users
-                    </button>*/}
+                        Add readings
+                    </button>
                     {/* ====================================================
                         CHANGE PASSWORD
                     ==================================================== */}
