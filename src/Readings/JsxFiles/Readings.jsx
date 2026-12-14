@@ -21,6 +21,26 @@ function Readings(props) {
       if (res.ok) { toast.success(msg || data.message); load(); } else toast.error(data.error || "Request failed");
     } catch { toast.error("Network error"); }
   };
+  const resize = f => new Promise(res => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 1280 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = img.width * s;
+      c.height = img.height * s;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => res(new File([b], "m.jpg", { type: "image/jpeg" })), "image/jpeg", 0.75);
+    };
+    img.src = URL.createObjectURL(f);
+  });
+  const snap = async (uid, e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const fd = new FormData();
+    fd.append("user_id", uid);
+    fd.append("photo", f.size > 2097152 ? await resize(f) : f);
+    send("save_meter_photo/", { body: fd }, "Photo uploaded");
+  };
   const edit = (id, f, v) => setRows(rs => rs.map(r => (r.id === id ? { ...r, [f]: v === "" ? null : Number(v) } : r)));
   const save = r => {
     if (r.cur_user != null && r.cur_sup != null && (r.cur_user < r.prev_user || r.cur_sup < r.prev_sup)) return toast.info("Current readings must be greater than previous");
@@ -93,7 +113,15 @@ function Readings(props) {
               <td>{r.prev_sup}</td>
               <td>{num(r, "cur_user", !editable[r.id])}</td>
               <td>{num(r, "cur_sup", !editable[r.id])}</td>
-              <td>{r.img_url ? <img src={r.img_url} alt="" onClick={() => setPreview(r.img_url)} style={{ width: 36, height: 36, objectFit: "cover", borderRadius: 4, cursor: "pointer" }} /> : "-"}</td>
+              <td>
+                <div style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: "center" }}>
+                  {r.img_url && <img src={r.img_url} alt="" onClick={() => setPreview(r.img_url)} style={{ width: 34, height: 34, objectFit: "cover", borderRadius: 4, cursor: "pointer" }} />}
+                  <label style={{ cursor: "pointer" }}>
+                    📷
+                    <input type="file" accept="image/*" capture="environment" hidden onChange={e => snap(r.user_id || r.id, e)} />
+                  </label>
+                </div>
+              </td>
               <td>{status(r)}</td>
               <td><button className={styles.saveButton} onClick={() => { setRows(rs => rs.map(row => row.id === r.id ? { ...row, cur_user: null, cur_sup: null } : row)); setEditable(p => ({ ...p, [r.id]: true })); }}>Clear</button></td>
               <td><button className={styles.saveButton} onClick={() => save(r)}>Save</button></td>
