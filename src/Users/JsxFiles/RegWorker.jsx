@@ -3,70 +3,55 @@ import styles from "../CssFiles/RegWorker.module.css";
 import { toast } from "react-toastify";
 import { authFetch } from "../../api";
 function RegWorker(props) {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [role, setRole] = useState("");
-  const [phone, setPhone] = useState("");
-  const [reg_on, setReg_on] = useState("");
-  const [status, setStatus] = useState("");
-  const reset = () => {
-    setUsername("");
-    setPassword("");
-    setRole("");
-    setPhone("");
-    setReg_on("");
-    setStatus("");
+  const agency = localStorage.getItem('agency');
+  const [user, setUser] = useState({
+    agency: agency ,name:'',phone:'',email:'',password:'',role:''
+  });
+  const handleChange = (e) =>{
+    setUser({...user, [e.target.name] : e.target.value});
   };
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!username || !password || !role || !phone || !reg_on || !status) {
-      toast.info("All fields are required");
-      return;
+    //check all details
+    if(!user.name || !user.phone || !user.email || !user.password || !user.role){
+      toast.info('All fields are required');
     }
-    try {
-      const response = await authFetch("register_user/", {
-        method: "POST",
-        body: JSON.stringify({ username, password, role, phone, reg_on, status }),
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        toast.error(data.error || "An error occurred. Please try again.");
-        return;
+    else{
+      try{
+        const sub = await authFetch('register_user/',{
+          method:'POST',
+          headers: {'Content-Type':'application/jsom'},
+          body: JSON.stringify(user)
+        })
+        data = await sub.json();
+        if(sub.ok){
+          toast.success('User registered successifully');
+          setUser({name:'',phone:'',email:'', password:'', role:''});
+        }
+        else{
+          toast.error('Failed to submit the details');
+        }
       }
-      toast.success("Employee registered successfully!");
-      reset();
-    } catch {
-      toast.error("An error occurred. Please try again.");
+      catch(err){
+        console.log(err);
+        toast.error('Failed to register user');
+      }
     }
-  };
+  }
   return (
     <div className={styles.container}>
       <form className={styles.form} onSubmit={handleSubmit}>
         <h2 className={styles.title}>Register New Employee</h2>
-        <label className={styles.label}>Username</label>
-        <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} className={styles.input} placeholder="Enter username" />
-        <label className={styles.label}>Password</label>
-        <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className={styles.input} placeholder="Enter password" />
-        <label className={styles.label}>Role</label>
-        <select value={role} onChange={(e) => setRole(e.target.value)} className={styles.select}>
-          <option value="">--Select Role--</option>
-          <option value="admin">admin</option>
-          <option value="reader">reader</option>
+        <input type="text" name="name" id="name" value={user.name} onChange={handleChange}/>
+        <input type="tel" name="phone" id="phone" value={user.phone} onChange={handleChange}/>
+        <input type="email" name="email" id="email" value={user.email} onChange={handleChange}/>
+        <input type="password" name="password" id="password" value={user.password} onChange={handleChange}/>
+        <select name="role" id="role" value={user.role} onChange={handleChange}>
+          <option value="">---Select Role---</option>
+          <option value="admin">Admin</option>
+          <option value="reader">Meter reader</option>
         </select>
-        <label className={styles.label}>Phone number</label>
-        <input type="text" value={phone} onChange={(e) => setPhone(e.target.value)} className={styles.input} placeholder="Enter phone number" />
-        <label className={styles.label}>Reg Date</label>
-        <input type="date" value={reg_on} onChange={(e) => setReg_on(e.target.value)} className={styles.input} />
-        <label className={styles.label}>Status</label>
-        <select value={status} onChange={(e) => setStatus(e.target.value)} className={styles.select}>
-          <option value="">--Select Status--</option>
-          <option value="active">active</option>
-          <option value="pending">pending</option>
-          <option value="blocked">blocked</option>
-        </select>
-        <button type="submit" className={styles.button}>
-          Register User
-        </button>
+        <input type="submit" value="Submit"/>
         <button className={styles.button}
         onClick={() => props.setActiveView("emp")}>See Syatem users</button>
       </form>
