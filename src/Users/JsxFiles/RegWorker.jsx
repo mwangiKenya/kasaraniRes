@@ -42,16 +42,20 @@ function RegWorker(props) {
     <div className={styles.container}>
       <form className={styles.form} onSubmit={handleSubmit}>
         <h2 className={styles.title}>Register New Employee</h2>
-        <input type="text" name="name" id="name" value={user.name} onChange={handleChange}/>
-        <input type="tel" name="phone" id="phone" value={user.phone} onChange={handleChange}/>
-        <input type="email" name="email" id="email" value={user.email} onChange={handleChange}/>
-        <input type="password" name="password" id="password" value={user.password} onChange={handleChange}/>
-        <select name="role" id="role" value={user.role} onChange={handleChange}>
+        <input type="text" name="name" id="name" value={user.name} onChange={handleChange}
+        className={styles.formInput}/>
+        <input type="tel" name="phone" id="phone" value={user.phone} onChange={handleChange}
+        className={styles.formInput}/>
+        <input type="email" name="email" id="email" value={user.email} onChange={handleChange}
+        className={styles.formInput}/>
+        <input type="password" name="password" id="password" value={user.password} onChange={handleChange}
+        className={styles.formInput}/>
+        <select name="role" id="role" value={user.role} onChange={handleChange} className={styles.formInput}>
           <option value="">---Select Role---</option>
           <option value="admin">Admin</option>
           <option value="reader">Meter reader</option>
         </select>
-        <input type="submit" value="Submit"/>
+        <input type="submit" value="Submit" className={styles.button}/>
         <button className={styles.button}
         onClick={() => props.setActiveView("emp")}>See Syatem users</button>
       </form>
