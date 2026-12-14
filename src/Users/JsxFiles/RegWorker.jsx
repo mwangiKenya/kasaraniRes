@@ -43,13 +43,13 @@ function RegWorker(props) {
       <form className={styles.form} onSubmit={handleSubmit}>
         <h2 className={styles.title}>Register New Employee</h2>
         <input type="text" name="name" id="name" value={user.name} onChange={handleChange}
-        className={styles.formInput}/>
+        className={styles.formInput} placeholder="Full name"/>
         <input type="tel" name="phone" id="phone" value={user.phone} onChange={handleChange}
-        className={styles.formInput}/>
+        className={styles.formInput} placeholder="Phone number"/>
         <input type="email" name="email" id="email" value={user.email} onChange={handleChange}
-        className={styles.formInput}/>
+        className={styles.formInput} placeholder="Email address"/>
         <input type="password" name="password" id="password" value={user.password} onChange={handleChange}
-        className={styles.formInput}/>
+        className={styles.formInput} placeholder="Password"/>
         <select name="role" id="role" value={user.role} onChange={handleChange} className={styles.formInput}>
           <option value="">---Select Role---</option>
           <option value="admin">Admin</option>
