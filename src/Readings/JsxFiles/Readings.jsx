@@ -8,6 +8,7 @@ function Readings(props) {
   const [file, setFile] = useState(null);
   const [editable, setEditable] = useState({});
   const [selected, setSelected] = useState([]);
+  const [preview, setPreview] = useState(null);
   const load = () => authFetch("read_data/").then(r => (r.ok ? r.json() : Promise.reject(new Error("Request failed")))).then(d => { setRows(d); setSelected([]); }).catch(e => toast.error(`Failed to fetch data: ${e.message}`));
   useEffect(() => {
     load();
@@ -67,7 +68,7 @@ function Readings(props) {
           <tr>
             <th colSpan={2}>User Data</th>
             <th colSpan={2}>Prev Read</th>
-            <th colSpan={2}>Cur Read</th>
+            <th colSpan={3}>Cur Read</th>
             <th colSpan={3}>Action</th>
           </tr>
           <tr>
@@ -77,6 +78,7 @@ function Readings(props) {
             <th>Sup</th>
             <th>User</th>
             <th>Sup</th>
+            <th>Photo</th>
             <th>Status</th>
             <th>Update</th>
             <th>Save</th>
@@ -91,6 +93,7 @@ function Readings(props) {
               <td>{r.prev_sup}</td>
               <td>{num(r, "cur_user", !editable[r.id])}</td>
               <td>{num(r, "cur_sup", !editable[r.id])}</td>
+              <td>{r.img_url ? <img src={r.img_url} alt="" onClick={() => setPreview(r.img_url)} style={{ width: 36, height: 36, objectFit: "cover", borderRadius: 4, cursor: "pointer" }} /> : "-"}</td>
               <td>{status(r)}</td>
               <td><button className={styles.saveButton} onClick={() => { setRows(rs => rs.map(row => row.id === r.id ? { ...row, cur_user: null, cur_sup: null } : row)); setEditable(p => ({ ...p, [r.id]: true })); }}>Clear</button></td>
               <td><button className={styles.saveButton} onClick={() => save(r)}>Save</button></td>
@@ -98,6 +101,11 @@ function Readings(props) {
           ))}
         </tbody>
       </table>
+      {preview && (
+        <div onClick={() => setPreview(null)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.8)", display: "flex", justifyContent: "center", alignItems: "center", zIndex: 1000, cursor: "pointer" }}>
+          <img src={preview} alt="" style={{ maxWidth: "90vw", maxHeight: "85vh", borderRadius: 8 }} />
+        </div>
+      )}
     </div>
   );
 }
