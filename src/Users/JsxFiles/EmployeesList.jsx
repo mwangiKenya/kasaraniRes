@@ -6,7 +6,7 @@ function EmployeesList(props) {
   const [employees, setEmployees] = useState([]);
   const [loading, setLoading] = useState(true);
   const [editingId, setEditingId] = useState(null);
-  const [editData, setEditData] = useState({ username: "", role: "" });
+  const [editData, setEditData] = useState({ name: "", role: "" });
   useEffect(() => {
     fetchEmployees();
   }, []);
@@ -34,7 +34,7 @@ function EmployeesList(props) {
   };
   const startEdit = (emp) => {
     setEditingId(emp.id);
-    setEditData({ username: emp.username, role: emp.role });
+    setEditData({ name: emp.name, role: emp.role });
   };
   const handleChange = (e) => {
     setEditData({ ...editData, [e.target.name]: e.target.value });
