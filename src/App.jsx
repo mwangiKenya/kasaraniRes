@@ -29,6 +29,7 @@ import Portal from "./Users/JsxFiles/Portal";
 import Demo from "./Users/JsxFiles/Demo";
 import WaterHome from "./General/JsxFiles/WaterHome";
 import LiveRead from "./Readings/JsxFiles/LiveRead";
+import FieldReadings from "./Readings/JsxFiles/FieldReadings";
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -109,6 +110,7 @@ function App() {
           <Route path="/Demo" element = {<Demo/>}/>
           <Route path="/WaterHome" element = {<WaterHome/>}/>
           <Route path="/LiveRead" element = {<LiveRead/>}/>
+          <Route path="FieldReadings" element = {<FieldReadings/>}/>
         </Routes>
       </HashRouter>
       <ToastContainer position="top-right" autoClose={5000} />
