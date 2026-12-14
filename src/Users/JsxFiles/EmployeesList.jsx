@@ -64,9 +64,7 @@ function EmployeesList(props) {
                 <th>ID</th>
                 <th>Username</th>
                 <th>Role</th>
-                <th>Registration date</th>
                 <th>Contact</th>
-                <th>Status</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -74,11 +72,9 @@ function EmployeesList(props) {
               {employees.map((emp) => (
                 <tr key={emp.id}>
                   <td>{emp.id}</td>
-                  <td>{editingId === emp.id ? <input name="username" value={editData.username} onChange={handleChange} /> : emp.username}</td>
+                  <td>{editingId === emp.id ? <input name="name" value={editData.name} onChange={handleChange} /> : emp.name}</td>
                   <td>{editingId === emp.id ? <input name="role" value={editData.role} onChange={handleChange} /> : emp.role}</td>
-                  <td>{emp.reg_on}</td>
                   <td>{emp.phone}</td>
-                  <td>{emp.status}</td>
                   <td>
                     {editingId === emp.id ? (
                       <>
