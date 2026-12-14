@@ -23,7 +23,7 @@ function RegWorker(props) {
           headers: {'Content-Type':'application/jsom'},
           body: JSON.stringify(user)
         })
-        data = await sub.json();
+        const data = await sub.json();
         if(sub.ok){
           toast.success('User registered successifully');
           setUser({name:'',phone:'',email:'', password:'', role:''});
