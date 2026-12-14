@@ -5,7 +5,7 @@ import mainUrl from "../../api";
 const LOGIN_URL = `${mainUrl}users_login/`;
 const ROUTES = {
   admin: "/Dashboard",
-  reader: "/ReaderDashboard",
+  reader: "/FieldReadings",
   billing: "/BillingDashboard",
 };
 function Workers() {

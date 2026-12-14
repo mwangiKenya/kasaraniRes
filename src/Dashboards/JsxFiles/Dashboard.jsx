@@ -204,14 +204,14 @@ function Dashboard() {
                         Registered Customers
                     </button>
                     
-                    <button
+                    {/*<button
                         className={`${styles.navItem} ${
                             activeView === "field" ? styles.active : ""
                         }`}
                         onClick={() => setActiveView("field")}
                     >
                         Add readings
-                    </button>
+                    </button>*/}
 
                     <button
                         className={`${styles.navItem} ${

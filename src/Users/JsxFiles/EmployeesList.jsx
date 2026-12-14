@@ -61,7 +61,7 @@ function EmployeesList(props) {
           <table className={styles.table}>
             <thead>
               <tr>
-                <th>ID</th>
+                {/*<th>ID</th>*/}
                 <th>Username</th>
                 <th>Role</th>
                 <th>Contact</th>
@@ -71,7 +71,7 @@ function EmployeesList(props) {
             <tbody>
               {employees.map((emp) => (
                 <tr key={emp.id}>
-                  <td>{emp.id}</td>
+                  {/*<td>{emp.id}</td>*/}
                   <td>{editingId === emp.id ? <input name="name" value={editData.name} onChange={handleChange} /> : emp.name}</td>
                   <td>{editingId === emp.id ? <input name="role" value={editData.role} onChange={handleChange} /> : emp.role}</td>
                   <td>{emp.phone}</td>
