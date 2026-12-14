@@ -92,45 +92,6 @@ function EmployeesList(props) {
               ))}
             </tbody>
           </table>
-          <div className={styles.AccessControl}>
-            <h3> Access granted </h3>
-            <div className={styles.SubAccessControl}>
-              <div className={styles.ActualRoleHolder}>
-                <h3>Billing Account</h3>
-                <ol>
-                  <li>Water readings table </li>
-                  <li>Billings page</li>
-                  <li>Analytics page</li>
-                  <li>Logs page</li>
-                </ol>
-              </div>
-              <div>
-                <h3>Readings Account</h3>
-                <ol>
-                  <li>Water readings table</li>
-                  <li>Customer registration page</li>
-                  <li>Registred customers page</li>
-                </ol>
-              </div>
-            </div>
-            <div className={styles.ActualRoleHolder}>
-              <h3>Role assignment</h3>
-              <p>Assigning a worker a different role will grant him/her the access to the 
-                new dashboard as per the role assigned.
-              </p>
-              <p> A person cannot access two dashboards at the same time. ie: cannot have two roles</p>
-              <p> To have access to the normal dashboard, the admin should grant him/her the original 
-                role.
-              </p>
-              <strong>
-                <p> Assign a woker a different role to perform a certain duty in a different dashboard.</p>
-                <p>Admin has access to everything. Assigning a worker this role, will grant him/her the access.</p>
-              </strong>
-              <p className={styles.DenyPoint}>
-                To deny an access, set the role as <strong>none</strong>
-              </p>
-            </div>
-          </div>
         </div>
       )}
     </div>
