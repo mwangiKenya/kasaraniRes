@@ -212,6 +212,15 @@ function Dashboard() {
                     >
                         Add readings
                     </button>
+
+                    <button
+                        className={`${styles.navItem} ${
+                            activeView === "regw" ? styles.active : ""
+                        }`}
+                        onClick={() => setActiveView("regw")}
+                    >
+                        System users
+                    </button>
                     {/* ====================================================
                         CHANGE PASSWORD
                     ==================================================== */}
