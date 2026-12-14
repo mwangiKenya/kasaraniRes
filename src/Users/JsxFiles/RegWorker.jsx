@@ -20,7 +20,7 @@ function RegWorker(props) {
       try{
         const sub = await authFetch('register_user/',{
           method:'POST',
-          headers: {'Content-Type':'application/jsom'},
+          headers: {'Content-Type':'application/json'},
           body: JSON.stringify(user)
         })
         const data = await sub.json();
