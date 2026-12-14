@@ -1,124 +1,90 @@
-import React, { useEffect, useState } from "react";
-import styles from "../CssFiles/FieldReadings.module.css";
+import React, { useState } from "react";
 import { toast } from "react-toastify";
 import { authFetch } from "../../api";
-function FieldReadings() {
-  const [rows, setRows] = useState([]);
-  const [search, setSearch] = useState("");
-  const [active, setActive] = useState(null);
-  const [mode, setMode] = useState("type");
-  const [editable, setEditable] = useState(false);
+function FieldReadings({ user, onBack, onSaved }) {
+  const [mode, setMode] = useState("photo");
+  const [curUser, setCurUser] = useState(user.cur_user ?? "");
+  const [curSup, setCurSup] = useState(user.cur_sup ?? "");
   const [photo, setPhoto] = useState(null);
-  const [preview, setPreview] = useState("");
-  const [busy, setBusy] = useState(false);
-  const load = () => authFetch("read_data/").then(r => (r.ok ? r.json() : Promise.reject())).then(d => {
-    setRows(d);
-    if (active) setActive(d.find(x => x.id === active.id) || null);
-  }).catch(() => toast.error("Failed to fetch users"));
-  useEffect(() => { load(); }, []);
-  const pick = r => {
-    setActive(r);
-    setMode("type");
-    setPhoto(null);
-    setPreview("");
-    setEditable(r.cur_user == null && r.cur_sup == null);
-  };
-  const onFile = e => {
+  const [preview, setPreview] = useState(user.img_url || null);
+  const [saving, setSaving] = useState(false);
+  const resize = f => new Promise(res => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 1280 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = img.width * s;
+      c.height = img.height * s;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => res(new File([b], "m.jpg", { type: "image/jpeg" })), "image/jpeg", 0.75);
+    };
+    img.src = URL.createObjectURL(f);
+  });
+  const handlePhoto = async e => {
     const f = e.target.files[0];
     if (!f) return;
-    if (f.size > 2 * 1024 * 1024) { e.target.value = ""; return toast.error("Max image size is 2MB"); }
-    setPhoto(f);
-    setPreview(URL.createObjectURL(f));
+    const ready = f.size > 2 * 1024 * 1024 ? await resize(f) : f;
+    setPhoto(ready);
+    setPreview(URL.createObjectURL(ready));
   };
   const clear = () => {
-    setActive(p => ({ ...p, cur_user: null, cur_sup: null }));
+    setCurUser("");
+    setCurSup("");
     setPhoto(null);
-    setPreview("");
-    setEditable(true);
+    setPreview(null);
   };
   const save = async () => {
-    if (!active || busy) return;
-    const uid = active.user_id || active.id;
-    if (mode === "photo") {
-      if (!photo) return toast.info("Please capture a meter photo");
-      setBusy(true);
-      try {
+    const uid = user.user_id || user.id;
+    if (mode === "photo" && !photo) return toast.info("Please take a meter photo first");
+    if (mode === "type" && (curUser === "" || curSup === "")) return toast.info("Enter both readings");
+    setSaving(true);
+    try {
+      if (mode === "photo") {
         const fd = new FormData();
         fd.append("user_id", uid);
         fd.append("photo", photo);
         const res = await authFetch("save_meter_photo/", { method: "POST", body: fd });
         const d = await res.json();
-        if (res.ok) { toast.success("Meter photo saved"); setPhoto(null); load(); } else toast.error(d.error || "Photo upload failed");
-      } catch { toast.error("Network error"); }
-      return setBusy(false);
-    }
-    if (active.cur_user == null || active.cur_sup == null) return toast.info("Enter both User and Sup readings");
-    if (active.cur_user < active.prev_user || active.cur_sup < active.prev_sup) return toast.info("Current readings must be greater than previous");
-    setBusy(true);
-    try {
-      const res = await authFetch("submit_new_reading/", { method: "POST", body: JSON.stringify({ user_id: uid, prev_user: active.prev_user, prev_sup: active.prev_sup, cur_user: active.cur_user, cur_sup: active.cur_sup }) });
-      const d = await res.json();
-      if (res.ok) { toast.success("Reading saved"); setEditable(false); load(); } else toast.error(d.error || "Request failed");
-    } catch { toast.error("Network error"); }
-    setBusy(false);
+        if (!res.ok) return toast.error(d.error || "Upload failed");
+        toast.success(d.message || "Photo saved");
+      } else {
+        const res = await authFetch("submit_new_reading/", { method: "POST", body: JSON.stringify({ user_id: uid, prev_user: user.prev_user, prev_sup: user.prev_sup, cur_user: Number(curUser), cur_sup: Number(curSup) }) });
+        const d = await res.json();
+        if (!res.ok) return toast.error(d.error || "Save failed");
+        toast.success(d.message || "Reading saved");
+      }
+      if (onSaved) onSaved();
+    } catch { toast.error("Network error"); } finally { setSaving(false); }
   };
-  const filtered = rows.filter(r => (r.fname || "").toLowerCase().includes(search.toLowerCase()));
   return (
-    <div className={styles.wrap}>
-      <div className={styles.header}>
-        <h2>AquaLedger Field</h2>
-        <span>{rows.filter(r => r.cur_user != null).length}/{rows.length} Read</span>
+    <div style={{ padding: 16, maxWidth: 420, margin: "0 auto", background: "#fff", borderRadius: 12 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
+        <button onClick={onBack}>← Back</button>
+        <h3>{user.fname}</h3>
       </div>
-      {!active ? (
-        <div className={styles.card}>
-          <input className={styles.search} type="search" placeholder="Search customer by name..." value={search} onChange={e => setSearch(e.target.value)} />
-          <div className={styles.list}>
-            {filtered.map(r => (
-              <div key={r.id} className={styles.item} onClick={() => pick(r)}>
-                <div>
-                  <strong>{r.fname}</strong>
-                  <small>Prev: {r.prev_user ?? 0} / {r.prev_sup ?? 0}</small>
-                </div>
-                <span className={r.cur_user != null ? styles.done : styles.pending}>{r.cur_user != null ? `${r.cur_user} / ${r.cur_sup}` : "Pending"}</span>
-              </div>
-            ))}
-            {!filtered.length && <p className={styles.empty}>No customers found</p>}
-          </div>
-        </div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
+        <div><label>Prev User</label><input type="number" value={user.prev_user ?? 0} disabled style={{ width: "100%" }} /></div>
+        <div><label>Prev Sup</label><input type="number" value={user.prev_sup ?? 0} disabled style={{ width: "100%" }} /></div>
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 16 }}>
+        <button onClick={() => setMode("type")} style={{ background: mode === "type" ? "#1d4ed8" : "#f3f4f6", color: mode === "type" ? "#fff" : "#111", padding: 10, borderRadius: 8, border: "none" }}>Type Reading</button>
+        <button onClick={() => setMode("photo")} style={{ background: mode === "photo" ? "#1d4ed8" : "#f3f4f6", color: mode === "photo" ? "#fff" : "#111", padding: 10, borderRadius: 8, border: "none" }}>Take Meter Photo</button>
+      </div>
+      {mode === "photo" ? (
+        <label style={{ display: "block", border: "2px dashed #3b82f6", borderRadius: 10, padding: 20, textAlign: "center", cursor: "pointer", marginBottom: 16, color: "#1d4ed8" }}>
+          {preview ? <img src={preview} alt="" style={{ maxWidth: "100%", maxHeight: 180, borderRadius: 8 }} /> : "Open Camera (Auto-Resize < 2MB)"}
+          <input type="file" accept="image/*" capture="environment" hidden onChange={handlePhoto} />
+        </label>
       ) : (
-        <div className={styles.card}>
-          <div className={styles.topRow}>
-            <button className={styles.backBtn} onClick={() => setActive(null)}>← Back</button>
-            <h3>{active.fname}</h3>
-          </div>
-          <div className={styles.grid}>
-            <div><label>Prev User</label><input type="number" value={active.prev_user ?? ""} disabled /></div>
-            <div><label>Prev Sup</label><input type="number" value={active.prev_sup ?? ""} disabled /></div>
-          </div>
-          <div className={styles.toggle}>
-            <button className={mode === "type" ? styles.activeTab : ""} onClick={() => setMode("type")}>Type Reading</button>
-            <button className={mode === "photo" ? styles.activeTab : ""} onClick={() => setMode("photo")}>Take Meter Photo</button>
-          </div>
-          {mode === "type" ? (
-            <div className={styles.grid}>
-              <div><label>Cur User</label><input type="number" inputMode="numeric" disabled={!editable} value={active.cur_user ?? ""} onChange={e => setActive({ ...active, cur_user: e.target.value === "" ? null : Number(e.target.value) })} /></div>
-              <div><label>Cur Sup</label><input type="number" inputMode="numeric" disabled={!editable} value={active.cur_sup ?? ""} onChange={e => setActive({ ...active, cur_sup: e.target.value === "" ? null : Number(e.target.value) })} /></div>
-            </div>
-          ) : (
-            <div className={styles.photoBox}>
-              <label className={styles.camBtn}>
-                {preview ? "Retake Meter Photo" : "Open Camera (Max 2MB)"}
-                <input type="file" accept="image/*" capture="environment" onChange={onFile} hidden />
-              </label>
-              {preview && <img src={preview} alt="Meter" className={styles.preview} />}
-            </div>
-          )}
-          <div className={styles.actions}>
-            <button className={styles.clearBtn} onClick={clear} disabled={busy}>Clear</button>
-            <button className={styles.saveBtn} onClick={save} disabled={busy}>{busy ? "Saving..." : "Save"}</button>
-          </div>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
+          <div><label>Cur User</label><input type="number" value={curUser} onChange={e => setCurUser(e.target.value)} style={{ width: "100%" }} /></div>
+          <div><label>Cur Sup</label><input type="number" value={curSup} onChange={e => setCurSup(e.target.value)} style={{ width: "100%" }} /></div>
         </div>
       )}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        <button onClick={clear} style={{ padding: 12, borderRadius: 8, border: "1px solid #ccc", background: "#f9fafb" }}>Clear</button>
+        <button onClick={save} disabled={saving} style={{ padding: 12, borderRadius: 8, border: "none", background: "#16a34a", color: "#fff" }}>{saving ? "Saving..." : "Save"}</button>
+      </div>
     </div>
   );
 }
