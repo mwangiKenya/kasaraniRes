@@ -52,7 +52,6 @@ function RegWorker(props) {
           <option value="">--Select Role--</option>
           <option value="admin">admin</option>
           <option value="reader">reader</option>
-          <option value="billing">billing</option>
         </select>
         <label className={styles.label}>Phone number</label>
         <input type="text" value={phone} onChange={(e) => setPhone(e.target.value)} className={styles.input} placeholder="Enter phone number" />
