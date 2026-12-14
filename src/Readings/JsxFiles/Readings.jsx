@@ -129,7 +129,6 @@ function Readings(props) {
                   <div style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: "center" }}>
                     {thumb && <img src={thumb} alt="" onClick={() => setPreview(thumb)} style={{ width: 34, height: 34, objectFit: "cover", borderRadius: 4, cursor: "pointer" }} />}
                     <label style={{ cursor: "pointer" }}>
-                      📷
                       <input type="file" accept="image/*" capture="environment" hidden onChange={e => onPhoto(r.id, e)} />
                     </label>
                   </div>
