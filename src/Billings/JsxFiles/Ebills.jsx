@@ -28,7 +28,7 @@ const buildEbillMessage = (group) => {
   const recipientName = group.length === 1 ? sender.sms_name : (sender.gen_name || sender.sms_name);
   const total = group.reduce((sum, c) => sum + getToPay(c), 0);
 
-  return `Dear ${recipientName},\nYour Water E-Bill as at {{READING_DATE}} is KES ${total.toLocaleString()}.\nPay by {{DUE_DATE}}.\nView full statement, usage & payment details:\n{{BILL_LINK}}`.trim();
+  return `Dear ${recipientName},\nYour Water Bill as at {{READING_DATE}} is ready. View full statement on:\n{{BILL_LINK}}`.trim();
 };
 
 function Ebills(props) {
