@@ -10,7 +10,7 @@
 .panel h2,.list h2{font-size:19px;margin:0 0 20px}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .form label{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600;color:#334155}
-.form input:not([type=checkbox]){width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;outline:none}
+.form input, select:not([type=checkbox]){width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;outline:none}
 .form input:focus{border-color:#315fe9;box-shadow:0 0 0 3px #315fe91a}
 .toggle{grid-column:1/-1;flex-direction:row!important;align-items:center}
 .toggle input{width:16px;height:16px;accent-color:#315fe9}
