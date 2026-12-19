@@ -69,6 +69,8 @@ function ViewBill() {
   const payments = billData?.payments || [];
   const totalBalance = items.reduce((sum, item) => sum + Number(item.bal || 0), 0);
   const isPaid = totalBalance <= 0;
+  const fmt = (d) => (d ? String(d).split("-").reverse().join("/") : "");
+
 
   return (
     <div style={pageStyle}>
@@ -129,7 +131,7 @@ function ViewBill() {
             {billData.agency_name || "Water Billing Statement"}
           </h1>
           <p style={{ margin: 0, color: "#64748b", fontSize: "14px" }}>
-            Official Electronic Water Bill
+            Water Bill
           </p>
         </div>
 
@@ -153,16 +155,22 @@ function ViewBill() {
           </div>
 
           <div style={{ textAlign: "right" }}>
-            <div style={{ fontSize: "12px", color: "#64748b" }}>BILL DATE</div>
-            <div style={{ fontSize: "14px", fontWeight: "600", color: "#0f172a" }}>
-              {billData.sent_date || "Current Billing Cycle"}
-            </div>
-          </div>
+                <div style={{ fontSize: "12px", color: "#64748b" }}>BILLING DATE</div>
+                <div style={{ fontSize: "14px", fontWeight: "600", color: "#0f172a" }}>
+                    {billData.billing_date ? fmt(billData.billing_date) : "Current Billing Cycle"}
+                </div>
+                {billData.due_date && (
+                    <div style={{ fontSize: "12px", color: "#dc2626", marginTop: "4px" }}>
+                    Pay By: <strong>{fmt(billData.due_date)}</strong>
+                    </div>
+                )}
+           </div>
+
         </div>
 
         {/* Meter Readings & Charges Breakdown */}
         <h3 style={{ fontSize: "15px", color: "#0f172a", marginBottom: "10px" }}>
-          Meter Reading & Charges
+          Readings & Charges
         </h3>
 
         <div style={{ overflowX: "auto", marginBottom: "20px" }}>
@@ -176,10 +184,10 @@ function ViewBill() {
           >
             <thead>
               <tr style={{ backgroundColor: "#f1f5f9", color: "#334155" }}>
-                <th style={thStyle}>Account / Meter</th>
+                <th style={thStyle}>Account</th>
                 <th style={thStyle}>Prev</th>
                 <th style={thStyle}>Curr</th>
-                <th style={thStyle}>Units</th>
+                <th style={thStyle}>Usage</th>
                 <th style={thStyle}>Current Bill</th>
                 <th style={thStyle}>Bal b/d</th>
                 <th style={thStyle}>Penalty/Disc</th>
