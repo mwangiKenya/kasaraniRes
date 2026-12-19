@@ -30,6 +30,8 @@ import Demo from "./Users/JsxFiles/Demo";
 import WaterHome from "./General/JsxFiles/WaterHome";
 import LiveRead from "./Readings/JsxFiles/LiveRead";
 import FieldReadings from "./Readings/JsxFiles/FieldReadings";
+import ViewBill from "./Billings/JsxFiles/ViewBill";
+import Ebills from "./Billings/JsxFiles/Ebills";
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -111,6 +113,8 @@ function App() {
           <Route path="/WaterHome" element = {<WaterHome/>}/>
           <Route path="/LiveRead" element = {<LiveRead/>}/>
           <Route path="FieldReadings" element = {<FieldReadings/>}/>
+          <Route path="/view-bill/:token" element={<ViewBill />}/>
+          <Route path="/ebills" element = {<Ebills/>}/>
         </Routes>
       </HashRouter>
       <ToastContainer position="top-right" autoClose={5000} />

@@ -18,6 +18,7 @@ import PayOpitions from "../../Billings/JsxFiles/PayOptions";
 import mainUrl from "../../api";
 import PayHist from "../../Billings/JsxFiles/PayHist";
 import FieldReadings from "../../Readings/JsxFiles/FieldReadings";
+import Ebills from "../../Billings/JsxFiles/Ebills";
 const BACKEND_URL = mainUrl;
 function Dashboard() {
     const [activeView, setActiveView] = useState("analytics");
@@ -73,6 +74,8 @@ function Dashboard() {
                 setActiveView={setActiveView}/>
             case 'field':
                 return <FieldReadings/>
+            case 'ebills':
+                return <Ebills/>;
             default:
                 return <Analytics />;
         }
@@ -193,6 +196,15 @@ function Dashboard() {
                         onClick={() => setActiveView("sms")}
                     >
                         Send Bills
+                    </button>
+
+                    <button
+                        className={`${styles.navItem} ${
+                            activeView === "ebills" ? styles.active : ""
+                        }`}
+                        onClick={() => setActiveView("ebills")}
+                    >
+                        E-Bills
                     </button>
                     
                     <button
