@@ -212,7 +212,7 @@ function Sms(props) {
       const message = applyDates(getCustomerMessage(sender));
       const recipients = getCustomerPhones(sender)
         .filter((p) => p.selected && p.number)
-        .map((p) => ({ phone: p.number, message }));
+        .map((p) => ({bill_ids: group.map((g) => g.id), phone: p.number, message }));
       return [{ group, sender, recipients }];
     });
     const recipients = jobs.flatMap((j) => j.recipients);
