@@ -350,13 +350,11 @@ function Sms(props) {
                       onChange={() => toggle(c.id)}
                     />
                   </td>
-                  <td>
-                    <span className={c.smsStatus === "Sent" ? styles.sentBadge : styles.unsentBadge}>{c.smsStatus}</span>
-                  </td>
+                  <td>{c.sms_status || '-'}</td>
                   <td>
                     <span className={c.editStatus === "Edited" ? styles.editedBadge : styles.defaultBadge}>{c.editStatus}</span>
                   </td>
-                  <td>{c.sentDate}</td>
+                  <td>{c.sent_date}</td>
                   <td>
                     <button className={styles.previewBtn} onClick={() => showPreview(c.id)}>
                       Preview
