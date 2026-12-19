@@ -155,7 +155,7 @@ function ViewBill() {
           </div>
 
           <div style={{ textAlign: "right" }}>
-                <div style={{ fontSize: "12px", color: "#64748b" }}>Billing Date</div>
+                <div style={{ fontSize: "12px", color: "#64748b" }}>Billing Date:</div>
                 <div style={{ fontSize: "14px", fontWeight: "600", color: "#0f172a" }}>
                     {billData.billing_date ? fmt(billData.billing_date) : "Current Billing Cycle"}
                 </div>
