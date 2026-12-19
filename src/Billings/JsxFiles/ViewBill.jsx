@@ -17,7 +17,7 @@ function ViewBill() {
         setLoading(true);
         setError("");
         const res = await fetch(
-          `${BACKEND_URL}/api/public-bill/${encodeURIComponent(token)}/`
+          `${BACKEND_URL}public-bill/${encodeURIComponent(token)}/`
         );
         const data = await res.json();
         if (!res.ok) {
