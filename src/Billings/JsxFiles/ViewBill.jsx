@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import mainUrl from "../../api";
 
-const BACKEND_URL = mainUrl;
 
 function ViewBill() {
   const { token } = useParams();
@@ -17,7 +16,7 @@ function ViewBill() {
         setLoading(true);
         setError("");
         const res = await fetch(
-          `${BACKEND_URL}public-bill/${encodeURIComponent(token)}/`
+          `${mainUrl}public-bill/${encodeURIComponent(token)}/`
         );
         const data = await res.json();
         if (!res.ok) {
