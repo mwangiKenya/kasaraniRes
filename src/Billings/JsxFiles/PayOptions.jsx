@@ -70,7 +70,13 @@ function PayOptions(props) {
         <section className={styles.panel}>
             <h2>{editing ? "Update payment option" : "Add payment option"}</h2>
             <form onSubmit={submit} className={styles.form}>
-                <label>Payment method<input name="method_type" placeholder="e.g. M-PESA Till" value={form.method_type} onChange={change} required /></label>
+                <select name="method_type" id="method_tye" value={form.method_type} onChange={change}>
+                    <option value="">---Select Method---</option>
+                    <option value="Send Money">Send Money</option>
+                    <option value="Till number">Till Number</option>
+                    <option value="Deposit">Bank Deposit</option>
+                    <option value="Bank">Bank Transfer</option>
+                </select>
                 <label>Provider<input name="provider" placeholder="e.g. Safaricom" value={form.provider} onChange={change} required /></label>
                 <label>Account / Till number<input name="acc_num" placeholder="Enter account number" value={form.acc_num} onChange={change} required /></label>
                 <label>Account name<input name="acc_name" placeholder="e.g. Kamengo Agencies" value={form.acc_name} onChange={change} required /></label>
