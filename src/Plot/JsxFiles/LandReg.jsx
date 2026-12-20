@@ -41,19 +41,21 @@ function LandReg(){
         <>
            <div className={styles.demoPage}>
                 <h3 className={styles.pageTitle}>Create your account</h3>
-                <form onSubmit={handleSubmit} className={styles.formPanel}>
-                    <input type="text" name="fname" id="fname" placeholder="First Name"
-                    value={data.fname} onChange={handleChange} className={styles.formControl}/>
-                    <input type="text" name="sname" id="sname" placeholder="Last Name"
-                    value={data.sname} onChange={handleChange} className={styles.formControl}/>
-                    <input type="text" name="id_num" id="id_num" placeholder="ID Number"
-                    value={data.id_num} onChange={handleChange} className={styles.formControl}/>
-                    <input type="tel" name="phone" id="phone" placeholder="Phone"
-                    value={data.phone} onChange={handleChange} className={styles.formControl}/>
-                    <input type="email" name="email" id="email" placeholder="Email Address"
-                    value={data.email} onChange={handleChange} className={styles.formControl}/>
-                    <input type="submit" value="Register"/>
-                </form>
+                <div className={styles.formSection}>
+                    <form onSubmit={handleSubmit} className={styles.demoForm}>
+                        <input type="text" name="fname" id="fname" placeholder="First Name"
+                        value={data.fname} onChange={handleChange} className={styles.formControl}/>
+                        <input type="text" name="sname" id="sname" placeholder="Last Name"
+                        value={data.sname} onChange={handleChange} className={styles.formControl}/>
+                        <input type="text" name="id_num" id="id_num" placeholder="ID Number"
+                        value={data.id_num} onChange={handleChange} className={styles.formControl}/>
+                        <input type="tel" name="phone" id="phone" placeholder="Phone"
+                        value={data.phone} onChange={handleChange} className={styles.formControl}/>
+                        <input type="email" name="email" id="email" placeholder="Email Address"
+                        value={data.email} onChange={handleChange} className={styles.formControl}/>
+                        <input type="submit" value="Register"/>
+                    </form>
+                </div>
            </div>
         </>
     );
