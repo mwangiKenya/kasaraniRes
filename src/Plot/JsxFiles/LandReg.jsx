@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
 import styles from '../../Users/CssFiles/Demo.module.css'
+import mainUrl from "../../api";
 
 function LandReg(){
     const [data, setData] = useState({
@@ -17,7 +18,7 @@ function LandReg(){
         }
         else{
             try{
-                const res = await fetch ('url', {
+                const res = await fetch (`${mainUrl}landlord-reg/`, {
                     method: 'POST',
                     headers: {'Content-Type':'application/json'},
                     body: JSON.stringify(data)
