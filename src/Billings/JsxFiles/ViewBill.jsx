@@ -9,9 +9,13 @@ function ViewBill() {
   const [error, setError] = useState("");
   const [copiedIndex, setCopiedIndex] = useState(null);
 
-  // M-Pesa STK Push states
-  const [mpesaPhone, setMpesaPhone] = useState("");
-  const [payingIndex, setPayingIndex] = useState(null);
+  // Payment Modal & M-Pesa STK Push states
+  const [showPayModal, setShowPayModal] = useState(false);
+  const [payOption, setPayOption] = useState("full"); // "full" | "partial"
+  const [partialAmount, setPartialAmount] = useState("");
+  const [useAltPhone, setUseAltPhone] = useState(false);
+  const [altPhone, setAltPhone] = useState("");
+  const [isProcessing, setIsProcessing] = useState(false);
   const [stkStatus, setStkStatus] = useState({ state: "idle", message: "", receipt: "" });
 
   const fetchPublicBill = useCallback(async () => {
@@ -26,9 +30,6 @@ function ViewBill() {
         throw new Error(data.error || "Unable to load your water bill.");
       }
       setBillData(data);
-      // Pre-fill M-Pesa phone from bill data if available
-      const defaultPhone = data.phone || data.items?.[0]?.phone || "";
-      if (defaultPhone) setMpesaPhone(defaultPhone);
     } catch (err) {
       setError(err.message || "Failed to load water bill.");
     } finally {
@@ -46,6 +47,20 @@ function ViewBill() {
     setTimeout(() => setCopiedIndex(null), 3000);
   };
 
+  const openPaymentModal = () => {
+    setPayOption("full");
+    setPartialAmount("");
+    setUseAltPhone(false);
+    setAltPhone("");
+    setStkStatus({ state: "idle", message: "", receipt: "" });
+    setShowPayModal(true);
+  };
+
+  const closePaymentModal = () => {
+    if (isProcessing) return;
+    setShowPayModal(false);
+  };
+
   const pollPaymentStatus = (checkoutRequestId) => {
     let attempts = 0;
     const maxAttempts = 15; // Poll every 3s for 45 seconds
@@ -60,16 +75,16 @@ function ViewBill() {
 
         if (data.status === "Completed") {
           clearInterval(interval);
-          setPayingIndex(null);
+          setIsProcessing(false);
           setStkStatus({
             state: "success",
             message: `Payment confirmed! M-Pesa Receipt: ${data.receipt || "Received"}`,
             receipt: data.receipt || "",
           });
-          fetchPublicBill(); // Refresh balance to show PAID IN FULL
+          fetchPublicBill(); // Refresh balance from database
         } else if (data.status === "Failed") {
           clearInterval(interval);
-          setPayingIndex(null);
+          setIsProcessing(false);
           setStkStatus({
             state: "error",
             message: data.message || "Payment cancelled or failed. Please try again.",
@@ -77,7 +92,7 @@ function ViewBill() {
           });
         } else if (attempts >= maxAttempts) {
           clearInterval(interval);
-          setPayingIndex(null);
+          setIsProcessing(false);
           setStkStatus({
             state: "timeout",
             message: "Still waiting for confirmation. If you entered your PIN, refresh in a few seconds.",
@@ -90,28 +105,48 @@ function ViewBill() {
     }, 3000);
   };
 
-  const handleStkPush = async (idx, amountToPay) => {
-    const cleanPhone = mpesaPhone.replace(/\D/g, "");
+  const handleStkPush = async (e) => {
+    e.preventDefault();
+
+    const items = billData?.items || [];
+    const totalBalance = items.reduce((sum, item) => sum + Number(item.bal || 0), 0);
+    const dbPhone = billData?.phone || items[0]?.phone || "";
+
+    // Determine final phone number (default to DB phone unless custom phone entered)
+    const chosenPhone = useAltPhone && altPhone.trim() ? altPhone : dbPhone;
+    const cleanPhone = String(chosenPhone).replace(/\D/g, "");
+
     if (!cleanPhone || cleanPhone.length < 9) {
       setStkStatus({
         state: "error",
-        message: "Please enter a valid M-Pesa phone number (e.g. 0712345678 or 254712345678).",
+        message: "Please provide a valid M-Pesa phone number (e.g. 0712345678 or 254712345678).",
         receipt: "",
       });
       return;
     }
 
-    const firstBillId = billData?.items?.[0]?.id;
+    // Determine final amount (default to full database balance unless partial selected)
+    const rawAmount = payOption === "partial" ? Number(partialAmount) : totalBalance;
+    if (!rawAmount || Number.isNaN(rawAmount) || rawAmount < 1) {
+      setStkStatus({
+        state: "error",
+        message: "Please enter a valid amount of at least KES 1.",
+        receipt: "",
+      });
+      return;
+    }
+
+    const firstBillId = items[0]?.id;
     if (!firstBillId) {
       setStkStatus({ state: "error", message: "Bill ID missing.", receipt: "" });
       return;
     }
 
     try {
-      setPayingIndex(idx);
+      setIsProcessing(true);
       setStkStatus({
         state: "pending",
-        message: "Sending M-Pesa prompt to your phone... Enter your PIN when prompted.",
+        message: `Sending M-Pesa prompt for KES ${Math.round(rawAmount).toLocaleString()} to ${chosenPhone}... Check your phone and enter your PIN.`,
         receipt: "",
       });
 
@@ -121,10 +156,17 @@ function ViewBill() {
         body: JSON.stringify({
           bill_id: firstBillId,
           phone: cleanPhone,
-          amount: Math.max(1, Math.round(amountToPay)),
+          amount: Math.round(rawAmount),
         }),
       });
-      const data = await res.json();
+
+      const rawText = await res.text();
+      let data;
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        throw new Error(`Server returned HTTP ${res.status}. Please try again.`);
+      }
 
       if (!res.ok) {
         throw new Error(data.error || "Failed to initiate M-Pesa prompt.");
@@ -132,7 +174,7 @@ function ViewBill() {
 
       pollPaymentStatus(data.checkout_request_id);
     } catch (err) {
-      setPayingIndex(null);
+      setIsProcessing(false);
       setStkStatus({
         state: "error",
         message: err.message || "Could not send M-Pesa prompt.",
@@ -169,7 +211,11 @@ function ViewBill() {
 
   const items = billData?.items || [];
   const payments = billData?.payments || [];
-  const totalBalance = items.reduce((sum, item) => sum + Number(item.bal || 0), 0);
+  const totalBalance = Math.max(
+    0,
+    items.reduce((sum, item) => sum + Number(item.bal || 0), 0)
+  );
+  const dbPhone = billData?.phone || items[0]?.phone || "";
   const isPaid = totalBalance <= 0;
   const fmt = (d) => (d ? String(d).split("-").reverse().join("/") : "");
   const isMpesaMethod = (m) =>
@@ -254,6 +300,11 @@ function ViewBill() {
             <div style={{ fontSize: "16px", fontWeight: "700", color: "#0f172a" }}>
               {billData.customer_name}
             </div>
+            {dbPhone && (
+              <div style={{ fontSize: "12px", color: "#475569", marginTop: "2px" }}>
+                Phone: {dbPhone}
+              </div>
+            )}
           </div>
 
           <div style={{ textAlign: "right" }}>
@@ -325,93 +376,52 @@ function ViewBill() {
           </table>
         </div>
 
-        {/* Total Payable Banner */}
+        {/* Total Payable Banner with Primary "Proceed to pay" CTA */}
         <div
           style={{
             backgroundColor: "#0f172a",
             color: "#ffffff",
-            padding: "16px",
-            borderRadius: "8px",
+            padding: "18px",
+            borderRadius: "10px",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
+            flexWrap: "wrap",
+            gap: "12px",
             marginBottom: "24px",
           }}
         >
-          <span style={{ fontSize: "15px", fontWeight: "500" }}>TOTAL AMOUNT TO PAY</span>
-          <span style={{ fontSize: "22px", fontWeight: "800" }}>
-            KES {Math.max(0, totalBalance).toLocaleString()}
-          </span>
-        </div>
+          <div>
+            <div style={{ fontSize: "12px", color: "#94a3b8", fontWeight: "600" }}>
+              TOTAL AMOUNT TO PAY
+            </div>
+            <div style={{ fontSize: "24px", fontWeight: "800", marginTop: "2px" }}>
+              KES {totalBalance.toLocaleString()}
+            </div>
+          </div>
 
-        {/* M-Pesa Phone Input & Live Status Banner */}
-        {!isPaid && (
-          <div
-            className="no-print"
-            style={{
-              backgroundColor: "#f0fdf4",
-              border: "1px solid #bbf7d0",
-              borderRadius: "8px",
-              padding: "14px",
-              marginBottom: "18px",
-            }}
-          >
-            <label
+          {!isPaid && (
+            <button
+              className="no-print"
+              onClick={openPaymentModal}
               style={{
-                display: "block",
-                fontSize: "12px",
+                backgroundColor: "#16a34a",
+                color: "#ffffff",
+                border: "none",
+                borderRadius: "8px",
+                padding: "12px 20px",
+                fontSize: "14px",
                 fontWeight: "700",
-                color: "#166534",
-                marginBottom: "6px",
+                cursor: "pointer",
+                boxShadow: "0 2px 6px rgba(22, 163, 74, 0.35)",
               }}
             >
-              M-PESA PHONE NUMBER FOR INSTANT PROMPT
-            </label>
-            <input
-              type="tel"
-              placeholder="e.g. 0712345678 or 254712345678"
-              value={mpesaPhone}
-              onChange={(e) => setMpesaPhone(e.target.value)}
-              style={{
-                width: "100%",
-                boxSizing: "border-box",
-                padding: "9px 12px",
-                borderRadius: "6px",
-                border: "1px solid #86efac",
-                fontSize: "14px",
-              }}
-            />
-          </div>
-        )}
+              Proceed to pay
+            </button>
+          )}
+        </div>
 
-        {stkStatus.state !== "idle" && (
-          <div
-            className="no-print"
-            style={{
-              padding: "12px 14px",
-              borderRadius: "8px",
-              marginBottom: "16px",
-              fontSize: "13px",
-              fontWeight: "600",
-              backgroundColor:
-                stkStatus.state === "success"
-                  ? "#dcfce7"
-                  : stkStatus.state === "error"
-                  ? "#fee2e2"
-                  : "#fef3c7",
-              color:
-                stkStatus.state === "success"
-                  ? "#166534"
-                  : stkStatus.state === "error"
-                  ? "#991b1b"
-                  : "#92400e",
-            }}
-          >
-            {stkStatus.message}
-          </div>
-        )}
-
-        {/* Payment Instructions with STK Push & Copy Fallback */}
+        {/* Payment Instructions */}
         <h3 style={{ fontSize: "15px", color: "#0f172a", marginBottom: "10px" }}>
           How to Pay
         </h3>
@@ -424,7 +434,6 @@ function ViewBill() {
           <div style={{ display: "grid", gap: "10px", marginBottom: "20px" }}>
             {payments.map((p, idx) => {
               const canStkPush = isMpesaMethod(p.method_type) && !isPaid;
-              const isRowPaying = payingIndex === idx;
 
               return (
                 <div
@@ -456,17 +465,14 @@ function ViewBill() {
                   {p.acc_num && (
                     <button
                       className="no-print"
-                      disabled={payingIndex !== null}
                       onClick={() =>
                         canStkPush
-                          ? handleStkPush(idx, totalBalance)
+                          ? openPaymentModal()
                           : copyAccountNumber(p.acc_num, idx)
                       }
                       style={{
                         backgroundColor: canStkPush
-                          ? isRowPaying
-                            ? "#15803d"
-                            : "#16a34a"
+                          ? "#16a34a"
                           : copiedIndex === idx
                           ? "#0284c7"
                           : "#e2e8f0",
@@ -476,13 +482,11 @@ function ViewBill() {
                         padding: "8px 14px",
                         fontSize: "12px",
                         fontWeight: "600",
-                        cursor: payingIndex !== null ? "not-allowed" : "pointer",
+                        cursor: "pointer",
                       }}
                     >
                       {canStkPush
-                        ? isRowPaying
-                          ? "Processing..."
-                          : "Click to pay"
+                        ? "Proceed to pay"
                         : copiedIndex === idx
                         ? "Copied!"
                         : "Copy Account"}
@@ -506,6 +510,238 @@ function ViewBill() {
           For billing inquiries, contact us on <strong>0741088799</strong>
         </div>
       </div>
+
+      {/* M-Pesa Payment Modal */}
+      {showPayModal && (
+        <div className="no-print" style={modalOverlayStyle} onClick={closePaymentModal}>
+          <div style={modalBoxStyle} onClick={(e) => e.stopPropagation()}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                borderBottom: "1px solid #e2e8f0",
+                paddingBottom: "12px",
+                marginBottom: "16px",
+              }}
+            >
+              <div>
+                <h2 style={{ margin: 0, fontSize: "18px", color: "#0f172a" }}>
+                  Pay Water Bill via M-Pesa
+                </h2>
+                <p style={{ margin: "2px 0 0 0", fontSize: "12px", color: "#64748b" }}>
+                  Instant M-Pesa Express STK Prompt
+                </p>
+              </div>
+              <button
+                onClick={closePaymentModal}
+                disabled={isProcessing}
+                style={{
+                  background: "none",
+                  border: "none",
+                  fontSize: "20px",
+                  color: "#64748b",
+                  cursor: isProcessing ? "not-allowed" : "pointer",
+                }}
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleStkPush}>
+              {/* Section 1: Amount Option Selection */}
+              <div style={{ marginBottom: "16px" }}>
+                <label style={sectionLabelStyle}>1. SELECT AMOUNT TO PAY</label>
+
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+                  <button
+                    type="button"
+                    disabled={isProcessing}
+                    onClick={() => setPayOption("full")}
+                    style={{
+                      ...optionCardStyle,
+                      borderColor: payOption === "full" ? "#16a34a" : "#cbd5e1",
+                      backgroundColor: payOption === "full" ? "#f0fdf4" : "#ffffff",
+                    }}
+                  >
+                    <div style={{ fontSize: "12px", fontWeight: "700", color: "#0f172a" }}>
+                      Pay Full Amount
+                    </div>
+                    <div style={{ fontSize: "15px", fontWeight: "800", color: "#16a34a", marginTop: "4px" }}>
+                      KES {totalBalance.toLocaleString()}
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={isProcessing}
+                    onClick={() => setPayOption("partial")}
+                    style={{
+                      ...optionCardStyle,
+                      borderColor: payOption === "partial" ? "#16a34a" : "#cbd5e1",
+                      backgroundColor: payOption === "partial" ? "#f0fdf4" : "#ffffff",
+                    }}
+                  >
+                    <div style={{ fontSize: "12px", fontWeight: "700", color: "#0f172a" }}>
+                      Pay Partial Amount
+                    </div>
+                    <div style={{ fontSize: "12px", color: "#64748b", marginTop: "4px" }}>
+                      Enter custom amount
+                    </div>
+                  </button>
+                </div>
+
+                {payOption === "partial" && (
+                  <div style={{ marginTop: "12px" }}>
+                    <label style={fieldLabelStyle}>Enter Amount (KES)</label>
+                    <input
+                      type="number"
+                      min="1"
+                      step="1"
+                      placeholder={`Enter amount (Full bill: KES ${totalBalance.toLocaleString()})`}
+                      value={partialAmount}
+                      disabled={isProcessing}
+                      onChange={(e) => setPartialAmount(e.target.value)}
+                      style={inputStyle}
+                      autoFocus
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* Section 2: Phone Number Selection */}
+              <div style={{ marginBottom: "18px" }}>
+                <label style={sectionLabelStyle}>2. M-PESA PHONE NUMBER</label>
+
+                <div style={{ marginBottom: "10px" }}>
+                  <label style={fieldLabelStyle}>Registered Account Number (Default)</label>
+                  <input
+                    type="text"
+                    value={dbPhone || "No phone number on file"}
+                    readOnly
+                    disabled
+                    style={{
+                      ...inputStyle,
+                      backgroundColor: "#f1f5f9",
+                      color: "#475569",
+                      cursor: "not-allowed",
+                    }}
+                  />
+                </div>
+
+                <label
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    fontSize: "13px",
+                    fontWeight: "600",
+                    color: "#0f172a",
+                    cursor: "pointer",
+                    marginBottom: useAltPhone ? "8px" : "0",
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={useAltPhone}
+                    disabled={isProcessing}
+                    onChange={(e) => {
+                      setUseAltPhone(e.target.checked);
+                      if (!e.target.checked) setAltPhone("");
+                    }}
+                  />
+                  Use a different M-Pesa number
+                </label>
+
+                {useAltPhone && (
+                  <input
+                    type="tel"
+                    placeholder="Enter M-Pesa number (e.g. 0712345678)"
+                    value={altPhone}
+                    disabled={isProcessing}
+                    onChange={(e) => setAltPhone(e.target.value)}
+                    style={inputStyle}
+                  />
+                )}
+              </div>
+
+              {/* Live STK Status Feedback */}
+              {stkStatus.state !== "idle" && (
+                <div
+                  style={{
+                    padding: "12px",
+                    borderRadius: "8px",
+                    marginBottom: "16px",
+                    fontSize: "13px",
+                    fontWeight: "600",
+                    lineHeight: "1.4",
+                    backgroundColor:
+                      stkStatus.state === "success"
+                        ? "#dcfce7"
+                        : stkStatus.state === "error"
+                        ? "#fee2e2"
+                        : "#fef3c7",
+                    color:
+                      stkStatus.state === "success"
+                        ? "#166534"
+                        : stkStatus.state === "error"
+                        ? "#991b1b"
+                        : "#92400e",
+                  }}
+                >
+                  {stkStatus.message}
+                </div>
+              )}
+
+              {/* Modal Actions */}
+              <div style={{ display: "flex", gap: "10px" }}>
+                <button
+                  type="button"
+                  onClick={closePaymentModal}
+                  disabled={isProcessing}
+                  style={{
+                    flex: 1,
+                    padding: "12px",
+                    borderRadius: "8px",
+                    border: "1px solid #cbd5e1",
+                    backgroundColor: "#ffffff",
+                    color: "#334155",
+                    fontSize: "14px",
+                    fontWeight: "600",
+                    cursor: isProcessing ? "not-allowed" : "pointer",
+                  }}
+                >
+                  {stkStatus.state === "success" ? "Close" : "Cancel"}
+                </button>
+
+                {stkStatus.state !== "success" && (
+                  <button
+                    type="submit"
+                    disabled={isProcessing}
+                    style={{
+                      flex: 2,
+                      padding: "12px",
+                      borderRadius: "8px",
+                      border: "none",
+                      backgroundColor: isProcessing ? "#15803d" : "#16a34a",
+                      color: "#ffffff",
+                      fontSize: "14px",
+                      fontWeight: "700",
+                      cursor: isProcessing ? "not-allowed" : "pointer",
+                    }}
+                  >
+                    {isProcessing
+                      ? "Waiting for PIN..."
+                      : `Pay now (KES ${(
+                          (payOption === "partial" ? Number(partialAmount) || 0 : totalBalance)
+                        ).toLocaleString()})`}
+                  </button>
+                )}
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -537,6 +773,61 @@ const tdStyle = {
   padding: "10px 8px",
   color: "#1e293b",
   whiteSpace: "nowrap",
+};
+
+const modalOverlayStyle = {
+  position: "fixed",
+  inset: 0,
+  backgroundColor: "rgba(15, 23, 42, 0.6)",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  padding: "16px",
+  zIndex: 1000,
+};
+
+const modalBoxStyle = {
+  width: "100%",
+  maxWidth: "440px",
+  backgroundColor: "#ffffff",
+  borderRadius: "12px",
+  padding: "20px",
+  boxShadow: "0 10px 25px rgba(15, 23, 42, 0.2)",
+};
+
+const sectionLabelStyle = {
+  display: "block",
+  fontSize: "11px",
+  fontWeight: "700",
+  letterSpacing: "0.04em",
+  color: "#64748b",
+  marginBottom: "8px",
+};
+
+const fieldLabelStyle = {
+  display: "block",
+  fontSize: "12px",
+  fontWeight: "600",
+  color: "#334155",
+  marginBottom: "4px",
+};
+
+const optionCardStyle = {
+  padding: "12px",
+  borderRadius: "8px",
+  border: "2px solid #cbd5e1",
+  textAlign: "left",
+  cursor: "pointer",
+};
+
+const inputStyle = {
+  width: "100%",
+  boxSizing: "border-box",
+  padding: "10px 12px",
+  borderRadius: "8px",
+  border: "1px solid #cbd5e1",
+  fontSize: "14px",
+  color: "#0f172a",
 };
 
 export default ViewBill;
