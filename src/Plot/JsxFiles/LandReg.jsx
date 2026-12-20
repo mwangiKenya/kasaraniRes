@@ -13,7 +13,7 @@ function LandReg(){
     const handleSubmit = async (e) => {
         e.preventDefault();
         //check all field data
-        if(!data.fname || !data.sname || !data.id_num || !data.email){
+        if(!data.fname || !data.sname || !data.phone || !data.id_num || !data.email){
             toast.info('All fields are required to proceed');
         }
         else{
@@ -23,7 +23,7 @@ function LandReg(){
                     headers: {'Content-Type':'application/json'},
                     body: JSON.stringify(data)
                 });
-                const data = await res.json();
+                const result = await res.json();
                 if (res.ok){
                     toast.success('Success. Check your phone for login details');
                     setData({fname:'',sname:'',id_num:'',phone:'',email:''});
