@@ -36,7 +36,7 @@ function ViewBill() {
   const copyAccountNumber = (text, idx) => {
     navigator.clipboard.writeText(String(text));
     setCopiedIndex(idx);
-    setTimeout(() => setCopiedIndex(null), 2000);
+    setTimeout(() => setCopiedIndex(null), 5000);
   };
 
   if (loading) {
@@ -296,7 +296,7 @@ function ViewBill() {
                       cursor: "pointer",
                     }}
                   >
-                    {copiedIndex === idx ? "Copied!" : "Click to pay"}
+                    {copiedIndex === idx ? "Processing..." : "Click to pay"}
                   </button>
                 )}
               </div>
