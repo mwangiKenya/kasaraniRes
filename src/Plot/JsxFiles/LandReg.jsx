@@ -41,7 +41,7 @@ function LandReg(){
         <>
            <div className={styles.demoPage}>
                 <h3 className={styles.pageTitle}>Create your account</h3>
-                <div className={styles.formSection}>
+                <div className={styles.formPanel}>
                     <form onSubmit={handleSubmit} className={styles.demoForm}>
                         <input type="text" name="fname" id="fname" placeholder="First Name"
                         value={data.fname} onChange={handleChange} className={styles.formControl}/>
