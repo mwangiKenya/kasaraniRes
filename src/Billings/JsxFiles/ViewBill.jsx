@@ -296,7 +296,7 @@ function ViewBill() {
                       cursor: "pointer",
                     }}
                   >
-                    {copiedIndex === idx ? "Copied!" : "Copy No"}
+                    {copiedIndex === idx ? "Copied!" : "Click to pay"}
                   </button>
                 )}
               </div>
