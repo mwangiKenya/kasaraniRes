@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useParams } from "react-router-dom";
 import mainUrl from "../../api";
-
 
 function ViewBill() {
   const { token } = useParams();
@@ -10,33 +9,136 @@ function ViewBill() {
   const [error, setError] = useState("");
   const [copiedIndex, setCopiedIndex] = useState(null);
 
-  useEffect(() => {
-    const fetchPublicBill = async () => {
-      try {
-        setLoading(true);
-        setError("");
-        const res = await fetch(
-          `${mainUrl}public-bill/${encodeURIComponent(token)}/`
-        );
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error || "Unable to load your water bill.");
-        }
-        setBillData(data);
-      } catch (err) {
-        setError(err.message || "Failed to load water bill.");
-      } finally {
-        setLoading(false);
-      }
-    };
+  // M-Pesa STK Push states
+  const [mpesaPhone, setMpesaPhone] = useState("");
+  const [payingIndex, setPayingIndex] = useState(null);
+  const [stkStatus, setStkStatus] = useState({ state: "idle", message: "", receipt: "" });
 
-    if (token) fetchPublicBill();
+  const fetchPublicBill = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError("");
+      const res = await fetch(
+        `${mainUrl}public-bill/${encodeURIComponent(token)}/`
+      );
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Unable to load your water bill.");
+      }
+      setBillData(data);
+      // Pre-fill M-Pesa phone from bill data if available
+      const defaultPhone = data.phone || data.items?.[0]?.phone || "";
+      if (defaultPhone) setMpesaPhone(defaultPhone);
+    } catch (err) {
+      setError(err.message || "Failed to load water bill.");
+    } finally {
+      setLoading(false);
+    }
   }, [token]);
+
+  useEffect(() => {
+    if (token) fetchPublicBill();
+  }, [token, fetchPublicBill]);
 
   const copyAccountNumber = (text, idx) => {
     navigator.clipboard.writeText(String(text));
     setCopiedIndex(idx);
-    setTimeout(() => setCopiedIndex(null), 5000);
+    setTimeout(() => setCopiedIndex(null), 3000);
+  };
+
+  const pollPaymentStatus = (checkoutRequestId) => {
+    let attempts = 0;
+    const maxAttempts = 15; // Poll every 3s for 45 seconds
+
+    const interval = setInterval(async () => {
+      attempts += 1;
+      try {
+        const res = await fetch(
+          `${mainUrl}mpesa/status/${encodeURIComponent(checkoutRequestId)}/`
+        );
+        const data = await res.json();
+
+        if (data.status === "Completed") {
+          clearInterval(interval);
+          setPayingIndex(null);
+          setStkStatus({
+            state: "success",
+            message: `Payment confirmed! M-Pesa Receipt: ${data.receipt || "Received"}`,
+            receipt: data.receipt || "",
+          });
+          fetchPublicBill(); // Refresh balance to show PAID IN FULL
+        } else if (data.status === "Failed") {
+          clearInterval(interval);
+          setPayingIndex(null);
+          setStkStatus({
+            state: "error",
+            message: data.message || "Payment cancelled or failed. Please try again.",
+            receipt: "",
+          });
+        } else if (attempts >= maxAttempts) {
+          clearInterval(interval);
+          setPayingIndex(null);
+          setStkStatus({
+            state: "timeout",
+            message: "Still waiting for confirmation. If you entered your PIN, refresh in a few seconds.",
+            receipt: "",
+          });
+        }
+      } catch {
+        // Keep polling on temporary network hiccups
+      }
+    }, 3000);
+  };
+
+  const handleStkPush = async (idx, amountToPay) => {
+    const cleanPhone = mpesaPhone.replace(/\D/g, "");
+    if (!cleanPhone || cleanPhone.length < 9) {
+      setStkStatus({
+        state: "error",
+        message: "Please enter a valid M-Pesa phone number (e.g. 0712345678 or 254712345678).",
+        receipt: "",
+      });
+      return;
+    }
+
+    const firstBillId = billData?.items?.[0]?.id;
+    if (!firstBillId) {
+      setStkStatus({ state: "error", message: "Bill ID missing.", receipt: "" });
+      return;
+    }
+
+    try {
+      setPayingIndex(idx);
+      setStkStatus({
+        state: "pending",
+        message: "Sending M-Pesa prompt to your phone... Enter your PIN when prompted.",
+        receipt: "",
+      });
+
+      const res = await fetch(`${mainUrl}mpesa/stk-push/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          bill_id: firstBillId,
+          phone: cleanPhone,
+          amount: Math.max(1, Math.round(amountToPay)),
+        }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || "Failed to initiate M-Pesa prompt.");
+      }
+
+      pollPaymentStatus(data.checkout_request_id);
+    } catch (err) {
+      setPayingIndex(null);
+      setStkStatus({
+        state: "error",
+        message: err.message || "Could not send M-Pesa prompt.",
+        receipt: "",
+      });
+    }
   };
 
   if (loading) {
@@ -70,11 +172,11 @@ function ViewBill() {
   const totalBalance = items.reduce((sum, item) => sum + Number(item.bal || 0), 0);
   const isPaid = totalBalance <= 0;
   const fmt = (d) => (d ? String(d).split("-").reverse().join("/") : "");
-
+  const isMpesaMethod = (m) =>
+    /mpesa|m-pesa|till|paybill|send money/i.test(String(m || ""));
 
   return (
     <div style={pageStyle}>
-      {/* Print styling so "Save as PDF" hides buttons and prints cleanly */}
       <style>{`
         @media print {
           .no-print { display: none !important; }
@@ -155,17 +257,16 @@ function ViewBill() {
           </div>
 
           <div style={{ textAlign: "right" }}>
-                <div style={{ fontSize: "12px", color: "#64748b" }}>Billing Date:</div>
-                <div style={{ fontSize: "14px", fontWeight: "600", color: "#0f172a" }}>
-                    {billData.billing_date ? fmt(billData.billing_date) : "Current Billing Cycle"}
-                </div>
-                {billData.due_date && (
-                    <div style={{ fontSize: "12px", color: "#dc2626", marginTop: "4px" }}>
-                    Pay By: <strong>{fmt(billData.due_date)}</strong>
-                    </div>
-                )}
-           </div>
-
+            <div style={{ fontSize: "12px", color: "#64748b" }}>Billing Date:</div>
+            <div style={{ fontSize: "14px", fontWeight: "600", color: "#0f172a" }}>
+              {billData.billing_date ? fmt(billData.billing_date) : "Current Billing Cycle"}
+            </div>
+            {billData.due_date && (
+              <div style={{ fontSize: "12px", color: "#dc2626", marginTop: "4px" }}>
+                Pay By: <strong>{fmt(billData.due_date)}</strong>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Meter Readings & Charges Breakdown */}
@@ -243,7 +344,74 @@ function ViewBill() {
           </span>
         </div>
 
-        {/* Payment Instructions with One-Tap Copy */}
+        {/* M-Pesa Phone Input & Live Status Banner */}
+        {!isPaid && (
+          <div
+            className="no-print"
+            style={{
+              backgroundColor: "#f0fdf4",
+              border: "1px solid #bbf7d0",
+              borderRadius: "8px",
+              padding: "14px",
+              marginBottom: "18px",
+            }}
+          >
+            <label
+              style={{
+                display: "block",
+                fontSize: "12px",
+                fontWeight: "700",
+                color: "#166534",
+                marginBottom: "6px",
+              }}
+            >
+              M-PESA PHONE NUMBER FOR INSTANT PROMPT
+            </label>
+            <input
+              type="tel"
+              placeholder="e.g. 0712345678 or 254712345678"
+              value={mpesaPhone}
+              onChange={(e) => setMpesaPhone(e.target.value)}
+              style={{
+                width: "100%",
+                boxSizing: "border-box",
+                padding: "9px 12px",
+                borderRadius: "6px",
+                border: "1px solid #86efac",
+                fontSize: "14px",
+              }}
+            />
+          </div>
+        )}
+
+        {stkStatus.state !== "idle" && (
+          <div
+            className="no-print"
+            style={{
+              padding: "12px 14px",
+              borderRadius: "8px",
+              marginBottom: "16px",
+              fontSize: "13px",
+              fontWeight: "600",
+              backgroundColor:
+                stkStatus.state === "success"
+                  ? "#dcfce7"
+                  : stkStatus.state === "error"
+                  ? "#fee2e2"
+                  : "#fef3c7",
+              color:
+                stkStatus.state === "success"
+                  ? "#166534"
+                  : stkStatus.state === "error"
+                  ? "#991b1b"
+                  : "#92400e",
+            }}
+          >
+            {stkStatus.message}
+          </div>
+        )}
+
+        {/* Payment Instructions with STK Push & Copy Fallback */}
         <h3 style={{ fontSize: "15px", color: "#0f172a", marginBottom: "10px" }}>
           How to Pay
         </h3>
@@ -254,53 +422,75 @@ function ViewBill() {
           </p>
         ) : (
           <div style={{ display: "grid", gap: "10px", marginBottom: "20px" }}>
-            {payments.map((p, idx) => (
-              <div
-                key={idx}
-                style={{
-                  border: "1px solid #cbd5e1",
-                  borderRadius: "8px",
-                  padding: "12px",
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  backgroundColor: "#f8fafc",
-                }}
-              >
-                <div>
-                  <div style={{ fontSize: "12px", fontWeight: "700", color: "#0284c7" }}>
-                    {p.method_type} {p.provider ? `(${p.provider})` : ""}
-                  </div>
-                  {p.acc_name && (
-                    <div style={{ fontSize: "13px", color: "#334155" }}>
-                      Name: <strong>{p.acc_name}</strong>
-                    </div>
-                  )}
-                  <div style={{ fontSize: "14px", color: "#0f172a" }}>
-                    Account / Till No: <strong>{p.acc_num}</strong>
-                  </div>
-                </div>
+            {payments.map((p, idx) => {
+              const canStkPush = isMpesaMethod(p.method_type) && !isPaid;
+              const isRowPaying = payingIndex === idx;
 
-                {p.acc_num && (
-                  <button
-                    className="no-print"
-                    onClick={() => copyAccountNumber(p.acc_num, idx)}
-                    style={{
-                      backgroundColor: copiedIndex === idx ? "#16a34a" : "#e2e8f0",
-                      color: copiedIndex === idx ? "#ffffff" : "#0f172a",
-                      border: "none",
-                      borderRadius: "6px",
-                      padding: "7px 12px",
-                      fontSize: "12px",
-                      fontWeight: "600",
-                      cursor: "pointer",
-                    }}
-                  >
-                    {copiedIndex === idx ? "Processing..." : "Click to pay"}
-                  </button>
-                )}
-              </div>
-            ))}
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    border: "1px solid #cbd5e1",
+                    borderRadius: "8px",
+                    padding: "12px",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    backgroundColor: "#f8fafc",
+                  }}
+                >
+                  <div>
+                    <div style={{ fontSize: "12px", fontWeight: "700", color: "#0284c7" }}>
+                      {p.method_type} {p.provider ? `(${p.provider})` : ""}
+                    </div>
+                    {p.acc_name && (
+                      <div style={{ fontSize: "13px", color: "#334155" }}>
+                        Name: <strong>{p.acc_name}</strong>
+                      </div>
+                    )}
+                    <div style={{ fontSize: "14px", color: "#0f172a" }}>
+                      Account / Till No: <strong>{p.acc_num}</strong>
+                    </div>
+                  </div>
+
+                  {p.acc_num && (
+                    <button
+                      className="no-print"
+                      disabled={payingIndex !== null}
+                      onClick={() =>
+                        canStkPush
+                          ? handleStkPush(idx, totalBalance)
+                          : copyAccountNumber(p.acc_num, idx)
+                      }
+                      style={{
+                        backgroundColor: canStkPush
+                          ? isRowPaying
+                            ? "#15803d"
+                            : "#16a34a"
+                          : copiedIndex === idx
+                          ? "#0284c7"
+                          : "#e2e8f0",
+                        color: canStkPush || copiedIndex === idx ? "#ffffff" : "#0f172a",
+                        border: "none",
+                        borderRadius: "6px",
+                        padding: "8px 14px",
+                        fontSize: "12px",
+                        fontWeight: "600",
+                        cursor: payingIndex !== null ? "not-allowed" : "pointer",
+                      }}
+                    >
+                      {canStkPush
+                        ? isRowPaying
+                          ? "Processing..."
+                          : "Click to pay"
+                        : copiedIndex === idx
+                        ? "Copied!"
+                        : "Copy Account"}
+                    </button>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
 
