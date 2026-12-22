@@ -104,14 +104,14 @@ function Business(props){
 
 function Owner(props){
   const [owner,setOwner] = useState({
-    oname:'',ophone:'',oemail:'',designation:'', bemail:props.businessData.bemail, password:''
+    oname:'',ophone:'',oemail:'',designation:'', bemail:props.businessData.bemail
   });
   const handleChange = (e) =>{
     setOwner({...owner, [e.target.name] : e.target.value});
   };
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if(!owner.oname || !owner.ophone || !owner.oemail || !owner.designation || !owner.password){
+    if(!owner.oname || !owner.ophone || !owner.oemail || !owner.designation){
       toast.info('All fields are required to Procced');
     }
     else if(owner.ophone.length < 10 || owner.ophone.length > 10){
@@ -150,8 +150,6 @@ function Owner(props){
           value={owner.oemail} onChange={handleChange}/>
           <input className={styles.formControl} type="text" name="designation" id="designation" placeholder='Designation'
           value={owner.designation} onChange={handleChange}/>
-          <input className={styles.formControl} type="password" name="password" id="password" placeholder='Password'
-          value={owner.password} onChange={handleChange}/>
           <input className={styles.primaryButton} type="submit" value='Next'/>
         </form>
        </div>
@@ -218,29 +216,15 @@ function Billings(props){
   );
 }
 
-function Success(){
-  const [count, setCount] = useState(10);
-  const [res, setRes] = useState('');
-  const [result, setResult] = useState('');
-  useEffect(() => {
-     if (count > 0){
-        const timer = setTimeout(()=>{
-          setCount((count) => count - 1);
-          }, 1000);
-          return () => clearTimeout(timer);
-      }
-      else{
-        setRes('Your account is now active: click \'Login to Continue\' to login');
-        setResult('Welcome to AquaLedger');
-      }
-  }, [count]);
+function Success(){  
   return(
     <>
       <div className={styles.formSection}>
-        <h2 className={styles.sectionTitle}>Success! Your business account request has been recieved</h2>
-        <p>Activating your account in {count}</p>
-        <p>{res}</p>
-        <h2 className={styles.sectionTitle}>{result}</h2>
+        <h2 className={styles.sectionTitle}>Success! Your business account request has been created</h2>
+        <hp className={styles.sectionTitle}>
+          Check your phone for login details.
+        </hp>
+        <p>If you dont recieve them contact our support team: +254 705 973 203</p>
       </div>
     </>
   );
