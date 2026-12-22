@@ -330,12 +330,6 @@ function Ebills(props) {
           <button className={styles.sendBtn} onClick={sendSelected} disabled={sending || !dates}>
             {sending ? "Sending..." : `Send Selected E-Bills (${selected.length})`}
           </button>
-          <button className={styles.sendBtn} onClick={() => props.setActiveView("reminder")}>
-            Send Reminder SMS
-          </button>
-          <button className={styles.sendBtn} onClick={() => props.setActiveView("payoptions")}>
-            Payment Details
-          </button>
         </div>
 
         <div className={styles.dateSection}>
