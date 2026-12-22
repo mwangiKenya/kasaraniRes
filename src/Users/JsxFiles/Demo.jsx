@@ -50,7 +50,7 @@ function Business(props){
     if(!business.bname || !business.btype || !business.county || !business.town || !business.address || !business.bphone || !business.bemail){
       toast.info('All fields are required to proceed');
     }
-    else if(business.address.length < 3 || business.bphone.length < 10 || business.bphone.length > 10){
+    else if(business.address.length < 3 || business.bphone.length < 10 || business.bphone.length > 15){
       toast.info('Please enter a valid address and phone number');
     }
     else{
