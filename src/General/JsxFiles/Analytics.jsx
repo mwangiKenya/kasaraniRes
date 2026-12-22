@@ -57,6 +57,7 @@ function Analytics(props) {
 
   const total = Number(bills) + Number(bal);
   const balance = total - paid;
+  const cur_rev = Number(bills) - Number(bal)
   const avgConsp = (units_used / customers).toFixed(2);
   const metricsData = [
     { name: "Total Customers", value: customers, formatted: num(customers), color: C.blue },
