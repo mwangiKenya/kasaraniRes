@@ -62,7 +62,7 @@ function Analytics(props) {
   const metricsData = [
     { name: "Total Customers", value: customers, formatted: num(customers), color: C.blue },
     { name: "Previous Balance", value: bal, formatted: kes(bal), color: C.purple },
-    { name: "Current Revenue", value: bills, formatted: kes(bills), color: C.blue },
+    { name: "Current Revenue", value: cur_rev, formatted: kes(cur_rev), color: C.blue },
     { name: "Total Revenue", value: total, formatted: kes(total), color: C.green },
     { name: "Amount Paid", value: paid, formatted: kes(paid), color: C.amber },
     { name: "Outstanding Balance", value: balance, formatted: kes(balance), color: C.red },
