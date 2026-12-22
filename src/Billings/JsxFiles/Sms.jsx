@@ -277,7 +277,9 @@ function Sms(props) {
           {sending ? "Sending..." : `Send Selected SMS (${selected.length})`}
           </button>
           <button className={styles.sendBtn}
-          onClick={() => props.setActiveView("reminder")}>Send Reminder SMS</button>
+          onClick={() => props.setActiveView("reminder")}>Bill Reminder</button>
+          <button className={styles.sendBtn}
+          onClick={() => props.setActiveView("ebills")}>E-Bills</button>
           <button className={styles.sendBtn}
           onClick={() => props.setActiveView("payoptions")}>Payment Details</button>
         </div>

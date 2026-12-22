@@ -198,14 +198,14 @@ function Dashboard() {
                         Send Bills
                     </button>
 
-                    <button
+                    {/*<button
                         className={`${styles.navItem} ${
                             activeView === "ebills" ? styles.active : ""
                         }`}
                         onClick={() => setActiveView("ebills")}
                     >
                         E-Bills
-                    </button>
+                    </button>*/}
                     
                     <button
                         className={`${styles.navItem} ${
