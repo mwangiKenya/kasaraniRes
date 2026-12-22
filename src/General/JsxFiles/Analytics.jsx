@@ -18,6 +18,7 @@ function Analytics(props) {
   const [customers, setCustomers] = useState(0);
   const [paid, setPaid] = useState(0);
   const [bal, setBal] = useState(0);
+  const [penalty, setPenalty] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [info, setInfo] = useState({});
@@ -33,6 +34,7 @@ function Analytics(props) {
       setBills(r[2].total_bill || 0);
       setPaid(r[3].total_paid || 0);
       setCustomers(r[4].total_cust || 0);
+      setPenalty(r[2].penalty || 0);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -55,13 +57,13 @@ function Analytics(props) {
     return <div className={styles.loadingContainer}>Loading metrics...</div>;
   }
 
-  const total = Number(bills) + Number(bal);
   const balance = bills - paid;
   const cur_rev = Number(bills) - Number(bal)
   const avgConsp = (units_used / customers).toFixed(2);
   const metricsData = [
     { name: "Total Customers", value: customers, formatted: num(customers), color: C.blue },
     { name: "Previous Balance", value: bal, formatted: kes(bal), color: C.purple },
+    { name: "Total Penalty", value: penalty, formatted: Kes(penalty), color: C.cyan},
     { name: "Current Revenue", value: cur_rev, formatted: kes(cur_rev), color: C.blue },
     { name: "Total Revenue", value: bills, formatted: kes(bills), color: C.green },
     { name: "Amount Paid", value: paid, formatted: kes(paid), color: C.amber },
