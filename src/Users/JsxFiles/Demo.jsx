@@ -61,9 +61,14 @@ function Business(props){
         body:JSON.stringify(business)
         });
         const data = await sub.json();
-        props.setBusinessData(business);
-        toast.success(data.message);
-        props.setActive('owner');
+        if (sub.ok){
+          props.setBusinessData(business);
+          toast.success(data.message);
+          props.setActive('owner');
+        }
+        else{
+          toast.error(data.message);
+        }
       }
       catch(err){
         console.log('Failed: ', err);
@@ -125,9 +130,14 @@ function Owner(props){
           body: JSON.stringify(owner)
         });
         const data = await submit.json();
-        toast.success(data.message);
-        setOwner({oname:'',ophone:'',oemail:'',designation:''});
-        props.setActive('billings');
+        if(submit.ok){
+          toast.success(data.message);
+          setOwner({oname:'',ophone:'',oemail:'',designation:''});
+          props.setActive('billings');
+        }
+        else{
+          toast.error(data.message);
+        }
       }
       catch(err){
         console.log('Failed : ', err);
@@ -181,9 +191,14 @@ function Billings(props){
           body: JSON.stringify(billing)
         })
         const data = await send.json();
-        toast.success(data.message);
-        setBilling({bfrequency:'',defrate:'',minbill:''});
-        props.setActive('success');
+        if(send.ok){
+          toast.success(data.message);
+          setBilling({bfrequency:'',defrate:'',minbill:''});
+          props.setActive('success');
+        }
+        else{
+          toast.error(data.message);
+        }
       }
       catch(err){
         console.log('Failed: ', err);
