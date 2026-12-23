@@ -2,7 +2,7 @@ import { useState } from "react";
 import { toast } from 'react-toastify';
 import styles from '../CssFiles/LandReg.module.css';
 import mainUrl from '../../api';
-
+import { useNavigate } from "react-router-dom";
 function LandReg() {
     const [active, setActive] = useState('login');
     const [userEmail, setUserEmail] = useState('');
@@ -204,6 +204,7 @@ function Login(props) {
 
 function Verif(props) {
     const [otp, setOtp] = useState('');
+    const navigate = useNavigate();
 
     const handleVerify = async (e) => {
         e.preventDefault();
@@ -222,7 +223,7 @@ function Verif(props) {
                 toast.success(result.message || 'Login successful');
                 localStorage.setItem('landlord', result.user_id);
                 setOtp('');
-                // Navigate to landlord dashboard;  navigate('/dashboard'))
+                navigate('/LandDash');
             } else {
                 toast.error(result.message || 'Invalid or expired OTP');
             }
