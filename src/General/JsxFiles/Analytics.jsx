@@ -61,13 +61,19 @@ function Analytics(props) {
   const cur_rev = Number(bills) - Number(bal)
   const avgConsp = (units_used / customers).toFixed(2);
   const rev_total = Number(bills) + Number(bal) + Number(penalty)
+  const pct_paid = (Number(paid) / Number(rev_total) * 100).toFixed(2);
+  const avg_bill = (Number(rev_total) / Number(customers)).toFixed(2);
+  const eff_rate = (Number(cur_rev) / Number(customers)).toFixed(2);
   const metricsData = [
     { name: "Total Customers", value: customers, formatted: num(customers), color: C.blue },
     { name: "Previous Balance", value: bal, formatted: kes(bal), color: C.purple },
-    { name: "Total Penalty", value: penalty, formatted: kes(penalty), color: C.cyan},
+    { name: "Penalty & Disc", value: penalty, formatted: kes(penalty), color: C.cyan},
     { name: "Current Revenue", value: cur_rev, formatted: kes(cur_rev), color: C.blue },
     { name: "Total Revenue", value: rev_total, formatted: kes(rev_total), color: C.green },
+    { name: "Average Bill", value: avg_bill, formatted: kes(avg_bill), color: C.amber },
+    { name: "Effective Rate", value: eff_rate, formatted: kes(eff_rate), color: C.amber },
     { name: "Amount Paid", value: paid, formatted: kes(paid), color: C.amber },
+    { name: "Percentage Paid", value: pct_paid, formatted: kes(pct_paid), color: C.amber },
     { name: "Outstanding Balance", value: balance, formatted: kes(balance), color: C.red },
     { name: "Units Consumed", value: units_used, formatted: `${num(units_used)} m³`, color: C.cyan },
     { name: "Avg Consumption", value: avgConsp, formatted: `${num(avgConsp)} m³`, color: C.cyan},
