@@ -91,7 +91,7 @@ function Analytics(props) {
         <p className={styles.metricName}>Town: {info.town}</p>
         <p className={styles.metricName}>Street: {info.street}</p>
         <p className={styles.metricName}>Type: {info.btype}</p>
-        <p className={styles.guidePnta}>You have a one month free trial</p>
+        <p className={styles.guidePnta}>Powered by AquaLedger</p>
       </div>
       <h4 className={styles.guidePnt}>Summary</h4>
       <div className={styles.container}>
