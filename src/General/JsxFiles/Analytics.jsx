@@ -60,12 +60,13 @@ function Analytics(props) {
   const balance = bills - paid;
   const cur_rev = Number(bills) - Number(bal)
   const avgConsp = (units_used / customers).toFixed(2);
+  const rev_total = Number(bills) + Number(bal) + Number(penalty)
   const metricsData = [
     { name: "Total Customers", value: customers, formatted: num(customers), color: C.blue },
     { name: "Previous Balance", value: bal, formatted: kes(bal), color: C.purple },
     { name: "Total Penalty", value: penalty, formatted: kes(penalty), color: C.cyan},
     { name: "Current Revenue", value: cur_rev, formatted: kes(cur_rev), color: C.blue },
-    { name: "Total Revenue", value: bills, formatted: kes(bills), color: C.green },
+    { name: "Total Revenue", value: rev_total, formatted: kes(rev_total), color: C.green },
     { name: "Amount Paid", value: paid, formatted: kes(paid), color: C.amber },
     { name: "Outstanding Balance", value: balance, formatted: kes(balance), color: C.red },
     { name: "Units Consumed", value: units_used, formatted: `${num(units_used)} m³`, color: C.cyan },
