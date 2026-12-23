@@ -3,7 +3,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import { authFetch } from "../../api";
 
 const C = { blue: "#2563EB", purple: "#7C3AED", green: "#059669", amber: "#D97706", red: "#DC2626", cyan: "#0891B2" };
-const LEGACY = ["total_units/", "total_bal/", "total_bill/", "total_paid/", "total_cust/"];
+const LEGACY = ["total_units/", "total_bal/", "total_bill/", "total_paid/", "total_cust/", "penalty/"];
 const get = async (path) => {
   const res = await authFetch(path);
   if (!res.ok) throw new Error(`Failed to fetch ${path}`);
@@ -34,7 +34,7 @@ function Analytics(props) {
       setBills(r[2].total_bill || 0);
       setPaid(r[3].total_paid || 0);
       setCustomers(r[4].total_cust || 0);
-      setPenalty(r[2].penalty || 0);
+      setPenalty(r[5].penalty || 0);
     } catch (err) {
       setError(err.message);
     } finally {
