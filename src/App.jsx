@@ -32,6 +32,7 @@ import LiveRead from "./Readings/JsxFiles/LiveRead";
 import FieldReadings from "./Readings/JsxFiles/FieldReadings";
 import ViewBill from "./Billings/JsxFiles/ViewBill";
 import Ebills from "./Billings/JsxFiles/Ebills";
+import LandReg from "./Rentals/JsxFiles/LandReg";
 
 
 function App() {
@@ -59,6 +60,7 @@ function App() {
                   <Link to="/" className="MyNavLinks" onClick={() => setMenuOpen(false)}>Home</Link>
                   {/*<Link to = "/SysAdminLogin" className="MyNavLinks" onClick={() => setMenuOpen(false)}> Admin </Link>*/}
                   <Link to="/Demo" className="MyNavLinks">Get started</Link>
+                  <Link to="/LandReg" className="MyNavLinks">Rentals</Link>
                   <Link to = "/Workers" className="MyNavLinks" onClick={() => setMenuOpen(false)}> Login to Continue </Link>
                   {/*<Link to = "/CustLogin" className="MyNavLinks" onClick={() => setMenuOpen(false)}>User</Link>*/}
                   <a
@@ -116,6 +118,7 @@ function App() {
           <Route path="FieldReadings" element = {<FieldReadings/>}/>
           <Route path="/view-bill/:token" element={<ViewBill />}/>
           <Route path="/ebills" element = {<Ebills/>}/>
+          <Route path="/LandReg" element = {<LandReg/>}/>
         </Routes>
       </HashRouter>
       <ToastContainer position="top-right" autoClose={5000} />
