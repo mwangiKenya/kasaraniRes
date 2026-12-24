@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import styles from '../CssFiles/LandDash.module.css';
 import {toast} from 'react-toastify';
+import mainUrl from '../../api';
 function LandDash(){
     const [content, setContent] = useState('plot');
     const landlord = localStorage.getItem('landlord');
@@ -45,12 +46,13 @@ function AddPlot(props){
         setData({...data, [e.target.name] : e.target.value});
     };
     const handleSubmit = async (e) => {
+        e.preventDefault();
         if(!data.name || !data.location || !data.stories || !data.rooms || !data.due_date || !data.latpen || !data.serv_chg){
             toast.info('All fileds are required');
         }
         else{
             try{
-                const res = await fetch('url',{
+                const res = await fetch(`${mainUrl}add-plot/`,{
                     method: 'POST',
                     headers: {'Content-Type':'application/json'},
                     body: JSON.stringify(data),
