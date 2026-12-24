@@ -60,7 +60,7 @@ function AddPlot(props){
                 const result = await res.json();
                 if (res.ok){
                     toast.success(result.message);
-                    setData({name:'',location:'',stories:'',romms:'',due_date:'',latpen:'',serv_chg:''});
+                    setData({name:'',location:'',stories:'',rooms:'',due_date:'',latpen:'',serv_chg:''});
                 }
                 else{
                     toast.error(result.message);
@@ -101,9 +101,70 @@ function AddPlot(props){
 }
 
 function AddTenant(props){
+    const [data, setData] = useState({
+        land:props.landlord,fname:'',sname:'',id_num:'',phone:'',room:'',room_t, rent:'', rate:''
+    });
+    const handleChange = (e) => {
+        setData({...data, [e.target.name] : e.target.value});
+    };
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        if(!data.fname || !data.sname || !data.id_num || !data.phone || !data.room || !data.room_t || !data.rent || !data.rate){
+            toast.info('All fields are required');
+        }
+        else {
+            try{
+                const res = await fetch(`${mainUrl}add-tenant/`, {
+                    method:'POST',
+                    content: {'Content-Type':'application/json'},
+                    body:JSON.stringify(data),
+                });
+                const result = await res.json();
+                if(res.ok){
+                    toast.success(result.message);
+                    setData({fname:'',sname:'',id_num:'',phone:'',room:'',room_t:'',rent:'',rate:''});
+                }
+                else{
+                    toast.error(result.message);
+                }
+            }
+            catch(err){
+                console.log('Failed to add tenant: ', err);
+                toast.error('Failed. Please try again');
+            }
+        }
+    };
     return(
         <>
-           <h2>Add Tenant</h2>
+           <div>
+            <h2>Add Tenant</h2>
+            <div>
+                <form onSubmit={handleSubmit}>
+                    <input type="text" name="fname" id="fname" placeholder='First Name'
+                    value={data.fname} onChange={handleChange}/>
+                    <input type="text" name="sname" id="sname" placeholder='Last Name'
+                    value={data.sname} onChange={handleChange}/>
+                    <input type="number" name="id_num" id="id_num" placeholder='ID Number'
+                    value={data.id_num} onChange={handleChange}/>
+                    <input type="tel" name="phone" id="phone" placeholder='Phone Number'
+                    value={data.phone} onChange={handleChange}/>
+                    <input type="text" name="room" id="room" placeholder='Room'
+                    value={data.room} onChange={handleChange}/>
+                    <select name="room_t" id="room_t">
+                        <option value="">---Select room type---</option>
+                        <option value="single">Single Room</option>
+                        <option value="bedseater">Bedseater</option>
+                        <option value="one bedroom">One Bedroom</option>
+                        <option value="two bedroom">Two Bedroom</option>
+                    </select>
+                    <input type="number" name="rent" id="rent" placeholder='Rent'
+                    value={data.rent} onChange={handleChange}/>
+                    <input type="number" name="rate" id="rate" placeholder='Rate'
+                    value={data.rate} onChange={handleChange}/>
+                    <input type="submit" value="Save"/>
+                </form>
+            </div>
+           </div>
         </>
     );
 }
