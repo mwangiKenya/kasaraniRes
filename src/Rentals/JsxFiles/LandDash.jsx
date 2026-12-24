@@ -102,14 +102,14 @@ function AddPlot(props){
 
 function AddTenant(props){
     const [data, setData] = useState({
-        land:props.landlord,fname:'',sname:'',id_num:'',phone:'',room:'',room_t:'', rent:'', rate:''
+        land:props.landlord,fname:'',sname:'',id_num:'',phone:'',plot:'',room:'',room_t:'', rent:'', rate:''
     });
     const handleChange = (e) => {
         setData({...data, [e.target.name] : e.target.value});
     };
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if(!data.fname || !data.sname || !data.id_num || !data.phone || !data.room || !data.room_t || !data.rent || !data.rate){
+        if(!data.fname || !data.sname || !data.id_num || !data.phone || !data.plot || !data.room || !data.room_t || !data.rent || !data.rate){
             toast.info('All fields are required');
         }
         else {
@@ -122,7 +122,7 @@ function AddTenant(props){
                 const result = await res.json();
                 if(res.ok){
                     toast.success(result.message);
-                    setData({fname:'',sname:'',id_num:'',phone:'',room:'',room_t:'',rent:'',rate:''});
+                    setData({fname:'',sname:'',id_num:'',phone:'',plot:'',room:'',room_t:'',rent:'',rate:''});
                 }
                 else{
                     toast.error(result.message);
@@ -148,6 +148,8 @@ function AddTenant(props){
                     value={data.id_num} onChange={handleChange}/>
                     <input type="tel" name="phone" id="phone" placeholder='Phone Number'
                     value={data.phone} onChange={handleChange}/>
+                    <input type="text" name="plot" id="plot" placeholder='Plot'
+                    value={data.plot} onChange={handleChange}/>
                     <input type="text" name="room" id="room" placeholder='Room'
                     value={data.room} onChange={handleChange}/>
                     <select name="room_t" id="room_t" value={data.room_t} onChange={handleChange}>
