@@ -33,6 +33,7 @@ import FieldReadings from "./Readings/JsxFiles/FieldReadings";
 import ViewBill from "./Billings/JsxFiles/ViewBill";
 import Ebills from "./Billings/JsxFiles/Ebills";
 import LandReg from "./Rentals/JsxFiles/LandReg";
+import LandDash from "./Rentals/JsxFiles/LandDash";
 
 
 function App() {
@@ -119,6 +120,7 @@ function App() {
           <Route path="/view-bill/:token" element={<ViewBill />}/>
           <Route path="/ebills" element = {<Ebills/>}/>
           <Route path="/LandReg" element = {<LandReg/>}/>
+          <Route path="/LandDash" element = {<LandDash/>}/>
         </Routes>
       </HashRouter>
       <ToastContainer position="top-right" autoClose={5000} />
