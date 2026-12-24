@@ -150,7 +150,7 @@ function AddTenant(props){
                     value={data.phone} onChange={handleChange}/>
                     <input type="text" name="room" id="room" placeholder='Room'
                     value={data.room} onChange={handleChange}/>
-                    <select name="room_t" id="room_t">
+                    <select name="room_t" id="room_t" value={data.room_t} onChange={handleChange}>
                         <option value="">---Select room type---</option>
                         <option value="single">Single Room</option>
                         <option value="bedseater">Bedseater</option>
