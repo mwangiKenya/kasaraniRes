@@ -102,7 +102,7 @@ function AddPlot(props){
 
 function AddTenant(props){
     const [data, setData] = useState({
-        land:props.landlord,fname:'',sname:'',id_num:'',phone:'',room:'',room_t, rent:'', rate:''
+        land:props.landlord,fname:'',sname:'',id_num:'',phone:'',room:'',room_t:'', rent:'', rate:''
     });
     const handleChange = (e) => {
         setData({...data, [e.target.name] : e.target.value});
