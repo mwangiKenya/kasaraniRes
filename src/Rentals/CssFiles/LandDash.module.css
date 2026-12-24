@@ -1,8 +1,12 @@
 .ContentDiv{
-    margin-top: 10%;
-    display: grid;
-    grid-template-columns: 1fr 4fr;
-    padding: 0px;
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-main);
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text-main);
+  overflow: hidden;
+  margin-top: 60px;
+  position: relative;
 }
 .LandNav{
   width: var(--sidebar-width);
