@@ -260,6 +260,7 @@ function ReadTenant(props){
                         <th>Last Name</th>
                         <th> ID Number </th>
                         <th> Phone </th>
+                        <th>Plot</th>
                         <th> Room </th>
                         <th> Room Type </th>
                     </tr>
@@ -271,6 +272,7 @@ function ReadTenant(props){
                             <td>{t.sname || '-'}</td>
                             <td>{t.id_num || '-'}</td>
                             <td>{t.phone || '-'}</td>
+                            <td>{t.plot || '-'}</td>
                             <td>{t.room || '-'}</td>
                             <td>{t.room_t || '-'}</td>
                         </tr>
