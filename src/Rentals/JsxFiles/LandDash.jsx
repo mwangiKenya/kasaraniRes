@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import styles from '../CssFiles/LandDash.module.css';
 import {toast} from 'react-toastify';
 import mainUrl from '../../api';
@@ -13,6 +13,8 @@ function LandDash(){
                 return <AddTenant content={content} setContent={setContent} landlord={landlord}/>;
             case 'bill':
                 return <BillTenant content={content} setContent={setContent} landlord={landlord}/>;
+            case 'getplots':
+                return <ReadPlot content={content} setContent={setContent} landlord={landlord}/>;
             default:
                 return <AddPlot/>;
         };
@@ -27,6 +29,8 @@ function LandDash(){
                     className={styles.LandNavBtn}>Tenants</button>
                 <button onClick={() => setContent('bill')}
                     className={styles.LandNavBtn}>Bill Tenants</button>
+                <button onClick={() => setContent('getplots')}
+                    className={styles.LandNavBtn}>Plots</button>
             </div>
             <div className={styles.landCont}>
                 {renderContent()}
@@ -60,7 +64,7 @@ function AddPlot(props){
                 const result = await res.json();
                 if (res.ok){
                     toast.success(result.message);
-                    setData({name:'',location:'',stories:'',rooms:'',due_date:'',latpen:'',serv_chg:''});
+                    setData({land: props.landlord, name:'',location:'',stories:'',rooms:'',due_date:'',latpen:'',serv_chg:''});
                 }
                 else{
                     toast.error(result.message);
@@ -122,7 +126,7 @@ function AddTenant(props){
                 const result = await res.json();
                 if(res.ok){
                     toast.success(result.message);
-                    setData({fname:'',sname:'',id_num:'',phone:'',plot:'',room:'',room_t:'',rent:'',rate:''});
+                    setData({land: props.landlord, fname:'',sname:'',id_num:'',phone:'',plot:'',room:'',room_t:'',rent:'',rate:''});
                 }
                 else{
                     toast.error(result.message);
@@ -165,6 +169,59 @@ function AddTenant(props){
                     value={data.rate} onChange={handleChange}/>
                     <input type="submit" value="Save"/>
                 </form>
+            </div>
+           </div>
+        </>
+    );
+}
+
+function ReadPlot(props){
+    const [plot, setPlot] = useState('');
+    useEffect(() => {
+        getData();
+    }, []);
+    
+    const getData = async () => {
+        const res = await fetch(`${mainUrl}fetch-plots/${props.landlord}/`);
+        const result = await res.json();
+        if (res.ok){
+            setPlot(result);
+        }
+        else{
+            toast.error(result.message);
+        }
+    }
+    return(
+        <>
+           <div>
+            <h3> My Registered Plots </h3>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Location</th>
+                            <th>Floors</th>
+                            <th>Rooms</th>
+                            <th>Due Date</th>
+                            <th>Late pen</th>
+                            <th>Service charge</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {plot.map((p) => (
+                            <tr key={p.id}>
+                                <td>{p.name || '-'}</td>
+                                <td>{p.location || '-'}</td>
+                                <td>{p.floors || '-'}</td>
+                                <td>{p.rooms || '-'}</td>
+                                <td>{p.due_date || '-'}</td>
+                                <td>{p.latepen || '-'}</td>
+                                <td>{p.serv_chg || '-'}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
             </div>
            </div>
         </>
