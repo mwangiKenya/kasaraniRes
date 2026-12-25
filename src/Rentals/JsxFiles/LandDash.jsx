@@ -176,7 +176,7 @@ function AddTenant(props){
 }
 
 function ReadPlot(props){
-    const [plot, setPlot] = useState('');
+    const [plot, setPlot] = useState([]);
     useEffect(() => {
         getData();
     }, []);
@@ -213,7 +213,7 @@ function ReadPlot(props){
                             <tr key={p.id}>
                                 <td>{p.name || '-'}</td>
                                 <td>{p.location || '-'}</td>
-                                <td>{p.floors || '-'}</td>
+                                <td>{p.stories || '-'}</td>
                                 <td>{p.rooms || '-'}</td>
                                 <td>{p.due_date || '-'}</td>
                                 <td>{p.latepen || '-'}</td>
