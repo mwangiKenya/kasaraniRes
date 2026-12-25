@@ -182,7 +182,7 @@ function ReadPlot(props){
     }, []);
     
     const getData = async () => {
-        const res = await fetch(`${mainUrl}fetch-plots/${props.landlord}/`);
+        const res = await fetch(`${mainUrl}read-plots/${props.landlord}/`);
         const result = await res.json();
         if (res.ok){
             setPlot(result);
