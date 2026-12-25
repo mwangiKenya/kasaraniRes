@@ -272,7 +272,7 @@ function ReadTenant(props){
                             <td>{t.sname || '-'}</td>
                             <td>{t.id_num || '-'}</td>
                             <td>{t.phone || '-'}</td>
-                            <td>{t.plot || '-'}</td>
+                            <td>{t.plot__name || '-'}</td>
                             <td>{t.room || '-'}</td>
                             <td>{t.room_t || '-'}</td>
                         </tr>
