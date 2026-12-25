@@ -15,6 +15,8 @@ function LandDash(){
                 return <BillTenant content={content} setContent={setContent} landlord={landlord}/>;
             case 'getplots':
                 return <ReadPlot content={content} setContent={setContent} landlord={landlord}/>;
+            case 'gettenant':
+                return <ReadTenant content={content} setContent={setContent} landlord={landlord}/>;
             default:
                 return <AddPlot/>;
         };
@@ -24,13 +26,15 @@ function LandDash(){
            <div className={styles.ContentDiv}>
             <div className={styles.LandNav}>
                 <button onClick={() => setContent('plot')}
-                    className={styles.LandNavBtn}>Plots</button>
+                    className={styles.LandNavBtn}> Add Plots</button>
                 <button onClick={() => setContent('tenant')}
                     className={styles.LandNavBtn}>Tenants</button>
                 <button onClick={() => setContent('bill')}
                     className={styles.LandNavBtn}>Bill Tenants</button>
                 <button onClick={() => setContent('getplots')}
                     className={styles.LandNavBtn}>Plots</button>
+                <button onClick={() => setContent('gettenant')}
+                    className={styles.LandNavBtn}>See Tenants</button>
             </div>
             <div className={styles.landCont}>
                 {renderContent()}
@@ -223,6 +227,56 @@ function ReadPlot(props){
                     </tbody>
                 </table>
             </div>
+           </div>
+        </>
+    );
+}
+
+function ReadTenant(props){
+    const [data, setData] = useState([]);
+
+    useEffect(() => {
+        getData();
+    }, []);
+
+    const getData = async () => {
+        const res = await fetch(`${mainUrl}read-tenants/${props.landlord}/`);
+        const result = await res.json();
+        if(res.ok){
+            setData(result);
+        }
+        else{
+            toast.error(result.message)
+        }
+    };
+    return(
+        <>
+           <div>
+            <h3>MY Tenants</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>First Name </th>
+                        <th>Last Name</th>
+                        <th> ID Number </th>
+                        <th> Phone </th>
+                        <th> Room </th>
+                        <th> Room Type </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {data.map((t) => (
+                        <tr key={t.id}>
+                            <td>{t.fname || '-'}</td>
+                            <td>{t.sname || '-'}</td>
+                            <td>{t.id_num || '-'}</td>
+                            <td>{t.phone || '-'}</td>
+                            <td>{t.room || '-'}</td>
+                            <td>{t.room_t || '-'}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
            </div>
         </>
     );
