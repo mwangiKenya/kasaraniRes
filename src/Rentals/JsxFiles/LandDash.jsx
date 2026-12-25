@@ -17,6 +17,12 @@ function LandDash(){
                 return <ReadPlot content={content} setContent={setContent} landlord={landlord}/>;
             case 'gettenant':
                 return <ReadTenant content={content} setContent={setContent} landlord={landlord}/>;
+            case 'tenantdraft':
+                return <TenantDraft content={content} setContent={setContent} landlord={landlord}/>;
+            case 'tenantread':
+                return <TenRead content={content} setContent={setContent} landlord={landlord}/>;
+            case 'readbills':
+                return <TenBill content={content} setContent={setContent} landlord={landlord}/>
             default:
                 return <AddPlot/>;
         };
@@ -35,6 +41,12 @@ function LandDash(){
                     className={styles.LandNavBtn}>Plots</button>
                 <button onClick={() => setContent('gettenant')}
                     className={styles.LandNavBtn}>See Tenants</button>
+                <button onClick={() => setContent('tenantdraft')}
+                    className={styles.LandNavBtn}>Draft Read</button>
+                <button onClick={() => setContent('tenantread')}
+                    className={styles.LandNavBtn}>Live Read</button>
+                <button onClick={() => setContent('readbills')}
+                    className={styles.LandNavBtn}>Bills</button>
             </div>
             <div className={styles.landCont}>
                 {renderContent()}
@@ -279,6 +291,159 @@ function ReadTenant(props){
                     ))}
                 </tbody>
             </table>
+           </div>
+        </>
+    );
+}
+
+function TenantDraft(props){
+    const [data, setData] = useState([]);
+
+    useEffect(() => {
+        getData();
+    }, []);
+
+    const getData = async () => {
+        const res = await fetch(`${mainUrl}read-ten-draft/${props.landlord}`);
+        const result = await res.json();
+        if (res.ok){
+            setData(result);
+        }
+        else{
+            toast(res.message);
+        }
+    }
+    return(
+        <>
+           <div>
+            <h2>Draft readings data</h2>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Prev Read</th>
+                            <th>Cur Read</th>
+                            <th>Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {data.map((t) => (
+                            <tr key={t.id}>
+                                <td>{t.tenant__fname} {t.tenant__sname}</td>
+                                <td>{t.prev || 0}</td>
+                                <td>{t.cur || 0}</td>
+                                <td>{t.rate || 0}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+           </div>
+        </>
+    );
+}
+
+function TenRead(props){
+    const [data, setData] = useState([]);
+
+    useEffect(() => {
+        getData();
+    }, []);
+
+    const getData = async () => {
+        const res = await fetch(`${mainUrl}read-ten-read/${props.landlord}/`);
+        const result = await res.json();
+        if (res.ok){
+            setData(result);
+        }
+        else{
+            toast.error(result.message);
+        }
+    };
+    return(
+        <>
+          <div>
+            <h3>Billing readings</h3>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Prev Read</th>
+                            <th>Cur Read</th>
+                            <th>Usage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {data.map((t) => (
+                            <tr key={t.id}>
+                                <td>{t.tenant__fname} {t.tenant__sname}</td>
+                                <td>{t.prev || 0}</td>
+                                <td>{t.cur || 0}</td>
+                                <td>{t.usage || 0}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+          </div>
+        </>
+    );
+}
+
+function TenBill(props){
+    const [data, setData] = useState([]);
+
+    useEffect(() => {
+        getData();
+    }, []);
+
+    const getData = async () => {
+        const res = await fetch(`${mainUrl}read-ten-live-bill/${props.landlord}/`);
+        const result = await res.json();
+
+        if(res.ok){
+            setData(result);
+        }
+        else{
+            toast.error(result.message);
+        }
+    };
+    return(
+        <>
+           <div>
+            <h3>Tenant Bills</h3>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Prev Read</th>
+                            <th>Cur Read</th>
+                            <th>Bill</th>
+                            <th>Prev Bal</th>
+                            <th>To Pay</th>
+                            <th>Paid</th>
+                            <th>Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {data.map((t) => (
+                            <tr key={t.id}>
+                                <td>{t.tenant__fname} {t.tenant__sname}</td>
+                                <td>{t.prev || 0}</td>
+                                <td>{t.cur || 0}</td>
+                                <td>{t.bill || 0}</td>
+                                <td>{t.b_cd || 0}</td>
+                                <td>{t.to_pay || 0}</td>
+                                <td>{t.paid || 0}</td>
+                                <td>{t.bal || 0}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
            </div>
         </>
     );
