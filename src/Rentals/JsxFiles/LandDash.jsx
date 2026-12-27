@@ -720,8 +720,9 @@ function TenBill(props){
 
             doc.setFontSize(9);
             doc.setFont('helvetica', 'bold');
-            doc.text('Please pay by 5th of the month', 15, yStart + 86);
+            doc.text('Please pay by 5th of the month', 15, yStart + 81);
             doc.text('Pay via M-Pesa Till number: 544783      Name: Kamengo Agencies', 15, yStart + 86);
+
         });
 
         return doc;
