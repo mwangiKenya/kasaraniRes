@@ -671,6 +671,7 @@ function TenBill(props){
             if (index > 0 && index % 2 === 0) doc.addPage();
             const isBottom = index % 2 === 1;
             const yStart = isBottom ? 152 : 10;
+            const usage = t.cur - t.pre
             // Dashed cut line between top and bottom tenant
             if (isBottom) {
             doc.setLineDashPattern([2, 2], 0);
@@ -696,7 +697,7 @@ function TenBill(props){
             const rows = [
             ['Previous Read: ', `${t.prev || 0}`],
             ['Current Read: ', `${t.cur || 0}`],
-            ['Usage: ', `${t.usage || 0}`],
+            ['Usage: ', `${usage}`],
             ['Current Bill: ', `KES ${t.bill || 0}`],
             ['Bal c/d (B/F)', `KES ${t.b_cd || 0}`],
             ['Total Amount Due', `KES ${t.to_pay || 0}`],
