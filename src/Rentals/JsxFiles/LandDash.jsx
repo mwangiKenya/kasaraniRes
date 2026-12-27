@@ -61,15 +61,22 @@ function LandDash(){
                 <button onClick={() => setContent('tenantdraft')}
                     className={`${styles.LandNavBtn} ${content === 'tenantdraft' ? styles.active : ''}`}>Billings</button>
                 <select
-                    className={styles.input}
-                    value={selectedPlot}
-                    onChange={(e) => setSelectedPlot(e.target.value)}
-                    style={{ marginLeft: 'auto', maxWidth: '220px' }}
-                >
-                    <option value="all">All Plots</option>
-                    {plots.map((p) => (
-                        <option key={p.id} value={p.id}>{p.name}</option>
-                    ))}
+                        className={styles.input}
+                        value={selectedPlot}
+                        onChange={(e) => setSelectedPlot(e.target.value)}
+                        style={{
+                            marginTop: '12px',
+                            width: '100%',
+                            color: '#1e293b',
+                            backgroundColor: '#ffffff',
+                        }}
+                    >
+                        <option value="all" style={{ color: '#1e293b', backgroundColor: '#ffffff' }}>All Plots</option>
+                        {plots.map((p) => (
+                            <option key={p.id} value={p.id} style={{ color: '#1e293b', backgroundColor: '#ffffff' }}>
+                                {p.name}
+                            </option>
+                        ))}
                 </select>
             </div>
             <div className={styles.landCont}>
