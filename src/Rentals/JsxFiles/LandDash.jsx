@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import styles from '../CssFiles/LandDash.module.css';
 import {toast} from 'react-toastify';
 import mainUrl from '../../api';
+import { jsPDF } from 'jspdf';
 function LandDash(){
     const [content, setContent] = useState('plot');
     const landlord = localStorage.getItem('landlord');
@@ -661,6 +662,86 @@ function TenBill(props){
     }
     };
 
+    {/*======================GENERATE THE BILLS IN PDF=======================*/}
+
+        const generatePdfFile = (bills) => {
+        const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+
+        bills.forEach((t, index) => {
+            if (index > 0 && index % 2 === 0) doc.addPage();
+            const isBottom = index % 2 === 1;
+            const yStart = isBottom ? 152 : 10;
+            // Dashed cut line between top and bottom tenant
+            if (isBottom) {
+            doc.setLineDashPattern([2, 2], 0);
+            doc.line(10, 148.5, 200, 148.5);
+            doc.setLineDashPattern([], 0);
+            }
+            // Outer receipt box
+            doc.rect(10, yStart, 190, 132);
+            // Header
+            doc.setFontSize(13);
+            doc.setFont('helvetica', 'bold');
+            doc.text('WATER BILL STATEMENT', 15, yStart + 10);
+            doc.setFontSize(10);
+            doc.setFont('helvetica', 'normal');
+            doc.text(`Date: ${new Date().toLocaleDateString()}`, 155, yStart + 10);
+            // Tenant info
+            doc.line(10, yStart + 14, 200, yStart + 14);
+            doc.setFont('helvetica', 'bold');
+            doc.text(`House Number: ${t.tenant__room || '-'}`, 15, yStart + 29);
+            // Readings & charges breakdown
+            doc.setFont('helvetica', 'normal');
+            doc.line(10, yStart + 34, 200, yStart + 34);
+            const rows = [
+            ['Previous Read: ', `${t.prev || 0}`],
+            ['Current Read: ', `${t.cur || 0}`],
+            ['Usage: ', `${t.usage || 0}`],
+            ['Current Bill: ', `KES ${t.bill || 0}`],
+            ['Bal c/d (B/F)', `KES ${t.b_cd || 0}`],
+            ['Total Amount Due', `KES ${t.to_pay || 0}`],
+            ];
+
+            let y = yStart + 42;
+            rows.forEach(([label, val]) => {
+            doc.text(label, 15, y);
+            doc.text(val, 190, y, { align: 'right' });
+            y += 9;
+
+            doc.setFontSize(9);
+            doc.setFont('helvetica', 'normal');
+            doc.text('Pay via M-Pesa Till number: 544783 | Name: Kamengo Agencies', 15, yStart + 126);
+            });
+        });
+
+        return doc;
+        };
+
+    const handleDownloadPdf = () => {
+        if (!data.length) return toast.error('No bills to export');
+        const doc = generatePdfFile(data);
+        doc.save('tenant_bills.pdf');
+        };
+
+    const handleSharePdf = async () => {
+        if (!data.length) return toast.error('No bills to share');
+        const doc = generatePdfFile(data);
+        const blob = doc.output('blob');
+        const file = new File([blob], 'tenant_bills.pdf', { type: 'application/pdf' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+            title: 'Tenant Bills',
+            text: 'Attached are the monthly tenant bills.',
+            files: [file],
+            });
+        } else {
+            doc.save('tenant_bills.pdf');
+            toast.info('PDF downloaded—attach it in WhatsApp or Email to share');
+        }
+        };
+
+
     return(
         <>
            <div className={styles.card}>
@@ -670,6 +751,11 @@ function TenBill(props){
               onClick={() => props.setContent('tenantdraft')}>← Back</button>
               <button className={styles.btn}
               onClick={() => props.setContent('tenantread')}>Bills Read</button>
+              <button className={styles.btn}>Send Bills SMS</button>
+              <button className={styles.btn}
+              onClick={handleDownloadPdf}>Download Bills</button>
+              <button className={styles.btn}
+              onClick={handleSharePdf}>Share Bills</button>
             </div>
             <div className={styles.body}>
                 <table className={styles.table}>
