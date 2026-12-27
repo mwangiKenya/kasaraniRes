@@ -317,13 +317,9 @@ function TenantDraft(props){
             toast(res.message);
         }
     }
-    const downloadDraft = async () => {
-        const res = await fetch(`${mainUrl}get-tenread-temp/${props.landlord}/`);
-        const result = await res.json();
-        if (!res.ok){
-            toast.error(result.message);
-            return;
-        }
+    const getTemplate = async (landlord) => {
+        const res = await fetch(`https://onrender.com{landlord}/`);
+        if (!res.ok) return;
         const a = Object.assign(document.createElement('a'), {
             href: URL.createObjectURL(await res.blob()),
             download: 'tenread.xlsx',
@@ -332,12 +328,13 @@ function TenantDraft(props){
         URL.revokeObjectURL(a.href);
         };
 
+
     return(
         <>
            <div className={styles.card}>
             <div className={styles.toolbar}>
               <button className={styles.btn}
-              onClick={downloadDraft}>Get Template</button>
+              onClick={getTemplate}>Get Template</button>
               <input type="file" name="readings" id="readings"/>
               <button className={styles.btn}>Submit file</button>
               <button className={styles.btn}>Generate bills</button>
