@@ -329,16 +329,21 @@ function TenantDraft(props){
         URL.revokeObjectURL(a.href);
         };
 
-    const uploadDraft = async (landlord) => {
-        if (!file) return;
+    const uploadDraft = async () => {
+        if (!file){
+            toast.error('Failed to save file');
+            return;
+        }
         const formData = new FormData();
         formData.append('file', file);
-        const res = await fetch(`https://onrender.com{landlord}/`, {
+        const res = await fetch(`${mainUrl}upload-tendraft/${props.landlord}/`, {
             method: 'POST',
             body: formData,
         });
-        if (res.ok) alert('Readings uploaded!');
-          };
+        if (res.ok){
+            toast.success('Readings saved');
+        }
+    };
 
     return(
         <>
