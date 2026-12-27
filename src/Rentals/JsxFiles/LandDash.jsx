@@ -524,7 +524,7 @@ function TenantDraft(props){
                             </th>
                             <th>Tenant</th>
                             <th>Plot</th>
-                            <th>Room</th>
+                            <th>House No</th>
                             <th>Prev</th>
                             <th>Cur</th>
                             <th>Rate</th>
@@ -599,6 +599,8 @@ function TenRead(props){
                     <thead>
                         <tr>
                             <th>Name</th>
+                            <th>Plot</th>
+                            <th>House No</th>
                             <th>Prev Read</th>
                             <th>Cur Read</th>
                             <th>Usage</th>
@@ -608,6 +610,8 @@ function TenRead(props){
                         {data.map((t) => (
                             <tr key={t.id}>
                                 <td>{t.tenant__fname} {t.tenant__sname}</td>
+                                <td>{t.tenant__plot__name || '-'}</td>
+                                <td>{t.tenant__room || '-'}</td>
                                 <td>{t.prev || 0}</td>
                                 <td>{t.cur || 0}</td>
                                 <td>{t.usage || 0}</td>
@@ -672,8 +676,8 @@ function TenBill(props){
                     <thead>
                         <tr>
                             <th>Name</th>
-                            <th>Prev Read</th>
-                            <th>Cur Read</th>
+                            <th>Plot</th>
+                            <th>House No</th>
                             <th>Bill</th>
                             <th>Prev Bal</th>
                             <th>To Pay</th>
@@ -687,8 +691,8 @@ function TenBill(props){
                         {data.map((t) => (
                             <tr key={t.id}>
                                 <td>{t.tenant__fname} {t.tenant__sname}</td>
-                                <td>{t.prev || 0}</td>
-                                <td>{t.cur || 0}</td>
+                                <td>{t.tenant__plot__name || '-'}</td>
+                                <td>{t.tenant__room || '-'}</td>
                                 <td>{t.bill || 0}</td>
                                 <td>{t.b_cd || 0}</td>
                                 <td>{t.to_pay || 0}</td>
