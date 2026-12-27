@@ -708,7 +708,7 @@ function TenBill(props){
             ['Previous Read:', `${t.prev || 0}`],
             ['Current Read:', `${t.cur || 0}`],
             ['Usage:', `${usage}`],
-            ['Cost per M3:' `${t.rate}`],
+            ['Cost per M3:', `${t.rate}`],
             ['Current Bill: ', `KES ${t.bill || 0}`],
             ['Bal c/d:', `KES ${t.b_cd || 0}`],
             ['Total Amount To Pay:', `KES ${t.to_pay || 0}`],
