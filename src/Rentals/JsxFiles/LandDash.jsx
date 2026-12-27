@@ -331,7 +331,7 @@ function TenantDraft(props){
 
     const uploadDraft = async () => {
         if (!file){
-            toast.error('Please attach the file');
+            toast.info('Please attach the file');
             return;
         }
         const formData = new FormData();
@@ -362,6 +362,19 @@ function TenantDraft(props){
         }
         };
 
+    const shiftReadings = async () => {
+        if (!window.confirm('Shift current readings to previous? This cannot be undone.')) return;
+        const res = await fetch(`${mainUrl}shift-readings/${props.landlord}/`, {
+            method: 'POST',
+        });
+        if (res.ok) {
+            toast.success('Readings shifted');
+            getData();
+        } else {
+            toast.error('Failed to shift readings');
+        }
+        };
+
     return(
         <>
            <div className={styles.card}>
@@ -371,6 +384,8 @@ function TenantDraft(props){
               <input type="file" name="file" id="file" onChange={(e) => setFile(e.target.files[0])}/>
               <button className={styles.btn}
               onClick={uploadDraft}>Submit file</button>
+              <button className={styles.btn}
+              onClick={shiftReadings}>Shift Readings</button>
               <button className={styles.btn}>Generate bills</button>
               <button className={styles.btn}
               onClick={() => props.setContent('tenantread')}>Bills Read</button>
