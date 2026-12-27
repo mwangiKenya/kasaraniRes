@@ -318,7 +318,7 @@ function TenantDraft(props){
         }
     }
     const getTemplate = async (landlord) => {
-        const res = await fetch(`https://onrender.com{landlord}/`);
+        const res = await fetch(`${mainUrl}get-tenread-temp/${props.landlord}/`);
         if (!res.ok) return;
         const a = Object.assign(document.createElement('a'), {
             href: URL.createObjectURL(await res.blob()),
