@@ -332,7 +332,6 @@ function TenantDraft(props){
         <>
            <div className={styles.card}>
             <div className={styles.toolbar}>
-              <h2 className={styles.title}>Draft readings data</h2>
               <button className={styles.btn}
               onClick={downloadDraft}>Get Template</button>
               <input type="file" name="readings" id="readings"/>
