@@ -472,7 +472,7 @@ function TenantDraft(props){
 
             const generateBills = async () => {
             if (selected.length === 0) {
-                toast.error('Please select at least one tenant');
+                toast.info('Please select at least one tenant');
                 return;
             }
             if (!window.confirm(`Generate bills for ${selected.length} selected tenant(s)?`)) return;
@@ -523,6 +523,8 @@ function TenantDraft(props){
                               />
                             </th>
                             <th>Tenant</th>
+                            <th>Plot</th>
+                            <th>Room</th>
                             <th>Prev</th>
                             <th>Cur</th>
                             <th>Rate</th>
@@ -542,6 +544,8 @@ function TenantDraft(props){
                                     />
                                   </td>
                                   <td>{t.tenant__fname} {t.tenant__sname}</td>
+                                  <td>{t.tenant__plot__name || '-'}</td>
+                                  <td>{t.tenant__room || '-'}</td>
                                   <td>{t.prev || 0}</td>
                                   <td>
                                     <input
