@@ -345,6 +345,23 @@ function TenantDraft(props){
         }
     };
 
+    const handleCurChange = (id, val) => {
+        setData(data.map((row) => (row.id === id ? { ...row, cur: val } : row)));
+        };
+
+    const saveSingleCur = async (row) => {
+        const res = await fetch(`${mainUrl}update-single-cur/${row.id}/`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ cur: row.cur }),
+        });
+        if (res.ok) {
+            toast.success('Updated');
+        } else {
+            toast.error('Failed to update');
+        }
+        };
+
     return(
         <>
            <div className={styles.card}>
@@ -368,19 +385,28 @@ function TenantDraft(props){
                             <th>Prev Read</th>
                             <th>Cur Read</th>
                             <th>Rate</th>
+                            <th>Update</th>
                         </tr>
                     </thead>
                     <tbody>
                         {data.map((t) => (
                             <tr key={t.id}>
-                                <td>{t.tenant__fname} {t.tenant__sname}</td>
-                                <td>{t.prev || 0}</td>
-                                <td><input type="number" name="cur_read" id="cur_read" 
-                                value={t.cur || 0}/></td>
-                                <td>{t.rate || 0}</td>
+                            <td>{t.tenant__fname} {t.tenant__sname}</td>
+                            <td>{t.prev || 0}</td>
+                            <td>
+                                <input
+                                type="number"
+                                value={t.cur ?? ''}
+                                onChange={(e) => handleCurChange(t.id, e.target.value)}
+                                />
+                            </td>
+                            <td>{t.rate || 0}</td>
+                            <td>
+                                <button onClick={() => saveSingleCur(t)}>Save</button>
+                            </td>
                             </tr>
                         ))}
-                    </tbody>
+                        </tbody>
                 </table>
             </div>
            </div>
