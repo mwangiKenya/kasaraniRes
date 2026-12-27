@@ -302,6 +302,7 @@ function ReadTenant(props){
 
 function TenantDraft(props){
     const [data, setData] = useState([]);
+    const [file, setFile] = useState(null);
 
     useEffect(() => {
         getData();
@@ -317,7 +318,7 @@ function TenantDraft(props){
             toast(res.message);
         }
     }
-    const getTemplate = async (landlord) => {
+    const getTemplate = async () => {
         const res = await fetch(`${mainUrl}get-tenread-temp/${props.landlord}/`);
         if (!res.ok) return;
         const a = Object.assign(document.createElement('a'), {
@@ -328,6 +329,16 @@ function TenantDraft(props){
         URL.revokeObjectURL(a.href);
         };
 
+    const uploadDraft = async (landlord) => {
+        if (!file) return;
+        const formData = new FormData();
+        formData.append('file', file);
+        const res = await fetch(`https://onrender.com{landlord}/`, {
+            method: 'POST',
+            body: formData,
+        });
+        if (res.ok) alert('Readings uploaded!');
+          };
 
     return(
         <>
@@ -335,8 +346,9 @@ function TenantDraft(props){
             <div className={styles.toolbar}>
               <button className={styles.btn}
               onClick={getTemplate}>Get Template</button>
-              <input type="file" name="readings" id="readings"/>
-              <button className={styles.btn}>Submit file</button>
+              <input type="file" name="file" id="file" value={file} onChange={(e) => setFile(e.target.value)}/>
+              <button className={styles.btn}
+              onClick={uploadDraft}>Submit file</button>
               <button className={styles.btn}>Generate bills</button>
               <button className={styles.btn}
               onClick={() => props.setContent('tenantread')}>Bills Read</button>
