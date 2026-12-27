@@ -690,7 +690,9 @@ function TenBill(props){
             doc.text('WATER BILL', 15, yStart + 7);
             doc.setFontSize(9);
             doc.setFont('helvetica', 'normal');
-            doc.text(`Date: ${new Date().toLocaleDateString('en-GB')}`, 155, yStart + 7);
+            doc.text(`Reading Date: ${new Date().toLocaleDateString('en-GB')}`, 75, yStart + 7);
+            doc.text('Pay by 5th of the month', 195, yStart + 7, { align: 'right' });
+
 
             // Tenant info
             doc.line(10, yStart + 10, 200, yStart + 10);
@@ -706,6 +708,7 @@ function TenBill(props){
             ['Previous Read:', `${t.prev || 0}`],
             ['Current Read:', `${t.cur || 0}`],
             ['Usage:', `${usage}`],
+            ['Cost per M3:' `${t.rate}`],
             ['Current Bill: ', `KES ${t.bill || 0}`],
             ['Bal c/d:', `KES ${t.b_cd || 0}`],
             ['Total Amount To Pay:', `KES ${t.to_pay || 0}`],
@@ -720,7 +723,6 @@ function TenBill(props){
 
             doc.setFontSize(9);
             doc.setFont('helvetica', 'bold');
-            doc.text('Please pay by 5th of the month', 15, yStart + 81);
             doc.text('Pay via M-Pesa Till number: 544783      Name: Kamengo Agencies', 15, yStart + 86);
 
         });
