@@ -635,6 +635,24 @@ function TenBill(props){
             toast.error(result.message);
         }
     };
+
+    const [pay, setPay] = useState({});
+
+    const savePaid = async (id) => {
+    const amt = Number(pay[id] || 0);
+    if (amt <= 0) return toast.error('Enter amount');
+    const res = await fetch(`${mainUrl}update-paid/${id}/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ paid: amt }),
+    });
+    if (res.ok) {
+        toast.success('Payment saved');
+        setPay({ ...pay, [id]: '' });
+        fetchBills();
+    }
+    };
+
     return(
         <>
            <div className={styles.card}>
@@ -656,7 +674,9 @@ function TenBill(props){
                             <th>Prev Bal</th>
                             <th>To Pay</th>
                             <th>Paid</th>
+                            <th>New Pay</th>
                             <th>Balance</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -669,7 +689,16 @@ function TenBill(props){
                                 <td>{t.b_cd || 0}</td>
                                 <td>{t.to_pay || 0}</td>
                                 <td>{t.paid || 0}</td>
+                                <td>
+                                    <input
+                                        type="number"
+                                        placeholder="0"
+                                        value={pay[t.id] || ''}
+                                        onChange={(e) => setPay({ ...pay, [t.id]: e.target.value })}
+                                    />
+                                </td>
                                 <td>{t.bal || 0}</td>
+                                <td><button onClick={() => savePaid(t.id)}>Save</button></td>
                             </tr>
                         ))}
                     </tbody>
