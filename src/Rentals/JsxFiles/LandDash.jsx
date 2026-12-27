@@ -319,7 +319,11 @@ function TenantDraft(props){
     }
     const downloadDraft = async () => {
         const res = await fetch(`${mainUrl}get-tenread-temp/${props.landlord}/`);
-        if (!res.ok) return;
+        const result = await res.json();
+        if (!res.ok){
+            toast.error(result.message);
+            return;
+        }
         const a = Object.assign(document.createElement('a'), {
             href: URL.createObjectURL(await res.blob()),
             download: 'tenread.xlsx',
