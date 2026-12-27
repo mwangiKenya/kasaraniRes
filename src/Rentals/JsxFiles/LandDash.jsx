@@ -522,7 +522,7 @@ function TenantDraft(props){
                                 title="Select / Deselect All"
                               />
                             </th>
-                            <th>Tenant</th>
+                            <th>Name</th>
                             <th>Plot</th>
                             <th>House No</th>
                             <th>Prev</th>
@@ -543,7 +543,7 @@ function TenantDraft(props){
                                       onChange={() => toggleOne(t.tenant)}
                                     />
                                   </td>
-                                  <td>{t.tenant__fname} {t.tenant__sname}</td>
+                                  <td>{t.tenant__fname}</td>
                                   <td>{t.tenant__plot__name || '-'}</td>
                                   <td>{t.tenant__room || '-'}</td>
                                   <td>{t.prev || 0}</td>
@@ -609,7 +609,7 @@ function TenRead(props){
                     <tbody>
                         {data.map((t) => (
                             <tr key={t.id}>
-                                <td>{t.tenant__fname} {t.tenant__sname}</td>
+                                <td>{t.tenant__fname}</td>
                                 <td>{t.tenant__plot__name || '-'}</td>
                                 <td>{t.tenant__room || '-'}</td>
                                 <td>{t.prev || 0}</td>
@@ -690,7 +690,7 @@ function TenBill(props){
                     <tbody>
                         {data.map((t) => (
                             <tr key={t.id}>
-                                <td>{t.tenant__fname} {t.tenant__sname}</td>
+                                <td>{t.tenant__fname}</td>
                                 <td>{t.tenant__plot__name || '-'}</td>
                                 <td>{t.tenant__room || '-'}</td>
                                 <td>{t.bill || 0}</td>
