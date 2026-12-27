@@ -3,29 +3,51 @@ import styles from '../CssFiles/LandDash.module.css';
 import {toast} from 'react-toastify';
 import mainUrl from '../../api';
 import { jsPDF } from 'jspdf';
+
 function LandDash(){
     const [content, setContent] = useState('plot');
+    const [plots, setPlots] = useState([]);
+    const [selectedPlot, setSelectedPlot] = useState('all');
     const landlord = localStorage.getItem('landlord');
+
+    const loadPlots = async () => {
+        try {
+            const res = await fetch(`${mainUrl}read-plots/${landlord}/`);
+            const result = await res.json();
+            if (res.ok) {
+                setPlots(result);
+            }
+        } catch (err) {
+            console.log('Failed to load plots:', err);
+        }
+    };
+
+    useEffect(() => {
+        if (landlord) loadPlots();
+    }, [landlord]);
+
+    const activePlotObj = plots.find((p) => String(p.id) === String(selectedPlot)) || null;
+
     const renderContent = () =>{
         switch(content){
             case 'plot':
-                return <AddPlot content={content} setContent={setContent} landlord={landlord}/>;
+                return <AddPlot content={content} setContent={setContent} landlord={landlord} refreshPlots={loadPlots}/>;
             case 'tenant':
-                return <AddTenant content={content} setContent={setContent} landlord={landlord}/>;
+                return <AddTenant content={content} setContent={setContent} landlord={landlord} selectedPlot={selectedPlot} activePlotObj={activePlotObj} plots={plots}/>;
             case 'bill':
-                return <BillTenant content={content} setContent={setContent} landlord={landlord}/>;
+                return <BillTenant content={content} setContent={setContent} landlord={landlord} selectedPlot={selectedPlot}/>;
             case 'getplots':
-                return <ReadPlot content={content} setContent={setContent} landlord={landlord}/>;
+                return <ReadPlot content={content} setContent={setContent} landlord={landlord} selectedPlot={selectedPlot}/>;
             case 'gettenant':
-                return <ReadTenant content={content} setContent={setContent} landlord={landlord}/>;
+                return <ReadTenant content={content} setContent={setContent} landlord={landlord} selectedPlot={selectedPlot} activePlotObj={activePlotObj}/>;
             case 'tenantdraft':
-                return <TenantDraft content={content} setContent={setContent} landlord={landlord}/>;
+                return <TenantDraft content={content} setContent={setContent} landlord={landlord} selectedPlot={selectedPlot} activePlotObj={activePlotObj}/>;
             case 'tenantread':
-                return <TenRead content={content} setContent={setContent} landlord={landlord}/>;
+                return <TenRead content={content} setContent={setContent} landlord={landlord} selectedPlot={selectedPlot} activePlotObj={activePlotObj}/>;
             case 'readbills':
-                return <TenBill content={content} setContent={setContent} landlord={landlord}/>
+                return <TenBill content={content} setContent={setContent} landlord={landlord} selectedPlot={selectedPlot} activePlotObj={activePlotObj}/>
             default:
-                return <AddPlot/>;
+                return <AddPlot content={content} setContent={setContent} landlord={landlord} refreshPlots={loadPlots}/>;
         };
     };
     return(
@@ -38,6 +60,17 @@ function LandDash(){
                     className={`${styles.LandNavBtn} ${content === 'tenant' ? styles.active : ''}`}>Tenants</button>
                 <button onClick={() => setContent('tenantdraft')}
                     className={`${styles.LandNavBtn} ${content === 'tenantdraft' ? styles.active : ''}`}>Billings</button>
+                <select
+                    className={styles.input}
+                    value={selectedPlot}
+                    onChange={(e) => setSelectedPlot(e.target.value)}
+                    style={{ marginLeft: 'auto', maxWidth: '220px' }}
+                >
+                    <option value="all">All Plots</option>
+                    {plots.map((p) => (
+                        <option key={p.id} value={p.id}>{p.name}</option>
+                    ))}
+                </select>
             </div>
             <div className={styles.landCont}>
                 {renderContent()}
@@ -72,6 +105,7 @@ function AddPlot(props){
                 if (res.ok){
                     toast.success(result.message);
                     setData({land: props.landlord, name:'',location:'',stories:'',rooms:'',due_date:'',latpen:'',serv_chg:''});
+                    if (props.refreshPlots) props.refreshPlots();
                 }
                 else{
                     toast.error(result.message);
@@ -115,8 +149,16 @@ function AddPlot(props){
 
 function AddTenant(props){
     const [data, setData] = useState({
-        land:props.landlord,fname:'',sname:'',id_num:'',phone:'',plot:'',room:'',room_t:'', rent:'', rate:''
+        land:props.landlord,fname:'',sname:'',id_num:'',phone:'',plot: props.activePlotObj ? props.activePlotObj.name : '',room:'',room_t:'', rent:'', rate:''
     });
+
+    useEffect(() => {
+        setData((prev) => ({
+            ...prev,
+            plot: props.activePlotObj ? props.activePlotObj.name : ''
+        }));
+    }, [props.selectedPlot, props.activePlotObj]);
+
     const handleChange = (e) => {
         setData({...data, [e.target.name] : e.target.value});
     };
@@ -129,13 +171,13 @@ function AddTenant(props){
             try{
                 const res = await fetch(`${mainUrl}add-tenant/`, {
                     method:'POST',
-                    content: {'Content-Type':'application/json'},
+                    headers: {'Content-Type':'application/json'},
                     body:JSON.stringify(data),
                 });
                 const result = await res.json();
                 if(res.ok){
                     toast.success(result.message);
-                    setData({land: props.landlord, fname:'',sname:'',id_num:'',phone:'',plot:'',room:'',room_t:'',rent:'',rate:''});
+                    setData({land: props.landlord, fname:'',sname:'',id_num:'',phone:'',plot: props.activePlotObj ? props.activePlotObj.name : '',room:'',room_t:'',rent:'',rate:''});
                 }
                 else{
                     toast.error(result.message);
@@ -204,6 +246,11 @@ function ReadPlot(props){
             toast.error(result.message);
         }
     }
+
+    const filteredPlots = props.selectedPlot === 'all'
+        ? plot
+        : plot.filter((p) => String(p.id) === String(props.selectedPlot));
+
     return(
         <>
            <div className={styles.card}>
@@ -226,7 +273,7 @@ function ReadPlot(props){
                         </tr>
                     </thead>
                     <tbody>
-                        {plot.map((p) => (
+                        {filteredPlots.map((p) => (
                             <tr key={p.id}>
                                 <td>{p.name || '-'}</td>
                                 <td>{p.location || '-'}</td>
@@ -263,6 +310,10 @@ function ReadTenant(props){
         }
     };
 
+    const filteredData = props.selectedPlot === 'all'
+        ? data
+        : data.filter((t) => String(t.plot) === String(props.selectedPlot) || (props.activePlotObj && t.plot__name === props.activePlotObj.name));
+
     const [editId, setEditId] = useState(null);
 const [editRow, setEditRow] = useState({});
 
@@ -285,7 +336,7 @@ const saveUpdate = async () => {
         if (res.ok) {
             toast.success(result.message);
             setEditId(null);
-            fetchTenants(); // replace with your function that reloads the tenant list
+            getData();
         } else {
             toast.error(result.message || 'Failed to update');
         }
@@ -327,7 +378,7 @@ const deleteTenant = async (id) => {
                     </tr>
                 </thead>
                 <tbody>
-                    {data.map((t) => (
+                    {filteredData.map((t) => (
                         <tr key={t.id}>
                             <td>{t.fname || '-'}</td>
                             <td>{t.sname || '-'}</td>
@@ -400,6 +451,11 @@ function TenantDraft(props){
             toast(res.message);
         }
     }
+
+    const filteredData = props.selectedPlot === 'all'
+        ? data
+        : data.filter((t) => String(t.tenant__plot) === String(props.selectedPlot) || (props.activePlotObj && t.tenant__plot__name === props.activePlotObj.name));
+
     const getTemplate = async () => {
         const res = await fetch(`${mainUrl}get-tenread-temp/${props.landlord}/`);
         if (!res.ok) return;
@@ -424,6 +480,7 @@ function TenantDraft(props){
         });
         if (res.ok){
             toast.success('Readings saved');
+            getData();
         }
     };
 
@@ -459,10 +516,14 @@ function TenantDraft(props){
 
      const [selected, setSelected] = useState([]);
 
-            const allSelected = data.length > 0 && selected.length === data.length;
+     useEffect(() => {
+         setSelected([]);
+     }, [props.selectedPlot]);
+
+            const allSelected = filteredData.length > 0 && selected.length === filteredData.length;
 
             const toggleAll = () => {
-            setSelected(allSelected ? [] : data.map((t) => t.tenant));
+            setSelected(allSelected ? [] : filteredData.map((t) => t.tenant));
             };
 
             const toggleOne = (tenantId) => {
@@ -533,7 +594,7 @@ function TenantDraft(props){
                         </tr>
                     </thead>
                     <tbody>
-                        {data.map((t) => {
+                        {filteredData.map((t) => {
                             const isChecked = selected.includes(t.tenant);
                             return (
                               <tr key={t.id} style={isChecked ? { backgroundColor: 'rgba(0, 123, 255, 0.08)' } : undefined}>
@@ -585,6 +646,11 @@ function TenRead(props){
             toast.error(result.message);
         }
     };
+
+    const filteredData = props.selectedPlot === 'all'
+        ? data
+        : data.filter((t) => String(t.tenant__plot) === String(props.selectedPlot) || (props.activePlotObj && t.tenant__plot__name === props.activePlotObj.name));
+
     return(
         <>
           <div className={styles.card}>
@@ -608,7 +674,7 @@ function TenRead(props){
                         </tr>
                     </thead>
                     <tbody>
-                        {data.map((t) => (
+                        {filteredData.map((t) => (
                             <tr key={t.id}>
                                 <td>{t.tenant__fname}</td>
                                 <td>{t.tenant__plot__name || '-'}</td>
@@ -645,6 +711,10 @@ function TenBill(props){
         }
     };
 
+    const filteredData = props.selectedPlot === 'all'
+        ? data
+        : data.filter((t) => String(t.plot || t.tenant__plot) === String(props.selectedPlot) || (props.activePlotObj && t.tenant__plot__name === props.activePlotObj.name));
+
     const [pay, setPay] = useState({});
 
     const savePaid = async (id) => {
@@ -658,7 +728,7 @@ function TenBill(props){
     if (res.ok) {
         toast.success('Payment saved');
         setPay({ ...pay, [id]: '' });
-        fetchBills();
+        getData();
     }
     };
 
@@ -733,16 +803,17 @@ function TenBill(props){
 
 
     const handleDownloadPdf = () => {
-        if (!data.length) return toast.error('No bills to export');
-        const doc = generatePdfFile(data);
-        doc.save('tenant_bills.pdf');
+        if (!filteredData.length) return toast.error('No bills to export');
+        const doc = generatePdfFile(filteredData);
+        doc.save(props.activePlotObj ? `${props.activePlotObj.name}_bills.pdf` : 'tenant_bills.pdf');
         };
 
     const handleSharePdf = async () => {
-        if (!data.length) return toast.error('No bills to share');
-        const doc = generatePdfFile(data);
+        if (!filteredData.length) return toast.error('No bills to share');
+        const doc = generatePdfFile(filteredData);
         const blob = doc.output('blob');
-        const file = new File([blob], 'tenant_bills.pdf', { type: 'application/pdf' });
+        const fileName = props.activePlotObj ? `${props.activePlotObj.name}_bills.pdf` : 'tenant_bills.pdf';
+        const file = new File([blob], fileName, { type: 'application/pdf' });
 
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
             await navigator.share({
@@ -751,7 +822,7 @@ function TenBill(props){
             files: [file],
             });
         } else {
-            doc.save('tenant_bills.pdf');
+            doc.save(fileName);
             toast.info('PDF downloaded—attach it in WhatsApp or Email to share');
         }
         };
@@ -773,7 +844,7 @@ function TenBill(props){
 
             const saveDates = async (e) => {
             e.preventDefault();
-            if (!dates.read_date || !dates.due_date) return toast.error('Select both dates');
+            if (!dates.read_date || !dates.due_date) return toast.info('Select both dates');
             const res = await fetch(`${mainUrl}ten-dates/${props.landlord}/`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -790,7 +861,6 @@ function TenBill(props){
         <>
            <div className={styles.card}>
             <div className={styles.toolbar}>
-              <h3 className={styles.title}>Tenant Bills</h3>
               <button className={styles.btn}
               onClick={() => props.setContent('tenantdraft')}>← Back</button>
               <button className={styles.btn}
@@ -842,7 +912,7 @@ function TenBill(props){
                         </tr>
                     </thead>
                     <tbody>
-                        {data.map((t) => (
+                        {filteredData.map((t) => (
                             <tr key={t.id}>
                                 <td>{t.tenant__fname}</td>
                                 <td>{t.tenant__plot__name || '-'}</td>
