@@ -68,3 +68,24 @@
   transition: margin-left var(--transition-smooth);
   animation: fadeSlideIn 0.4s ease;
 }
+.landCont{min-width:0}
+.LandNav{gap:.25rem}
+.LandNavBtn:focus-visible,.btn:focus-visible,.submitBtn:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.card{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:.5rem;margin:clamp(.75rem,3vw,2rem);padding:clamp(1rem,3vw,1.75rem);background:var(--bg-card,#fff);border:1px solid rgba(148,163,184,.25);border-radius:16px;box-shadow:0 8px 30px rgba(15,23,42,.08)}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.toolbar,.body{flex:1 0 100%;min-width:0}
+.title{margin:0 auto 0 0;font-size:clamp(1.2rem,4vw,1.6rem);font-weight:700}
+.btn{min-height:40px;padding:.5rem 1rem;font:600 .85rem inherit;font-family:inherit;color:#2563eb;background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.2);border-radius:10px;cursor:pointer;transition:.2s}
+.btn:hover{color:#fff;background:#2563eb}
+.body{margin-top:.75rem;overflow-x:auto}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem}
+.input{box-sizing:border-box;width:100%;min-height:46px;padding:.7rem .9rem;font:1rem inherit;font-family:inherit;color:inherit;background:var(--bg-main,#f8fafc);border:1px solid #cbd5e1;border-radius:10px;outline:none;transition:.2s}
+.input:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.2)}
+.submitBtn{grid-column:1/-1;justify-self:end;min-width:180px;min-height:46px;font-size:1rem;font-weight:600;color:#fff;background:linear-gradient(90deg,#2563eb,#3b82f6);border:0;border-radius:10px;cursor:pointer;transition:.2s}
+.submitBtn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.table{flex:1 0 100%;width:100%;min-width:0;border-collapse:collapse;font-size:.9rem;text-align:left}
+.table th{padding:.85rem 1rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:#1e40af;background:#eff6ff;white-space:nowrap;text-align:left}
+.table td{padding:.85rem 1rem;border-bottom:1px solid rgba(148,163,184,.25)}
+.table tbody tr:hover{background:rgba(37,99,235,.06)}
+@media(max-width:1024px){.table{display:block;overflow-x:auto;white-space:nowrap}}
+@media(max-width:768px){.ContentDiv{flex-direction:column}.LandNav{box-sizing:border-box;width:100%;min-width:0;flex-direction:row;padding:.6rem;overflow-x:auto}.LandNavBtn{width:auto;flex:none;min-height:44px}.LandNavBtn:hover{transform:none}.LandNavBtn.active::before{display:none}.title{flex-basis:100%}.btn{flex:1}.submitBtn{width:100%}}

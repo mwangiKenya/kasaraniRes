@@ -32,21 +32,21 @@ function LandDash(){
            <div className={styles.ContentDiv}>
             <div className={styles.LandNav}>
                 <button onClick={() => setContent('plot')}
-                    className={styles.LandNavBtn}> Add Plots</button>
+                    className={`${styles.LandNavBtn} ${content === 'plot' ? styles.active : ''}`}> Add Plots</button>
                 <button onClick={() => setContent('tenant')}
-                    className={styles.LandNavBtn}>Tenants</button>
+                    className={`${styles.LandNavBtn} ${content === 'tenant' ? styles.active : ''}`}>Tenants</button>
                 <button onClick={() => setContent('bill')}
-                    className={styles.LandNavBtn}>Bill Tenants</button>
+                    className={`${styles.LandNavBtn} ${content === 'bill' ? styles.active : ''}`}>Bill Tenants</button>
                 <button onClick={() => setContent('getplots')}
-                    className={styles.LandNavBtn}>Plots</button>
+                    className={`${styles.LandNavBtn} ${content === 'getplots' ? styles.active : ''}`}>Plots</button>
                 <button onClick={() => setContent('gettenant')}
-                    className={styles.LandNavBtn}>See Tenants</button>
+                    className={`${styles.LandNavBtn} ${content === 'gettenant' ? styles.active : ''}`}>See Tenants</button>
                 <button onClick={() => setContent('tenantdraft')}
-                    className={styles.LandNavBtn}>Draft Read</button>
+                    className={`${styles.LandNavBtn} ${content === 'tenantdraft' ? styles.active : ''}`}>Draft Read</button>
                 <button onClick={() => setContent('tenantread')}
-                    className={styles.LandNavBtn}>Live Read</button>
+                    className={`${styles.LandNavBtn} ${content === 'tenantread' ? styles.active : ''}`}>Live Read</button>
                 <button onClick={() => setContent('readbills')}
-                    className={styles.LandNavBtn}>Bills</button>
+                    className={`${styles.LandNavBtn} ${content === 'readbills' ? styles.active : ''}`}>Bills</button>
             </div>
             <div className={styles.landCont}>
                 {renderContent()}
@@ -96,6 +96,10 @@ function AddPlot(props){
         <>
            <div className={styles.card}>
              <h2 className={styles.title}>Add plot</h2>
+             <button className={styles.btn}>xxxxx</button>
+             <button className={styles.btn}>xxxxx</button>
+             <button className={styles.btn}>xxxxx</button>
+             <button className={styles.btn}>xxxxx</button>
              <div className={styles.body}>
                 <form onSubmit={handleSubmit} className={styles.form}>
                     <input type="text" name="name" id="name" placeholder='Plot Name'
@@ -156,34 +160,39 @@ function AddTenant(props){
     };
     return(
         <>
-           <div>
-            <h2>Add Tenant</h2>
-            <div>
-                <form onSubmit={handleSubmit}>
-                    <input type="text" name="fname" id="fname" placeholder='First Name'
+           <div className={styles.card}>
+            <div className={styles.toolbar}>
+              <h2 className={styles.title}>Add Tenant</h2>
+              <button className={styles.btn}>xxxxx</button>
+              <button className={styles.btn}>xxxxx</button>
+              <button className={styles.btn}>xxxxx</button>
+            </div>
+            <div className={styles.body}>
+                <form className={styles.form} onSubmit={handleSubmit}>
+                    <input className={styles.input} type="text" name="fname" id="fname" placeholder='First Name'
                     value={data.fname} onChange={handleChange}/>
-                    <input type="text" name="sname" id="sname" placeholder='Last Name'
+                    <input className={styles.input} type="text" name="sname" id="sname" placeholder='Last Name'
                     value={data.sname} onChange={handleChange}/>
-                    <input type="number" name="id_num" id="id_num" placeholder='ID Number'
+                    <input className={styles.input} type="number" name="id_num" id="id_num" placeholder='ID Number'
                     value={data.id_num} onChange={handleChange}/>
-                    <input type="tel" name="phone" id="phone" placeholder='Phone Number'
+                    <input className={styles.input} type="tel" name="phone" id="phone" placeholder='Phone Number'
                     value={data.phone} onChange={handleChange}/>
-                    <input type="text" name="plot" id="plot" placeholder='Plot'
+                    <input className={styles.input} type="text" name="plot" id="plot" placeholder='Plot'
                     value={data.plot} onChange={handleChange}/>
-                    <input type="text" name="room" id="room" placeholder='Room'
+                    <input className={styles.input} type="text" name="room" id="room" placeholder='Room'
                     value={data.room} onChange={handleChange}/>
-                    <select name="room_t" id="room_t" value={data.room_t} onChange={handleChange}>
+                    <select className={styles.input} name="room_t" id="room_t" value={data.room_t} onChange={handleChange}>
                         <option value="">---Select room type---</option>
                         <option value="single">Single Room</option>
                         <option value="bedseater">Bedseater</option>
                         <option value="one bedroom">One Bedroom</option>
                         <option value="two bedroom">Two Bedroom</option>
                     </select>
-                    <input type="number" name="rent" id="rent" placeholder='Rent'
+                    <input className={styles.input} type="number" name="rent" id="rent" placeholder='Rent'
                     value={data.rent} onChange={handleChange}/>
-                    <input type="number" name="rate" id="rate" placeholder='Rate'
+                    <input className={styles.input} type="number" name="rate" id="rate" placeholder='Rate'
                     value={data.rate} onChange={handleChange}/>
-                    <input type="submit" value="Save"/>
+                    <input className={styles.submitBtn} type="submit" value="Save"/>
                 </form>
             </div>
            </div>
@@ -209,10 +218,15 @@ function ReadPlot(props){
     }
     return(
         <>
-           <div>
-            <h3> My Registered Plots </h3>
-            <div>
-                <table>
+           <div className={styles.card}>
+            <div className={styles.toolbar}>
+               <h3 className={styles.title}> My Registered Plots </h3>
+               <button className={styles.btn}>xxxxx</button>
+               <button className={styles.btn}>xxxxx</button>
+               <button className={styles.btn}>xxxxx</button>
+            </div>
+            <div className={styles.body}>
+                <table className={styles.table}>
                     <thead>
                         <tr>
                             <th>Name</th>
@@ -263,9 +277,14 @@ function ReadTenant(props){
     };
     return(
         <>
-           <div>
-            <h3>MY Tenants</h3>
-            <table>
+           <div className={styles.card}>
+            <div className={styles.toolbar}>
+              <h3 className={styles.title}>MY Tenants</h3>
+              <button className={styles.btn}>xxxxx</button>
+              <button className={styles.btn}>xxxxx</button>
+              <button className={styles.btn}>xxxxx</button>
+            </div>
+            <table className={styles.table}>
                 <thead>
                     <tr>
                         <th>First Name </th>
@@ -315,10 +334,15 @@ function TenantDraft(props){
     }
     return(
         <>
-           <div>
-            <h2>Draft readings data</h2>
-            <div>
-                <table>
+           <div className={styles.card}>
+            <div className={styles.toolbar}>
+              <h2 className={styles.title}>Draft readings data</h2>
+              <button className={styles.btn}>xxxxx</button>
+              <button className={styles.btn}>xxxxx</button>
+              <button className={styles.btn}>xxxxx</button>
+            </div>
+            <div className={styles.body}>
+                <table className={styles.table}>
                     <thead>
                         <tr>
                             <th>Name</th>
@@ -363,10 +387,15 @@ function TenRead(props){
     };
     return(
         <>
-          <div>
-            <h3>Billing readings</h3>
-            <div>
-                <table>
+          <div className={styles.card}>
+            <div className={styles.toolbar}>
+              <h3 className={styles.title}>Billing readings</h3>
+              <button className={styles.btn}>xxxxx</button>
+              <button className={styles.btn}>xxxxx</button>
+              <button className={styles.btn}>xxxxx</button>
+            </div>
+            <div className={styles.body}>
+                <table className={styles.table}>
                     <thead>
                         <tr>
                             <th>Name</th>
@@ -412,10 +441,15 @@ function TenBill(props){
     };
     return(
         <>
-           <div>
-            <h3>Tenant Bills</h3>
-            <div>
-                <table>
+           <div className={styles.card}>
+            <div className={styles.toolbar}>
+              <h3 className={styles.title}>Tenant Bills</h3>
+              <button className={styles.btn}>xxxxx</button>
+              <button className={styles.btn}>xxxxx</button>
+              <button className={styles.btn}>xxxxx</button>
+            </div>
+            <div className={styles.body}>
+                <table className={styles.table}>
                     <thead>
                         <tr>
                             <th>Name</th>
@@ -452,8 +486,8 @@ function TenBill(props){
 function BillTenant(props){
     return(
         <>
-          <div>
-            <h2>Bill Tenant</h2>
+          <div className={styles.card}>
+            <h2 className={styles.title}>Bill Tenant</h2>
           </div>
         </>
     );
