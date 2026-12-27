@@ -684,15 +684,16 @@ function TenBill(props){
             // Outer receipt box
             doc.rect(10, yStart, 190, 90);
 
+            const formatDate = (d) => (d ? new Date(d).toLocaleDateString('en-GB') : new Date().toLocaleDateString('en-GB'));
+
             // Header
             doc.setFontSize(12);
             doc.setFont('helvetica', 'bold');
             doc.text('WATER BILL', 15, yStart + 7);
             doc.setFontSize(9);
             doc.setFont('helvetica', 'normal');
-            doc.text(`Reading Date: ${new Date().toLocaleDateString('en-GB')}`, 75, yStart + 7);
-            doc.text('Pay by 5th of the month', 195, yStart + 7, { align: 'right' });
-
+            doc.text(`Reading Date: ${formatDate(dates.read_date)}`, 68, yStart + 7);
+            doc.text(`Due Date: ${formatDate(dates.due_date)}`, 195, yStart + 7, { align: 'right' });
 
             // Tenant info
             doc.line(10, yStart + 10, 200, yStart + 10);
@@ -755,6 +756,35 @@ function TenBill(props){
         }
         };
 
+        const [dates, setDates] = useState({ read_date: '', due_date: '' });
+
+            useEffect(() => {
+            fetch(`${mainUrl}ten-dates/${props.landlord}/`)
+                .then((res) => res.json())
+                .then((d) => {
+                if (d.read_date || d.due_date) {
+                    setDates({
+                    read_date: (d.read_date || '').slice(0, 10),
+                    due_date: (d.due_date || '').slice(0, 10),
+                    });
+                }
+                });
+            }, [props.landlord]);
+
+            const saveDates = async (e) => {
+            e.preventDefault();
+            if (!dates.read_date || !dates.due_date) return toast.error('Select both dates');
+            const res = await fetch(`${mainUrl}ten-dates/${props.landlord}/`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dates),
+            });
+            if (res.ok) {
+                toast.success('Dates saved');
+            } else {
+                toast.error('Failed to save dates');
+            }
+            };
 
     return(
         <>
@@ -771,6 +801,30 @@ function TenBill(props){
               <button className={styles.btn}
               onClick={handleSharePdf}>Share Bills</button>
             </div>
+            <div className={styles.card}>
+                <form className={styles.form} onSubmit={saveDates}>
+                    <label>Read Date</label>
+                    <input
+                    type="date"
+                    name="read_date"
+                    id="read_date"
+                    className={styles.input}
+                    value={dates.read_date}
+                    onChange={(e) => setDates({ ...dates, read_date: e.target.value })}
+                    />
+                    <label>Due Date</label>
+                    <input
+                    type="date"
+                    name="due_date"
+                    id="due_date"
+                    className={styles.input}
+                    value={dates.due_date}
+                    onChange={(e) => setDates({ ...dates, due_date: e.target.value })}
+                    />
+                    <input type="submit" value="Save" />
+                </form>
+            </div>
+
             <div className={styles.body}>
                 <table className={styles.table}>
                     <thead>
