@@ -85,7 +85,7 @@ function AddPlot(props){
     return(
         <>
            <div className={styles.card}>
-             <h2 className={styles.title}>Manage Plots</h2>
+             <h2 className={styles.title}>Add New Plot</h2>
              <button className={styles.btn}
              onClick={() => props.setContent('getplots')}>See Plots</button>
              <div className={styles.body}>
@@ -150,7 +150,7 @@ function AddTenant(props){
         <>
            <div className={styles.card}>
             <div className={styles.toolbar}>
-              <h2 className={styles.title}>Manage Tenants</h2>
+              <h2 className={styles.title}>Register Tenant</h2>
               <button className={styles.btn}
               onClick={() => props.setContent('gettenant')}>See Tenants</button>
             </div>
@@ -265,7 +265,7 @@ function ReadTenant(props){
         <>
            <div className={styles.card}>
             <div className={styles.toolbar}>
-              <h3 className={styles.title}>MY Tenants</h3>
+              <h3 className={styles.title}>My Tenants</h3>
               <button className={styles.btn}
               onClick={() => props.setContent('tenant')}>← Back</button>
             </div>
@@ -317,11 +317,27 @@ function TenantDraft(props){
             toast(res.message);
         }
     }
+    const downloadDraft = async () => {
+        const res = await fetch(`${mainUrl}get-tenread-temp/${props.landlord}/`);
+        if (!res.ok) return;
+        const a = Object.assign(document.createElement('a'), {
+            href: URL.createObjectURL(await res.blob()),
+            download: 'tenread.xlsx',
+        });
+        a.click();
+        URL.revokeObjectURL(a.href);
+        };
+
     return(
         <>
            <div className={styles.card}>
             <div className={styles.toolbar}>
               <h2 className={styles.title}>Draft readings data</h2>
+              <button className={styles.btn}
+              onClick={downloadDraft}>Get Template</button>
+              <input type="file" name="readings" id="readings"/>
+              <button className={styles.btn}>Submit file</button>
+              <button className={styles.btn}>Generate bills</button>
               <button className={styles.btn}
               onClick={() => props.setContent('tenantread')}>Bills Read</button>
               <button className={styles.btn}
@@ -342,7 +358,8 @@ function TenantDraft(props){
                             <tr key={t.id}>
                                 <td>{t.tenant__fname} {t.tenant__sname}</td>
                                 <td>{t.prev || 0}</td>
-                                <td>{t.cur || 0}</td>
+                                <td><input type="number" name="cur_read" id="cur_read" 
+                                value={t.cur || 0}/></td>
                                 <td>{t.rate || 0}</td>
                             </tr>
                         ))}
