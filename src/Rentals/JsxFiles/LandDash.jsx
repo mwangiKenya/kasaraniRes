@@ -32,21 +32,11 @@ function LandDash(){
            <div className={styles.ContentDiv}>
             <div className={styles.LandNav}>
                 <button onClick={() => setContent('plot')}
-                    className={`${styles.LandNavBtn} ${content === 'plot' ? styles.active : ''}`}> Add Plots</button>
+                    className={`${styles.LandNavBtn} ${content === 'plot' ? styles.active : ''}`}> My Plots</button>
                 <button onClick={() => setContent('tenant')}
                     className={`${styles.LandNavBtn} ${content === 'tenant' ? styles.active : ''}`}>Tenants</button>
-                <button onClick={() => setContent('bill')}
-                    className={`${styles.LandNavBtn} ${content === 'bill' ? styles.active : ''}`}>Bill Tenants</button>
-                <button onClick={() => setContent('getplots')}
-                    className={`${styles.LandNavBtn} ${content === 'getplots' ? styles.active : ''}`}>Plots</button>
-                <button onClick={() => setContent('gettenant')}
-                    className={`${styles.LandNavBtn} ${content === 'gettenant' ? styles.active : ''}`}>See Tenants</button>
                 <button onClick={() => setContent('tenantdraft')}
-                    className={`${styles.LandNavBtn} ${content === 'tenantdraft' ? styles.active : ''}`}>Draft Read</button>
-                <button onClick={() => setContent('tenantread')}
-                    className={`${styles.LandNavBtn} ${content === 'tenantread' ? styles.active : ''}`}>Live Read</button>
-                <button onClick={() => setContent('readbills')}
-                    className={`${styles.LandNavBtn} ${content === 'readbills' ? styles.active : ''}`}>Bills</button>
+                    className={`${styles.LandNavBtn} ${content === 'tenantdraft' ? styles.active : ''}`}>Billings</button>
             </div>
             <div className={styles.landCont}>
                 {renderContent()}
@@ -95,11 +85,9 @@ function AddPlot(props){
     return(
         <>
            <div className={styles.card}>
-             <h2 className={styles.title}>Add plot</h2>
-             <button className={styles.btn}>xxxxx</button>
-             <button className={styles.btn}>xxxxx</button>
-             <button className={styles.btn}>xxxxx</button>
-             <button className={styles.btn}>xxxxx</button>
+             <h2 className={styles.title}>Manage Plots</h2>
+             <button className={styles.btn}
+             onClick={() => props.setContent('getplots')}>See Plots</button>
              <div className={styles.body}>
                 <form onSubmit={handleSubmit} className={styles.form}>
                     <input type="text" name="name" id="name" placeholder='Plot Name'
@@ -162,10 +150,9 @@ function AddTenant(props){
         <>
            <div className={styles.card}>
             <div className={styles.toolbar}>
-              <h2 className={styles.title}>Add Tenant</h2>
-              <button className={styles.btn}>xxxxx</button>
-              <button className={styles.btn}>xxxxx</button>
-              <button className={styles.btn}>xxxxx</button>
+              <h2 className={styles.title}>Manage Tenants</h2>
+              <button className={styles.btn}
+              onClick={() => props.setContent('gettenant')}>See Tenants</button>
             </div>
             <div className={styles.body}>
                 <form className={styles.form} onSubmit={handleSubmit}>
@@ -220,10 +207,9 @@ function ReadPlot(props){
         <>
            <div className={styles.card}>
             <div className={styles.toolbar}>
-               <h3 className={styles.title}> My Registered Plots </h3>
-               <button className={styles.btn}>xxxxx</button>
-               <button className={styles.btn}>xxxxx</button>
-               <button className={styles.btn}>xxxxx</button>
+               <h3 className={styles.title}> My Plots </h3>
+               <button className={styles.btn}
+               onClick={() => props.setContent('plot')}>← Back</button>
             </div>
             <div className={styles.body}>
                 <table className={styles.table}>
@@ -280,9 +266,8 @@ function ReadTenant(props){
            <div className={styles.card}>
             <div className={styles.toolbar}>
               <h3 className={styles.title}>MY Tenants</h3>
-              <button className={styles.btn}>xxxxx</button>
-              <button className={styles.btn}>xxxxx</button>
-              <button className={styles.btn}>xxxxx</button>
+              <button className={styles.btn}
+              onClick={() => props.setContent('tenant')}>← Back</button>
             </div>
             <table className={styles.table}>
                 <thead>
@@ -337,9 +322,10 @@ function TenantDraft(props){
            <div className={styles.card}>
             <div className={styles.toolbar}>
               <h2 className={styles.title}>Draft readings data</h2>
-              <button className={styles.btn}>xxxxx</button>
-              <button className={styles.btn}>xxxxx</button>
-              <button className={styles.btn}>xxxxx</button>
+              <button className={styles.btn}
+              onClick={() => props.setContent('tenantread')}>Bills Read</button>
+              <button className={styles.btn}
+              onClick={() => props.setContent('readbills')}>Bills</button>
             </div>
             <div className={styles.body}>
                 <table className={styles.table}>
@@ -390,9 +376,10 @@ function TenRead(props){
           <div className={styles.card}>
             <div className={styles.toolbar}>
               <h3 className={styles.title}>Billing readings</h3>
-              <button className={styles.btn}>xxxxx</button>
-              <button className={styles.btn}>xxxxx</button>
-              <button className={styles.btn}>xxxxx</button>
+              <button className={styles.btn}
+              onClick={() => props.setContent('tenantdraft')}>← Back</button>
+              <button className={styles.btn}
+              onClick={() => props.setContent('readbills')}>Bills</button>
             </div>
             <div className={styles.body}>
                 <table className={styles.table}>
@@ -444,9 +431,10 @@ function TenBill(props){
            <div className={styles.card}>
             <div className={styles.toolbar}>
               <h3 className={styles.title}>Tenant Bills</h3>
-              <button className={styles.btn}>xxxxx</button>
-              <button className={styles.btn}>xxxxx</button>
-              <button className={styles.btn}>xxxxx</button>
+              <button className={styles.btn}
+              onClick={() => props.setContent('tenantdraft')}>← Back</button>
+              <button className={styles.btn}
+              onClick={() => props.setContent('tenantread')}>Bills Read</button>
             </div>
             <div className={styles.body}>
                 <table className={styles.table}>
