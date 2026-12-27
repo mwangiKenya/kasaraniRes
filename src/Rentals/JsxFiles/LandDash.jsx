@@ -668,32 +668,40 @@ function TenBill(props){
         const doc = new jsPDF({ unit: 'mm', format: 'a4' });
 
         bills.forEach((t, index) => {
-            if (index > 0 && index % 2 === 0) doc.addPage();
-            const isBottom = index % 2 === 1;
-            const yStart = isBottom ? 152 : 10;
-            const usage = t.cur - t.pre
-            // Dashed cut line between top and bottom tenant
-            if (isBottom) {
+            const slot = index % 3;
+            if (index > 0 && slot === 0) doc.addPage();
+
+            const yStart = 8 + slot * 95;
+            const usage = (t.cur || 0) - (t.prev || 0);
+
+            // Dashed cut line above 2nd and 3rd tenant
+            if (slot > 0) {
             doc.setLineDashPattern([2, 2], 0);
-            doc.line(10, 148.5, 200, 148.5);
+            doc.line(10, yStart - 2.5, 200, yStart - 2.5);
             doc.setLineDashPattern([], 0);
             }
+
             // Outer receipt box
-            doc.rect(10, yStart, 190, 132);
+            doc.rect(10, yStart, 190, 90);
+
             // Header
-            doc.setFontSize(13);
+            doc.setFontSize(12);
             doc.setFont('helvetica', 'bold');
-            doc.text('WATER BILL STATEMENT', 15, yStart + 10);
-            doc.setFontSize(10);
+            doc.text('WATER BILL STATEMENT', 15, yStart + 7);
+            doc.setFontSize(9);
             doc.setFont('helvetica', 'normal');
-            doc.text(`Date: ${new Date().toLocaleDateString()}`, 155, yStart + 10);
+            doc.text(`Date: ${new Date().toLocaleDateString()}`, 155, yStart + 7);
+
             // Tenant info
-            doc.line(10, yStart + 14, 200, yStart + 14);
+            doc.line(10, yStart + 10, 200, yStart + 10);
+            doc.setFontSize(10);
             doc.setFont('helvetica', 'bold');
-            doc.text(`House Number: ${t.tenant__room || '-'}`, 15, yStart + 29);
+            doc.text(`House Number: ${t.tenant__room || '-'}`, 15, yStart + 16);
+
             // Readings & charges breakdown
             doc.setFont('helvetica', 'normal');
-            doc.line(10, yStart + 34, 200, yStart + 34);
+            doc.line(10, yStart + 19, 200, yStart + 19);
+
             const rows = [
             ['Previous Read: ', `${t.prev || 0}`],
             ['Current Read: ', `${t.cur || 0}`],
@@ -703,20 +711,21 @@ function TenBill(props){
             ['Total Amount Due', `KES ${t.to_pay || 0}`],
             ];
 
-            let y = yStart + 42;
+            let y = yStart + 25;
             rows.forEach(([label, val]) => {
             doc.text(label, 15, y);
             doc.text(val, 190, y, { align: 'right' });
             y += 9;
+            });
 
             doc.setFontSize(9);
             doc.setFont('helvetica', 'normal');
-            doc.text('Pay via M-Pesa Till number: 544783 | Name: Kamengo Agencies', 15, yStart + 126);
-            });
+            doc.text('Pay via M-Pesa Till number: 544783 | Name: Kamengo Agencies', 15, yStart + 86);
         });
 
         return doc;
         };
+
 
     const handleDownloadPdf = () => {
         if (!data.length) return toast.error('No bills to export');
