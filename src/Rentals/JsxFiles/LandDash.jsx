@@ -331,7 +331,7 @@ function TenantDraft(props){
 
     const uploadDraft = async () => {
         if (!file){
-            toast.error('Failed to save file');
+            toast.error('Please attach the file');
             return;
         }
         const formData = new FormData();
@@ -351,7 +351,7 @@ function TenantDraft(props){
             <div className={styles.toolbar}>
               <button className={styles.btn}
               onClick={getTemplate}>Get Template</button>
-              <input type="file" name="file" id="file" value={file} onChange={(e) => setFile(e.target.value)}/>
+              <input type="file" name="file" id="file" onChange={(e) => setFile(e.target.files[0])}/>
               <button className={styles.btn}
               onClick={uploadDraft}>Submit file</button>
               <button className={styles.btn}>Generate bills</button>
