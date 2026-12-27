@@ -456,7 +456,41 @@ function TenantDraft(props){
         }
         };
 
-    return(
+     const [selected, setSelected] = useState([]);
+
+            const allSelected = data.length > 0 && selected.length === data.length;
+
+            const toggleAll = () => {
+            setSelected(allSelected ? [] : data.map((t) => t.tenant));
+            };
+
+            const toggleOne = (tenantId) => {
+            setSelected((prev) =>
+                prev.includes(tenantId) ? prev.filter((id) => id !== tenantId) : [...prev, tenantId]
+            );
+            };
+
+            const generateBills = async () => {
+            if (selected.length === 0) {
+                toast.error('Please select at least one tenant');
+                return;
+            }
+            if (!window.confirm(`Generate bills for ${selected.length} selected tenant(s)?`)) return;
+
+            const res = await fetch(`${mainUrl}generate-bills/${props.landlord}/`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ tenants: selected }),
+            });
+            const result = await res.json();
+            if (res.ok) {
+                toast.success(result.message);
+                setSelected([]);
+            } else {
+                toast.error(result.message || 'Failed to generate bills');
+            }
+            };
+        return (
         <>
            <div className={styles.card}>
             <div className={styles.toolbar}>
@@ -467,7 +501,10 @@ function TenantDraft(props){
               onClick={uploadDraft}>Submit file</button>
               <button className={styles.btn}
               onClick={shiftReadings}>Shift Readings</button>
-              <button className={styles.btn}>Generate bills</button>
+              <button className={styles.btn}
+              onClick={generateBills}>
+                Generate bills {selected.length > 0 ? `(${selected.length})` : ''}
+              </button>
               <button className={styles.btn}
               onClick={() => props.setContent('tenantread')}>Bills Read</button>
               <button className={styles.btn}
@@ -477,32 +514,48 @@ function TenantDraft(props){
                 <table className={styles.table}>
                     <thead>
                         <tr>
-                            <th>Name</th>
-                            <th>Prev Read</th>
-                            <th>Cur Read</th>
+                            <th>
+                              <input
+                                type="checkbox"
+                                checked={allSelected}
+                                onChange={toggleAll}
+                                title="Select / Deselect All"
+                              />
+                            </th>
+                            <th>Tenant</th>
+                            <th>Prev</th>
+                            <th>Cur</th>
                             <th>Rate</th>
                             <th>Update</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {data.map((t) => (
-                            <tr key={t.id}>
-                            <td>{t.tenant__fname} {t.tenant__sname}</td>
-                            <td>{t.prev || 0}</td>
-                            <td>
-                                <input
-                                type="number"
-                                value={t.cur ?? ''}
-                                onChange={(e) => handleCurChange(t.id, e.target.value)}
-                                />
-                            </td>
-                            <td>{t.rate || 0}</td>
-                            <td>
-                                <button onClick={() => saveSingleCur(t)}>Save</button>
-                            </td>
-                            </tr>
-                        ))}
-                        </tbody>
+                        {data.map((t) => {
+                            const isChecked = selected.includes(t.tenant);
+                            return (
+                              <tr key={t.id} style={isChecked ? { backgroundColor: 'rgba(0, 123, 255, 0.08)' } : undefined}>
+                                  <td>
+                                    <input
+                                      type="checkbox"
+                                      checked={isChecked}
+                                      onChange={() => toggleOne(t.tenant)}
+                                    />
+                                  </td>
+                                  <td>{t.tenant__fname} {t.tenant__sname}</td>
+                                  <td>{t.prev || 0}</td>
+                                  <td>
+                                    <input
+                                      type="number"
+                                      value={t.cur ?? ''}
+                                      onChange={(e) => handleCurChange(t.id, e.target.value)}
+                                    />
+                                  </td>
+                                  <td>{t.rate || 0}</td>
+                                  <td><button onClick={() => saveSingleCur(t)}>Save</button></td>
+                              </tr>
+                            );
+                        })}
+                    </tbody>
                 </table>
             </div>
            </div>
