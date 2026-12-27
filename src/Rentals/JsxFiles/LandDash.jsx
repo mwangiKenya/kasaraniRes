@@ -261,6 +261,49 @@ function ReadTenant(props){
             toast.error(result.message)
         }
     };
+
+    const [editId, setEditId] = useState(null);
+const [editRow, setEditRow] = useState({});
+
+const startEdit = (t) => {
+  setEditId(t.id);
+  setEditRow({ ...t });
+};
+
+const handleEditChange = (field, val) => {
+  setEditRow({ ...editRow, [field]: val });
+};
+
+const saveUpdate = async () => {
+        const res = await fetch(`${mainUrl}update-tenant/${editId}/`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...editRow, land: props.landlord }),
+        });
+        const result = await res.json();
+        if (res.ok) {
+            toast.success(result.message);
+            setEditId(null);
+            fetchTenants(); // replace with your function that reloads the tenant list
+        } else {
+            toast.error(result.message || 'Failed to update');
+        }
+        };
+
+const deleteTenant = async (id) => {
+        if (!window.confirm('Delete this tenant and all their records?')) return;
+        const res = await fetch(`${mainUrl}delete-tenant/${id}/`, {
+            method: 'DELETE',
+        });
+        const result = await res.json();
+        if (res.ok) {
+            toast.success(result.message);
+            setData(data.filter((t) => t.id !== id));
+        } else {
+            toast.error(result.message || 'Failed to delete');
+        }
+        };
+
     return(
         <>
            <div className={styles.card}>
@@ -279,21 +322,40 @@ function ReadTenant(props){
                         <th>Plot</th>
                         <th> Room </th>
                         <th> Room Type </th>
+                        <th colSpan={2}>Action</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {data.map((t) => (
-                        <tr key={t.id}>
-                            <td>{t.fname || '-'}</td>
-                            <td>{t.sname || '-'}</td>
-                            <td>{t.id_num || '-'}</td>
-                            <td>{t.phone || '-'}</td>
-                            <td>{t.plot__name || '-'}</td>
-                            <td>{t.room || '-'}</td>
-                            <td>{t.room_t || '-'}</td>
-                        </tr>
-                    ))}
-                </tbody>
+            {data.map((t) => (
+                <tr key={t.id}>
+                {editId === t.id ? (
+                    <>
+                    <td><input value={editRow.fname || ''} onChange={(e) => handleEditChange('fname', e.target.value)} /></td>
+                    <td><input value={editRow.sname || ''} onChange={(e) => handleEditChange('sname', e.target.value)} /></td>
+                    <td><input value={editRow.id_num || ''} onChange={(e) => handleEditChange('id_num', e.target.value)} /></td>
+                    <td><input value={editRow.phone || ''} onChange={(e) => handleEditChange('phone', e.target.value)} /></td>
+                    <td><input value={editRow.plot__name || ''} onChange={(e) => handleEditChange('plot__name', e.target.value)} /></td>
+                    <td><input value={editRow.room || ''} onChange={(e) => handleEditChange('room', e.target.value)} /></td>
+                    <td><input value={editRow.room_t || ''} onChange={(e) => handleEditChange('room_t', e.target.value)} /></td>
+                    <td><button onClick={saveUpdate}>Save</button></td>
+                    <td><button onClick={() => setEditId(null)}>Cancel</button></td>
+                    </>
+                ) : (
+                    <>
+                    <td>{t.fname || '-'}</td>
+                    <td>{t.sname || '-'}</td>
+                    <td>{t.id_num || '-'}</td>
+                    <td>{t.phone || '-'}</td>
+                    <td>{t.plot__name || '-'}</td>
+                    <td>{t.room || '-'}</td>
+                    <td>{t.room_t || '-'}</td>
+                    <td><button onClick={() => startEdit(t)}>Update</button></td>
+                    <td><button onClick={() => deleteTenant(t.id)}>Delete</button></td>
+                    </>
+                )}
+                </tr>
+            ))}
+            </tbody>
             </table>
            </div>
         </>
