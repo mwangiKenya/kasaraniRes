@@ -789,7 +789,7 @@ function TenBill(props){
             ['Cost per M3:', `${t.rate}`],
             ['Current Bill: ', `KES ${t.bill || 0}`],
             ['Bal c/d:', `KES ${t.b_cd || 0}`],
-            ['Total Amount To Pay:', `KES ${t.to_pay || 0}`],
+            ['Total Amount To Pay:', { content: `KES ${t.to_pay || 0}`, styles: { fontStyle: 'bold' } }],
             ];
 
             let y = yStart + 25;

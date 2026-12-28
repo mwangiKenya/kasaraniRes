@@ -192,7 +192,7 @@ function Login(props) {
                         onChange={handleChange}
                         className={styles.input}
                     />
-                    <input type="submit" value="Submit" className={styles.submitBtn} />
+                    <input type="submit" value="Let me in →" className={styles.submitBtn} />
                 </form>
                 <button onClick={() => props.setActive('register')} className={styles.switchBtn}>
                     Create account
