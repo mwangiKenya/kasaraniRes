@@ -789,13 +789,19 @@ function TenBill(props){
             ['Cost per M3:', `${t.rate}`],
             ['Current Bill: ', `KES ${t.bill || 0}`],
             ['Bal c/d:', `KES ${t.b_cd || 0}`],
-            ['Total Amount To Pay:', { content: `KES ${t.to_pay || 0}`, styles: { fontStyle: 'bold' } }],
+            ['Total Amount To Pay:', `KES ${t.to_pay || 0}`],
             ];
 
             let y = yStart + 25;
             rows.forEach(([label, val]) => {
+            doc.setFont('helvetica', 'normal');
             doc.text(label, 15, y);
+
+            if (label === 'Total Amount To Pay:') {
+                doc.setFont('helvetica', 'bold');
+            }
             doc.text(val, 190, y, { align: 'right' });
+            doc.setFont('helvetica', 'normal');
             y += 9;
             });
 
