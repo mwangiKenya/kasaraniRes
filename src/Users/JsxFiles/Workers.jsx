@@ -47,8 +47,7 @@ function Workers() {
     <div className={styles.page}>
       <main className={styles.formSide} style={{ marginTop: "60px" }}>
         <div className={styles.card}>
-          <h1 className={styles.title}>Welcome Back</h1>
-          <p className={styles.subtitle}>Enter your login credentials to continue.</p>
+          <h1 className={styles.title}>Login to Continue</h1>
           {error && (
             <div className={`${styles.notice} ${styles.error}`} role="alert">
               <span>{error}</span>
@@ -86,7 +85,7 @@ function Workers() {
               </div>
             </div>
             <button type="submit" disabled={loading} className={styles.button}>
-              {loading ? <div className={styles.spinner}></div> : "Login"}
+              {loading ? <div className={styles.spinner}></div> : "Let me in →"}
             </button>
           </form>
         </div>

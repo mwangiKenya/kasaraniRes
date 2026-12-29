@@ -4,7 +4,7 @@ import styles from '../CssFiles/LandReg.module.css';
 import mainUrl from '../../api';
 import { useNavigate } from "react-router-dom";
 function LandReg() {
-    const [active, setActive] = useState('login');
+    const [active, setActive] = useState('register');
     const [userEmail, setUserEmail] = useState('');
 
     const renderContent = () => {
@@ -16,7 +16,7 @@ function LandReg() {
             case 'verif':
                 return <Verif active={active} setActive={setActive} userEmail={userEmail} />;
             default:
-                return <Login active={active} setActive={setActive} setUserEmail={setUserEmail} />;
+                return <Register active={active} setActive={setActive} setUserEmail={setUserEmail} />;
         }
     };
 
@@ -171,7 +171,7 @@ function Login(props) {
 
     return (
         <div className={styles.card}>
-            <h2 className={styles.title}>Landlord Login</h2>
+            <h3 className={styles.title}>Login to Continue</h3>
             <div className={styles.body}>
                 <form onSubmit={handleSubmit} className={styles.form}>
                     <input
