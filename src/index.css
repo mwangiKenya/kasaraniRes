@@ -341,3 +341,152 @@ body {
   gap: 4px;
   user-select: none;
 }
+
+
+/* NAVIGATION DROPDOWN */
+
+.NavDropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.DropdownTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.DropdownArrow {
+  display: inline-block;
+  font-size: 17px;
+  transition: transform 0.25s ease;
+}
+
+.DropdownActive .DropdownArrow {
+  transform: rotate(180deg);
+}
+
+.DropdownMenu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  min-width: 215px;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease,
+    visibility 0.2s ease;
+  z-index: 1000;
+}
+
+.DropdownLink {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  color: #334155;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 7px;
+  transition: background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.DropdownLink:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+/* DESKTOP HOVER AND KEYBOARD SUPPORT */
+
+@media (min-width: 769px) {
+  .NavDropdown:hover .DropdownMenu,
+  .NavDropdown:focus-within .DropdownMenu,
+  .NavDropdown:has(.DropdownActive) .DropdownMenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .NavDropdown:hover .DropdownArrow {
+    transform: rotate(180deg);
+  }
+}
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 768px) {
+
+  .Navigation {
+    align-items: stretch;
+  }
+
+  .NavDropdown {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .DropdownTrigger {
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
+    padding: 13px 16px;
+  }
+
+  .DropdownMenu {
+    position: static;
+    width: 100%;
+    min-width: unset;
+    padding: 0 10px;
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    gap: 3px;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .NavDropdown:has(.DropdownActive) .DropdownMenu {
+    display: flex;
+  }
+
+  .DropdownLink {
+    color: inherit;
+    padding: 12px 18px;
+    font-size: 14px;
+    border-radius: 6px;
+  }
+
+  .DropdownLink:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: inherit;
+  }
+
+  .DropdownTrigger:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .DropdownArrow {
+    margin-left: auto;
+  }
+}

@@ -3,9 +3,10 @@ import styles from '../CssFiles/LandDash.module.css';
 import {toast} from 'react-toastify';
 import mainUrl from '../../api';
 import { jsPDF } from 'jspdf';
+import PlotAny from './PlotAny';
 
 function LandDash(){
-    const [content, setContent] = useState('plot');
+    const [content, setContent] = useState('plotanly');
     const [plots, setPlots] = useState([]);
     const [selectedPlot, setSelectedPlot] = useState('all');
     const landlord = localStorage.getItem('landlord');
@@ -46,14 +47,18 @@ function LandDash(){
                 return <TenRead content={content} setContent={setContent} landlord={landlord} selectedPlot={selectedPlot} activePlotObj={activePlotObj}/>;
             case 'readbills':
                 return <TenBill content={content} setContent={setContent} landlord={landlord} selectedPlot={selectedPlot} activePlotObj={activePlotObj}/>
+            case 'plotanly':
+                return <PlotAny content={content} setContent={setContent} landlord={landlord} selectedPlot={selectedPlot}/>;
             default:
-                return <AddPlot content={content} setContent={setContent} landlord={landlord} refreshPlots={loadPlots}/>;
+                return <PlotAny content={content} setContent={setContent} landlord={landlord} refreshPlots={loadPlots}/>;
         };
     };
     return(
         <>
            <div className={styles.ContentDiv}>
             <div className={styles.LandNav}>
+                <button onClick={() => setContent('plotanly')}
+                    className={`${styles.LandNavBtn} ${content === 'plotanly' ? styles.active : ''}`}> Analytics </button>
                 <button onClick={() => setContent('plot')}
                     className={`${styles.LandNavBtn} ${content === 'plot' ? styles.active : ''}`}> My Plots</button>
                 <button onClick={() => setContent('tenant')}
