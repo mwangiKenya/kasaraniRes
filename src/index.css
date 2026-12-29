@@ -604,3 +604,39 @@ body {
     margin-left: auto;
   }
 }
+
+
+/* FIX MOBILE DROPDOWN LINK VISIBILITY */
+
+@media (max-width: 768px) {
+  .Navigation .DropdownMenu {
+    background: #f1f5f9 !important;
+    padding: 8px 12px !important;
+    border-radius: 8px;
+  }
+
+  .Navigation .DropdownLink {
+    display: flex !important;
+    width: 100%;
+    align-items: center;
+    padding: 13px 15px !important;
+    color: #1e293b !important;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+
+  .Navigation .DropdownLink:hover {
+    background: #e2e8f0 !important;
+    color: #059669 !important;
+  }
+
+  .Navigation .NavDropdown:has(.DropdownActive) .DropdownMenu {
+    display: flex !important;
+    flex-direction: column;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}
