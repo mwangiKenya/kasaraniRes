@@ -3,6 +3,7 @@ import { toast } from 'react-toastify';
 import styles from '../CssFiles/LandReg.module.css';
 import mainUrl from '../../api';
 import { useNavigate } from "react-router-dom";
+
 function LandReg() {
     const [active, setActive] = useState('register');
     const [userEmail, setUserEmail] = useState('');
@@ -137,6 +138,7 @@ function Register(props) {
 
 function Login(props) {
     const [data, setData] = useState({ email: '', password: '' });
+    const [loading, setLoading] = useState(false);
 
     const handleChange = (e) => {
         setData({ ...data, [e.target.name]: e.target.value });
@@ -144,9 +146,11 @@ function Login(props) {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (loading) return;
         if (!data.email || !data.password) {
             toast.info('All fields are required');
         } else {
+            setLoading(true);
             try {
                 const res = await fetch(`${mainUrl}land-login/`, {
                     method: 'POST',
@@ -165,6 +169,8 @@ function Login(props) {
             } catch (err) {
                 console.log('Failed to login: ', err);
                 toast.error('Failed to log in');
+            } finally {
+                setLoading(false);
             }
         }
     };
@@ -181,6 +187,7 @@ function Login(props) {
                         placeholder="Email Address"
                         value={data.email}
                         onChange={handleChange}
+                        disabled={loading}
                         className={styles.input}
                     />
                     <input
@@ -190,11 +197,21 @@ function Login(props) {
                         placeholder="Password"
                         value={data.password}
                         onChange={handleChange}
+                        disabled={loading}
                         className={styles.input}
                     />
-                    <input type="submit" value="Let me in →" className={styles.submitBtn} />
+                    <input
+                        type="submit"
+                        value={loading ? "Loading..." : "Let me in →"}
+                        disabled={loading}
+                        className={styles.submitBtn}
+                    />
                 </form>
-                <button onClick={() => props.setActive('register')} className={styles.switchBtn}>
+                <button
+                    onClick={() => props.setActive('register')}
+                    disabled={loading}
+                    className={styles.switchBtn}
+                >
                     Create account
                 </button>
             </div>
