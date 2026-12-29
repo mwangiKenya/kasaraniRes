@@ -154,23 +154,6 @@ function App() {
 
                   </div>
                 </div>
-
-                {/*<Link
-                  to="/Demo"
-                  className="MyNavLinks"
-                  onClick={closeMenu}
-                >
-                  Get started
-                </Link>
-
-                <Link
-                  to="/LandReg"
-                  className="MyNavLinks"
-                  onClick={closeMenu}
-                >
-                  Rentals
-                </Link>*/}
-
                 <a
                   href={`${import.meta.env.BASE_URL}User-guide.pdf`}
                   className="MyNavLinks"

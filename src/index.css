@@ -84,11 +84,13 @@ body {
   transition: var(--transition);
   color: white;
 }
-.topDivOneHold
-{
-  display: grid;
-  grid-template-columns: 1fr 3fr;
-  gap: 180px;
+.topDivOneHold {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  min-width: 0;
+  gap: 20px;
 }
 .logoandnamediv
 {
@@ -288,11 +290,36 @@ body {
 }
 
 /* ------------------ MOBILE RESPONSIVE ------------------ */
+
 @media (max-width: 768px) {
-  body { padding-top: 80px; }
+  body {
+    padding-top: 80px;
+  }
 
   .AppTopDiv {
-    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 15px;
+    min-height: 65px;
+  }
+
+  .topDivOneHold {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .logoandnamediv {
+    gap: 10px;
+  }
+
+  .AppTopDiv h1 {
+    font-size: 1.3rem;
   }
 
   .MyLogo {
@@ -304,24 +331,110 @@ body {
     display: none;
   }
 
-  .Hamburger {
+  .AppTopDiv > div:last-child {
     display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .Hamburger {
+    display: flex !important;
+    width: 38px;
+    height: 35px;
+    padding: 6px;
+    box-sizing: border-box;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 2000;
+  }
+
+  .Hamburger div {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: white;
+    border-radius: 3px;
   }
 
   .Navigation {
-    display: none; /* Controlled by .ShowMenu toggle in JS */
-    flex-direction: column;
+    display: none;
     position: absolute;
     top: 100%;
     left: 0;
     width: 100%;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+    padding: 12px 15px;
     background: white;
-    padding: 10px 0;
     box-shadow: var(--shadow-md);
+    max-height: 75vh;
+    overflow-y: auto;
+    z-index: 1500;
   }
 
-  .ShowMenu {
+  .Navigation.ShowMenu {
     display: flex !important;
+  }
+
+  .Navigation .MyNavLinks {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 12px;
+    color: var(--text-main);
+    text-align: left;
+  }
+
+  .NavDropdown {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .DropdownTrigger {
+    width: 100%;
+    justify-content: space-between;
+    color: var(--text-main);
+    padding: 13px 12px;
+  }
+
+  .DropdownMenu {
+    position: static;
+    display: none;
+    width: 100%;
+    min-width: unset;
+    padding: 5px 10px;
+    background: #f1f5f9;
+    border: none;
+    border-radius: 8px;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .NavDropdown:has(.DropdownActive) .DropdownMenu {
+    display: flex;
+  }
+
+  .DropdownLink {
+    color: var(--text-main);
+    padding: 12px 15px;
+  }
+
+  .DropdownLink:hover {
+    background: #e2e8f0;
+    color: var(--primary-dark);
   }
 
   .login-container {
@@ -329,6 +442,7 @@ body {
     margin-top: 20px;
   }
 }
+
 .ServicesDropdown {
   position: relative;
   display: inline-block;
